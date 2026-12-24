@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#432e23"><title>闲来小院 · 青溪渡</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-:root{--yard:url(assets/yard.webp?v=0.1.0);--street:url(assets/street.webp?v=0.1.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+:root{--yard:url(assets/yard.webp?v=0.2.0);--street:url(assets/street.webp?v=0.2.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
 body{background:#25352d;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transition:filter .14s,translate .14s}button:focus-visible{outline:3px solid #20cfae;outline-offset:3px}button:disabled{cursor:default;filter:grayscale(.45);opacity:.64}
 button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enabled{translate:0 2px}button,small{font-weight:700}small{font-size:.8em} [hidden]{display:none!important}
@@ -9,8 +9,8 @@ button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enab
 #land:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 7vw #29140237;background:linear-gradient(180deg,#2e302c22,transparent 18%,transparent 77%,#141e1d4f);pointer-events:none}
 .sky1 #back{filter:brightness(.85) saturate(.7) hue-rotate(5deg)}.sky2 #back{filter:sepia(.55) saturate(1.48) brightness(.85)}.sky2 #land:after{background:linear-gradient(#bc402062,#b7411108,#3e193366)}
 #points,#decor,header{pointer-events:none}#points button,header button{pointer-events:auto}
-.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.1.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
-.face{background-image:url(assets/faces.webp?v=0.1.0);background-size:200% 200%;width:82px}
+.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.2.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
+.face{background-image:url(assets/faces.webp?v=0.2.0);background-size:200% 200%;width:82px}
 header{position:absolute;left:var(--pad);right:var(--pad);top:max(calc(var(--pad)*.74),env(safe-area-inset-top));display:flex;align-items:center;gap:22px}
 #brand{white-space:nowrap;font:900 clamp(31px,3.25vw,58px)/1.14 var(--serif);letter-spacing:.01em;color:#fff6d6;filter:drop-shadow(0 3px 0 #482411) drop-shadow(0 2px 6px #52230a8c);text-shadow:-2px -2px 0 #482411,2px -2px #482411,-2px 2px #482411,2px 2px #482411,0 3px #b67840}
 #brand small{display:inline-block;writing-mode:vertical-rl;vertical-align:middle;text-shadow:none;background:#ae3120;color:#fff9de;font:700 .28em/1.25 var(--serif);letter-spacing:.07em;border:1px solid #fff2ce;margin-left:7px;padding:3px 0}
@@ -92,9 +92,40 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
 }
 .reduce *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.hobby{background-image:url(assets/arts.webp?v=0.1.0);background-size:400% 400%}
+.hobby{background-image:url(assets/arts.webp?v=0.2.0);background-size:400% 400%}
 #toast{top:auto;bottom:8%;font-size:15px}
-#shade[hidden]~#toast{top:14%;bottom:auto}</style></head>
+#shade[hidden]~#toast{top:14%;bottom:auto}
+
+#paper.hands{width:min(672px,100%);max-height:96dvh}
+#paper.hands .content{padding:11px 18px 16px}
+.hands .request,.hands .cue,.ordinary,.serve{display:flex;align-items:center;gap:10px}
+.hands .request{font:700 18px/1.45 var(--serif);margin:0 0 9px}
+.request .icon{width:44px;flex:none}
+.surface{position:relative;border:3px solid #532d19;background:#37543a;border-radius:9px;overflow:hidden;isolation:isolate}
+.surface::before{content:"";position:absolute;inset:0;background:linear-gradient(#1d473d52,#362c20b8),center 29%/cover var(--yard);filter:blur(2px);z-index:-1}
+#table{width:100%;height:auto;touch-action:none;display:block;cursor:grab;-webkit-touch-callout:none}
+#table:active{cursor:grabbing}
+.cue{min-height:55px;color:#51301b;font-size:15px;line-height:1.45;padding:8px 0}
+.cue b{display:inline-block;background:#25634e;border:2px solid #174636;color:#fff3c8;border-radius:6px;white-space:nowrap;padding:4px 9px}
+.serve .go{margin-left:auto;min-width:38%}
+.ordinary{margin-top:12px;padding-top:9px;border-top:1px solid #d2ad6d;justify-content:space-between;font-size:14px;color:#785132}
+.ordinary button{white-space:nowrap;color:#733915;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:580px){
+ #paper.hands .content{padding:10px 10px 14px}
+ .hands .request{font-size:16px;gap:6px;min-height:46px}.request .icon{width:34px}
+ .cue{min-height:62px;font-size:14px;gap:7px}.cue b{font-size:13px;padding:4px 5px}
+ .serve{gap:6px}.serve .btn{padding:8px 10px}.serve .go{min-width:30%}
+ .ordinary{font-size:13px;gap:5px}.hands .bar h2{font-size:17px}.hands .bar{gap:5px}
+}
+@media(max-width:365px){.hands .balance{display:none}}
+@media(max-height:674px) and (min-width:581px){
+ #paper.hands{width:min(906px,100%);max-height:96dvh}
+ #paper.hands .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(212px,34%);column-gap:12px;align-items:center;padding:9px 12px 13px}
+ .surface{grid-row:1/5;grid-column:1;width:min(100%,(100dvh - 93px)*1.77);justify-self:center}
+ .hands .request,.hands .cue,.hands .serve,.hands .ordinary{grid-column:2;font-size:14px;gap:5px;margin:0;line-height:1.4}
+ .hands .request .icon{display:none}.hands .cue b{padding:3px}.hands .serve .btn{font-size:13px;padding:5px 6px;min-height:36px}
+ .hands .serve .go{min-width:30%}.hands .ordinary{margin-top:8px;font-size:12px}
+}</style></head>
 <body>
 <main id="world">
 <div id="land"><div id="back"></div><canvas id="sky"></canvas><div id="decor"></div></div>
@@ -105,11 +136,13 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
 <button id="show" data-do="hide">显示界面</button>
 </main><div id="shade" hidden><section id="paper" role="dialog" aria-modal="true" aria-labelledby="ptitle"></section></div><div role="status" id="toast"></div>
 <input id="file" type="file" hidden accept="application/json,.json">
-<audio id="water" src="assets/river.mp3?v=0.1.0" loop preload="none"></audio>
-<audio id="qin" src="assets/qin.mp3?v=0.1.0" preload="none"></audio>
+<audio id="pour" src="assets/pour.mp3?v=0.2.0" loop preload="none"></audio>
+<audio id="wok" src="assets/wok.mp3?v=0.2.0" loop preload="none"></audio>
+<audio id="water" src="assets/river.mp3?v=0.2.0" loop preload="none"></audio>
+<audio id="qin" src="assets/qin.mp3?v=0.2.0" preload="none"></audio>
 <script>"use strict";
 (()=>{
-const VERSION="0.1.0", KEY="pixel-tea-yard:save:1"
+const VERSION="0.2.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','两只茶盏','一页旧账'],
  lines:[
@@ -155,10 +188,10 @@ const arts=['茶','棋','钓','拳','花','米','书','柴','油','盐','酱','�
 const artNames=['品茶','五子棋','看漂钓鱼','太极云手','种花','煮饭','写字','拨柴','淋油','腌菜','调酱','点醋','酿酒','画景','题诗','抚琴']
 const quests=['茶摊开张','棚下棋友','渡口人家','七里春风','满院灯火']
 const requests=[
- [['赶集的两人把扁担搁在门外，想喝一壶清淡的茶。','嫩叶清茶','桂花浓茶'],['老先生闻着花香找来，说想喝杯桂花茶。','桂花茶','竹叶茶'],['船夫刚靠岸，想带一壶热茶上船。','装进竹筒','摆上茶盏']],
+ null, // Tea orders are handled at the tea tray.
  [['小客人握不稳沉竿，想靠近岸边试试。','短竹竿','长海竿'],['船夫要够到远处那团水草。','长竹竿','短竹竿']],
  [['老人家说眼神不好，棋子得看得分明。','黑白大子','青绿小子'],['有人想边喝茶边复盘，怕打湿棋谱。','挪开茶壶','铺开纸谱']],
- [['赶渡船的客人要带一份路上吃的。','荷叶饭团','砂锅热粥'],['客人惦记着锅底那层脆皮。','小锅焖饭','清水煮粥']],
+ null, // Rice orders use the wok.
  [['书塾要订一叠给孩子练字的纸。','方格笺','满花笺'],['有人想写信给远方的故人，捎去一枝春色。','桃花笺','素白笺']],
  [['姑娘想要一束带着清香的白花。','栀子花','海棠花'],['新人来订一束喜庆的桌花。','红芍药','白玉兰']],
  [['客人要把新酒带上船，怕洒。','系牢坛口','倒进浅盏'],['来客放下湿斗笠，想要一盏暖酒。','隔水温酒','冰镇新酒']]]
@@ -330,6 +363,8 @@ function dialog(title,body,back='',wide=false){
  $('paper').innerHTML=`<div class="bar">${back?`<button aria-label="返回" data-do="${back}">‹</button>`:''}<h2 id="ptitle">${title}</h2><span class="balance">${icon(6)} <span id="purse">${s.coins}</span> 文</span><button data-do="close" aria-label="关闭">×</button></div><div class="content">${body}</div>`
 }
 function go(v='',a=0,keep=false){
+ hand?.sound?.pause()
+ hand=null
  if(view==='draw'&&v!=='draw'){paintPen=null}
  if(view==='qin'&&v!=='qin')$('qin').pause()
  let pos=keep?document.querySelector('.content')?.scrollTop:0
@@ -372,7 +407,7 @@ function update(){
  document.body.classList.toggle('sky1',s.sky===1);document.body.classList.toggle('sky2',s.sky===2)
  $('money').innerHTML=`${icon(6)}${s.coins} 文`
  $('time').innerHTML=`<b>${['☀','☂','◐'][s.sky]}</b> 春日 · ${['晴','雨','暮'][s.sky]}`
- $('tools').innerHTML=tool('sound',s.options.sound?'关闭水声':'听听水声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
+ $('tools').innerHTML=tool('sound',s.options.sound?'关闭环境声和操作声':'听流水和操作声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
  let [chapter,msg,link]=goal()
  $('objective').innerHTML=`<button data-do="${link}"><strong>${chapter}</strong>${msg} ›</button>`
  let id=pending(),portrait=innerWidth<innerHeight,short=innerHeight<570
@@ -397,7 +432,7 @@ function update(){
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>点茶摊招呼第一桌客人，结账后就能遇见阿禾。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听水声。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」就能遇见阿禾。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
@@ -409,6 +444,8 @@ const panels={
  },
  order(k){
  if(!s.stores[k]?.open||s.paused){go('tea');return}
+ if(k===0)return openTable(teaRound(s.stores[0].orders),'tea')
+ if(k===3)return openTable(stirRound('葱花蛋炒饭'),'shop:3')
  let p=s.stores[k],who=p.staff
  const [line,right,other]=requests[k][p.orders%requests[k].length]
  const b=button(right,'finish:'+k+':1'),c=button(other,'finish:'+k+':0')
@@ -508,7 +545,7 @@ Object.assign(panels,{
  },
  settings(){
  dialog('小院手记 · 设置',`<div class="card"><h3 style="user-select:text;color:#99451f">玩家 QQ 群　1126911018</h3><p>群里有游戏攻略和存档分享。我是游戏作者，会在群里答疑，也负责更新游戏。</p>${button('复制群号','copy','mini')}</div>
- <h4>当前版本 v${VERSION}</h4>${acts(button('更新日志','changes'),button('玩法说明','help'),button(s.options.motion?'减少动态':'恢复动态','motion'),button(s.options.sound?'关闭水声':'听水声','sound'))}
+ <h4>当前版本 v${VERSION}</h4>${acts(button('更新日志','changes'),button('玩法说明','help'),button(s.options.motion?'减少动态':'恢复动态','motion'),button(s.options.sound?'关闭环境声和操作声':'开启环境声和操作声','sound'))}
  <h4>${saving?'本机存档':'当前只能临时保存，请导出备份'}</h4><p>关页后生意暂停。更换浏览器、移动离线文件或更新版本前，请先导出备份。</p>
  ${acts(goBtn('导出存档','export'),button('导入存档','import'))}<hr style="margin:22px 0 15px;border:1px solid #deb678">${button('清空存档','clear','red')}`)
  },
@@ -519,7 +556,7 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })
 ;
@@ -553,13 +590,8 @@ const rests={
  arts(){
  dialog('忙里偷闲',note('修好场地，挂上招牌，给熟客留桌。灶房和书屋从第三次留桌起，每次再学一门。')+`<div class="choices">${s.known.slice().sort((a,b)=>a-b).map(i=>button(artIcon(i)+artNames[i],hobbyPath[i])).join('')}</div>`+(s.known.length?'':'<p>檐下还有热水。招呼第一桌，留一杯茶给自己。</p>')+acts(goBtn('去接一桌','tea'),button('小菜牌','goods'),button('画匣','gallery'),button('看风景','hide')),'',true)
  },
- brew(){
- dialog('屋檐下 · 泡茶',`<div class="banner">${icon(0)}</div><h4>给自己留一杯</h4><p>揭盖放茶。嫩叶初泡清甜，桂花多焖片刻更香。</p>${acts(goBtn('添嫩叶','steep:0'),button('放桂花','steep:1'))}`,'arts')
- },
- steep(t){
- tmp.when=performance.now()
- dialog('看汤色 · 随时出汤',`<div style="background:#d7ad72;padding:22px;border-radius:10px"><div id="soup" style="margin:auto;border:12px double #fbf3d7;width:146px;height:146px;background:#ffe4a2;border-radius:50%;box-shadow:0 5px #704122,0 10px 12px #46241a88,inset 0 4px #9354234a;display:grid;place-items:center;color:#59491e">${t?'✿　✿':'❧　❧'}</div></div><p>看茶色慢慢转深，想喝就倒。放一整天也不会坏。</p>${acts(goBtn('出汤，抿一口','sip:'+t),button('重新添茶','brew'))}`,'brew')
- },
+ brew(){openTable(teaRound(0,true),'arts')},
+ cookGame(i){startDish(i,tmp.recipe)},
  sip(){
  dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶给客人','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
  },
@@ -633,7 +665,7 @@ function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),h
 function hobby(action,i,j,b){
  switch(action){
  case 'offerTea':return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
- case 'dish':return makeDish(choices[i][j],i===9?0:i===10?1:i===11?3:4)
+ case 'dish':tmp.recipe=j;return go('cookGame',i)
  case 'drink':if(s.privateWine>0){s.privateWine--;sync();alertMsg('捧一小杯，坐在窗下看水。')}return
  case 'seal':s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};return sync()
  case 'uncork':{let d=s.brewing;if(!d||d.seat+2>s.seats)return;s.brewing=null;if(i===2){s.privateWine=(s.privateWine||0)+1;log(s,'自留一壶'+d.name,0)}return makeDish(d.name,d.name==='米酒'?4:3,true,false,i)}
@@ -664,10 +696,456 @@ function hobby(action,i,j,b){
  }
 }
 ;
+// A round lives only while its table is open. Economy changes happen on serving.
+const teaOrders=[
+ ['赶集的两人放下扁担。“来两盏嫩叶茶，七分满就好。”',0,7,7],
+ ['老先生把棋子收进袖里。“想闻闻桂花香，半盏就够。”',1,5],
+ ['船夫扶着斗笠。“嫩叶茶，给我斟到八分吧。船上风大。”',0,8],
+ ['卖花娘子拉了个同伴来。“两杯桂花茶，她要半盏，我要八分。”',1,5,8],
+ ['一老一小共看一本书。“嫩叶茶，左边六分，右边四分。”',0,6,4],
+ ['伞匠把伞搁在门边。“先来七分满的桂花茶，再说修伞的事。”',1,7]
+]
+function teaRound(n,personal=false){
+ const [line,want,...levels]=personal?['留一杯给自己。嫩叶少添水，味浓。多添点，茶味就清了。',-1,0]:teaOrders[n%teaOrders.length]
+ return {kind:'tea',line,want,personal,leaf:-1,spout:levels.length===1?82:149,lift:0,hold:null,
+  cups:levels.map((v,i)=>({x:levels.length===1?157:i?212:86,target:v/10,level:0}))}
+}
+function teaReady(m){return m.cups.every(c=>c.level>=.26)}
+function inBand(c){return c.target>0&&Math.abs(c.level-c.target)<=.115}
+function teaGood(m){return m.leaf===m.want&&m.cups.every(inBand)}
+function teaName(m){return m.leaf?'桂花茶':m.cups[0].level<.57?'浓茶':'嫩叶清茶'}
+function underSpout(m){return m.cups.find(c=>Math.abs(c.x-m.spout)<=32)}
+function pour(m,dt){
+ const c=underSpout(m)
+ if(!m.hold||m.leaf<0||!c)return
+ // The narrower stream near the requested line gives time to lift one's hand.
+ const rate=(.4+.12*m.lift)*(inBand(c) ? .54 : 1)
+ c.level=Math.min(1,c.level+rate*Math.min(.08,dt))
+}
+function stirRound(name,personal=false,cold=false){
+ return {kind:'pan',name,personal,cold,hold:null,spoon:[184,84],
+  food:Array.from({length:6},(_,i)=>{
+   let a=i*Math.PI/3
+   return {x:160+Math.cos(a)*63,y:91+Math.sin(a)*49,mix:0,dx:0,dy:0}
+  })}
+}
+function mixed(m){return m.food.filter(a=>a.mix===1).length}
+function stir(m,x,y){
+ let [u,v]=m.spoon
+ m.spoon=[x,y]
+ const len=Math.hypot(x-u,y-v),steps=Math.ceil(len/3)
+ // Sample the swept path, including between sparse touch events.
+ for(let j=1;j<=steps;j++){
+  const px=u+(x-u)*j/steps,py=v+(y-v)*j/steps
+  for(let a of m.food){
+   if(Math.hypot(px-a.x,py-a.y)>30)continue
+   a.mix=Math.min(1,a.mix+len/steps/64)
+   a.dx=Math.max(-13,Math.min(13,a.dx+(x-u)/steps*.62))
+   a.dy=Math.max(-10,Math.min(10,a.dy+(y-v)/steps*.62))
+  }
+ }
+}
+if(typeof module!=='undefined')module.exports={teaRound,pour,teaReady,inBand,teaGood,teaName,stirRound,stir,mixed}
+
+let hand=null
+function openTable(m,back){
+ hand=m
+ const tea=m.kind==='tea',k=tea?0:3
+ const effect=$(tea?'pour':'wok')
+ if(s.options.sound&&!m.cold)effect.preload='auto'
+ const title=m.personal?(tea?'檐下品茶':m.name):(tea?'青溪茶摊':'灶边饭铺')+' · '+(s.stores[k].orders+1)+(tea?'席':'单')
+ const line=tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
+  (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
+ const action=tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
+ const base=s.seats?`净收 ${startPrice(s,k)} 文起，${tea?'茶叶、分量都合意':'六处全拌匀'}多 2 文。`:'开张第一桌收 16 文，重来不扣钱。'
+ dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}</div></div>
+ <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
+ <div class="cue"><b id="phase"></b><span id="tip" aria-live="polite"></span></div>
+ <div class="serve">${button('重来','redoHands')}${tea?button('回壶重斟','drain','',true):''}${goBtn(action,'deliver',true)}</div>
+ ${m.personal?'':`<div class="ordinary"><span>${base}</span><button data-do="finish:${k}:0">${tea?'照常泡一壶':'照常做一份'} ›</button></div>`}`,back)
+ $('paper').classList.add('hands')
+ const c=$('table')
+ function pt(e){
+  const b=c.getBoundingClientRect()
+  return [(e.clientX-b.left)*320/b.width,(e.clientY-b.top)*180/b.height]
+ }
+ function move(e){
+  if(!m.hold||m.hold.id!==e.pointerId)return
+  const [x,y]=pt(e)
+  if(!tea)stir(m,x,y)
+  else if(m.leaf<0){m.hold.x=x;m.hold.y=y}
+  else{
+   m.spout=Math.min(221,Math.max(33,x-m.hold.offset))
+   m.lift=Math.max(-1,Math.min(1,(y-m.hold.start)/48))
+  }
+  showTable(m)
+ }
+ c.onpointerdown=e=>{
+  if(m!==hand||m.hold||e.button!==0)return
+  const [x,y]=pt(e)
+  m.notice=''
+  if(!tea){m.spoon=[x,y];m.hold={id:e.pointerId}}
+  else if(m.leaf<0){
+   if(y<90||Math.abs(x-160)<34){m.notice='从下方的茶碟里抓一撮，拖到壶口再松开。';showTable(m);return}
+   m.hold={id:e.pointerId,leaf:x<160?0:1,x,y}
+  }else{
+   // Drag the handle without a jump, or point directly at a cup for a steady hand.
+   m.hold={id:e.pointerId,offset:y<92&&Math.abs(x-m.spout-51)<57?x-m.spout:0,start:y}
+  }
+  if(s.options.sound&&!m.cold&&(!tea||m.leaf>=0)){
+   effect.volume=tea ? .72 : .28
+   effect.currentTime=0
+   effect.play().catch(()=>{})
+   m.sound=effect
+  }
+  c.setPointerCapture(e.pointerId)
+  move(e)
+ }
+ c.onpointermove=move
+ c.onpointerup=e=>{
+  if(!m.hold||m.hold.id!==e.pointerId)return
+  move(e)
+  if(tea&&m.leaf<0){
+   const a=m.hold
+   if(Math.abs(a.x-160)<=52&&a.y<=95){
+    if(!m.personal&&m.want!==a.leaf)m.notice=`这桌想喝${m.want?'桂花':'嫩叶'}茶。换一撮吧。`
+    else m.leaf=a.leaf
+   }else m.notice='茶叶没落进去。拖到壶口，金圈亮起时松手。'
+  }
+  releaseHand(m)
+ }
+ c.onpointercancel=c.onlostpointercapture=e=>{if(m.hold?.id===e.pointerId)releaseHand(m)}
+ showTable(m)
+}
+function releaseHand(m){
+ if(!m||m!==hand)return
+ m.sound?.pause()
+ m.hold=null;m.lift=0
+ showTable(m)
+}
+function showTable(m){
+ if(hand!==m)return
+ let phase,tip,ready
+ if(m.kind==='tea'){
+  phase=m.leaf<0?'一 · 投茶':'二 · 斟茶'
+  const c=underSpout(m),over=m.cups.some(a=>a.target&&a.level>a.target+.115)
+  ready=teaReady(m)
+  $('paper').querySelector('[data-do="drain"]').disabled=m.cups.every(a=>a.level===0)
+  if(m.leaf<0)tip=m.notice||(m.hold?'对准壶口的金圈，松手放茶。':`把${m.personal?'喜欢的':m.want?'桂花':'嫩叶'}茶从碟里拖进壶口。`)
+  else if(m.hold)tip=!c?'左右挪一挪，让水落进杯口。':m.personal?'松手就停，水量会改变茶味。':inBand(c)?'到线了，松手！':c.level>c.target?'多了些，可以回壶重斟。':'低一点倒得快，抬高些就慢，松手停。'
+  else if(m.personal&&ready)tip=`这杯${teaName(m)}可以喝了。想再添水，按住杯口就行。`
+  else if(teaGood(m))tip='刚刚好，趁热送到桌上吧。'
+  else if(over)tip=ready?'多了点，可以直接上茶，也能回壶重斟。':'斟多了一杯。可以回壶重斟，也能接着倒。'
+  else tip=m.personal?'拖壶对准杯口，松手停。斟过三分就能尝。':ready?'还差一点。添到金线就合适了，也可以先上茶。':`拖壶对准${m.cups.length>1?'各杯':'杯口'}，到金线松手。也能按住杯子斟。`
+ }else{
+  const n=mixed(m)
+  phase=(m.cold?'拌匀':'翻拌')+' '+n+'/6'
+  ready=n>=(m.personal?6:4)
+  tip=n===6?(m.cold?'味道拌匀了。':'锅里的香气飘到门外了。'):(ready?'能上菜了。再拌匀剩下的，客人会多付 2 文。':'按住拖动铲子，沿亮圈来回划，把六处都拌匀。')
+ }
+ if($('phase').textContent!==phase)$('phase').textContent=phase
+ if($('tip').textContent!==tip)$('tip').textContent=tip
+ $('paper').querySelector('[data-do="deliver"]').disabled=!ready||!!m.hold
+ drawTable(m)
+}
+function handTick(dt){
+ if(!hand)return
+ if(hand.kind==='tea'&&hand.hold&&hand.leaf>=0){pour(hand,dt);showTable(hand)}
+ else if(s.options.motion)drawTable(hand)
+}
+function handAction(action){
+ let m=hand
+ if(!m||m.hold)return
+ if(action==='redoHands'){
+  if(view==='cookGame')return startDish(m.i,m.j)
+  return go(view,arg)
+ }
+ if(action==='drain'&&m.kind==='tea'){
+  m.cups.forEach(c=>c.level=0);m.spout=m.cups.length===1?82:149;showTable(m);return
+ }
+ if(action!=='deliver')return
+ if(m.kind==='tea'){
+  if(!teaReady(m))return
+  if(m.personal){s.tea=teaName(m);return change('sip')}
+  let report=(m.leaf?'桂花':'嫩叶')+'茶，'+m.cups.map(c=>(inBand(c)?c.target*10:Math.round(c.level*10))+'分').join('、')+'满。'
+  const good=teaGood(m)
+  if(good)report+=['“不烫手，走，喝完赶集去。”','“这香气，跟我家窗外那棵一样。”','“好嘞，这下有劲撑船喽。”','“你还记得谁喝哪盏呀！”','“小的那盏给我，我自己端。”','“借你这张凳子，伞我这就修。”'][s.stores[0].orders%teaOrders.length]
+  return finishOrder(0,good,report)
+ }
+ if(mixed(m)<(m.personal?6:4))return
+ if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ return finishOrder(3,mixed(m)===6,mixed(m)===6?'葱花、蛋和饭拌得正匀。':'还有几口白饭没拌开。')
+}
+function startDish(i,j){
+ const m=stirRound(choices[i][j],true,i>=9)
+ m.i=i;m.j=j
+ openTable(m,'cook:'+i)
+}
+;
+// The canvas uses the same 320 × 180 grid as the pointer controls.
+// Render type at triple resolution so it stays sharp on a small screen.
+function drawTable(m){
+ const canvas=$('table'),out=canvas.getContext('2d')
+ if(!m.layer){
+  m.layer=document.createElement('canvas');m.layer.width=320;m.layer.height=180
+ }
+ const p=m.layer.getContext('2d'),labels=[]
+ const t=s.options.motion?performance.now()/1000:0
+ p.clearRect(0,0,320,180)
+ const dark='#41251a',gold='#ffdb77',white='#fff6d3',edge='#193c37'
+ function box(x,y,w,h,color){p.fillStyle=color;p.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ function oval(x,y,w,h,c){
+  p.fillStyle=c
+  for(let i=-h;i<=h;i++){
+   let a=Math.round(w*Math.sqrt(1-i*i/(h+.25)**2))
+   p.fillRect(Math.round(x)-a,Math.round(y)+i,2*a+1,1)
+  }
+ }
+ function stroke(x,y,u,v,w,c){
+  let len=Math.max(Math.abs(u-x),Math.abs(v-y),1)
+  for(let i=0;i<=len;i++)box(x+(u-x)*i/len-w/2,y+(v-y)*i/len-w/2,w,w,c)
+ }
+ function path(color,...points){
+  p.fillStyle=color;p.beginPath()
+  for(let i=0;i<points.length;i+=2)p.lineTo(points[i],points[i+1])
+  p.closePath();p.fill()
+ }
+ function label(x,y,str,ok=false,w=42){
+  box(x-w/2,y-8,w,17,dark);box(x-w/2+1,y-7,w-2,15,ok?'#176454':'#68351c')
+  box(x-w/2+2,y-7,w-4,1,ok?'#9bd899':'#c57b39')
+  labels.push([x,y+.5,str])
+ }
+ function flower(x,y,f=false){
+  for(let i=0;i<5;i++)oval(x+Math.sin(i*1.257)*3,y+Math.cos(i*1.257)*3,2,2,f?'#ffb79c':'#fff6ce')
+  box(x-1,y-1,3,3,'#d8831c');box(x,y-1,1,1,white)
+ }
+ function steam(x,y){
+  for(let k=-1;k<=1;k++)for(let i=0;i<12;i++){
+   let a=(i*2+t*11+k*4+24)%24
+   p.globalAlpha=(1-a/24)*.83
+   box(x+k*11+Math.sin(a/4+t+k)*2,y-a,2,2,'#fffde2')
+  }
+  p.globalAlpha=1
+ }
+ function leaf(x,y,g,i){
+  const c=g?['#d9751d','#ffaf24','#ffe477','#fff5b0']:['#285b2c','#578632','#94bc44','#deec81']
+  if(g){box(x-2,y,5,2,c[i%3]);box(x,y-1,2,4,c[1+i%3]);box(x,y,1,1,'#df6c0c')}
+  else{stroke(x-2,y+i%4-2,x+2,y-i%4+2,2,c[i%3]);box(x,y,2,1,c[1+i%3])}
+ }
+ function scatter(x,y,g,n,r){
+  for(let i=0;i<n;i++){
+   let rad=r*Math.sqrt(1-i/n)
+   leaf(x+rad*Math.cos(i*2.4),y+rad*.39*Math.sin(i*2.4),g,i)
+  }
+ }
+ function tray(y){
+  box(0,y,320,180,dark)
+  box(0,y+2,320,4,'#a25326');box(0,y+2,320,1,'#ffc779')
+  box(3,y+7,314,170-y,'#e09042')
+  box(5,y+10,310,164-y,'#63301c')
+  for(let i=0;i<27;i++){
+   let x=i*11+12
+   box(x,y+14,10,155-y,['#b96a33','#c97b3b','#b86630','#c07636'][i%4])
+   box(x,y+14,1,155-y,'#ec9c50');box(x+9,y+14,1,155-y,'#98502b')
+   for(let j=1;j<4;j++)box(x+2+(i+j*2)%6,y+14+(i*31+j*47)%(141-y),1,8+(i*13+j*5)%9,'#923d1a44')
+  }
+  box(12,y+14,296,3,'#4b1f1466');box(6,172,308,1,'#ffcc74')
+  for(let x of [6,313])for(let q of [y+10,173]){
+   box(x-2,q-2,5,5,dark);box(x-1,q-1,3,3,'#f9b85a');box(x-1,q-1,1,1,white)
+  }
+  for(let j=0;j<2;j++){
+   p.save()
+   if(j){p.translate(320,0);p.scale(-1,1)}
+   stroke(0,160,21,144,3,'#4d3020');stroke(20,144,28,126,2,'#4d3020')
+   for(let i=0;i<3;i++){
+    let x=13+4*i,q=149-i*9
+    path('#234c31',x,q,x-7,q-5,x-8,q-12,x-2,q-8)
+    path('#539044',x,q,x+4,q-5,x+12,q-7,x+8,q-1)
+   }
+   flower(17,144);flower(25,132,true);flower(11,152,true)
+   p.restore()
+  }
+ }
+
+ function pot(x,y,open,angle){
+  p.save();p.translate(Math.round(x-51),Math.round(y-14));p.rotate(angle);p.translate(51,14)
+  oval(30,-1,17,18,edge);oval(30,-2,15,15,'#458676')
+  oval(30,-3,14,13,'#9bcc9a');oval(30,-2,12,12,edge)
+  p.save();p.globalCompositeOperation='destination-out';oval(30,-2,10,10,'black');p.restore()
+  for(let i=0;i<5;i++)box(40+i%3,-8+i*3,6,2,'#bc8034')
+  path(edge,-18,13,-36,8,-48,-9,-54,-12,-56,-16,-43,-16,-37,-10,-32,-5,-16,-8)
+  path('#529680',-20,10,-35,6,-47,-11,-51,-14,-44,-14,-38,-8,-34,-4,-20,-6)
+  stroke(-45,-12,-36,0,3,'#acd6a4');box(-54,-15,11,2,gold)
+  oval(0,23,19,4,edge);oval(0,22,17,3,'#b88538');box(-16,22,32,2,gold)
+  oval(0,0,32,24,edge);oval(0,-1,30,22,'#23574e');oval(-1,-4,29,20,'#428675')
+  oval(-4,-6,26,17,'#69b69b');oval(-7,-10,20,11,'#8fd2ac')
+  box(-24,-8,4,6,'#bce6be');box(-20,-12,5,4,'#fff4bf')
+  stroke(-18,9,12,-1,2,'#286853');stroke(-3,4,0,-4,1,edge)
+  flower(-10,6);flower(0,-3,true);flower(9,1)
+  box(14,6,2,2,gold);box(17,3,2,2,gold)
+  oval(0,-18,23,8,edge);oval(0,-19,21,7,gold)
+  if(open){
+   oval(0,-19,19,6,'#4c2816');oval(0,-17,16,4,'#a76626')
+   oval(-4,-18,10,2,'#efb050')
+  }else{
+   oval(0,-21,20,7,edge);oval(0,-22,18,6,'#46856d')
+   oval(-2,-24,14,4,'#91c99f');oval(0,-28,6,4,edge);oval(0,-29,4,3,'#e6ab45');box(-2,-31,3,2,white)
+  }
+  p.restore()
+ }
+ function teaDish(x,g){
+  oval(x+2,135,37,15,'#58251588')
+  oval(x,129,36,17,dark);oval(x,127,35,16,'#975833')
+  oval(x,124,35,16,'#e39545');oval(x,122,36,15,dark)
+  oval(x,122,34,14,'#ffce78');oval(x,122,31,12,'#70331a')
+  scatter(x,121,g,87,27)
+  label(x,155,g?'桂 花':'嫩 叶',!g)
+ }
+ function loadTea(){
+  const a=m.hold,hit=a&&Math.abs(a.x-160)<=52&&a.y<=95
+  oval(163,92,47,10,'#42261688')
+  pot(160,65,true,0)
+  steam(160,41)
+  for(let i=0;i<28;i++){
+   let u=i*Math.PI/14+t*.3
+   box(159+Math.cos(u)*(hit?31:28),45+Math.sin(u)*(hit?13:11),hit?4:2,2,hit?white:gold)
+  }
+  for(let f of [-1,1]){
+   let x=160+f*59
+   for(let i=0;i<10;i++){
+    let v=(t*.45+i*.1)%1
+    box(x+f*32*(1-v)-f*28*v,96-45*v,2,2,'#fff2a7')
+   }
+   let r=x-28*f
+   stroke(r,51,r+f*11,52,2,gold);stroke(r,51,r+f*4,60,2,gold)
+  }
+  teaDish(68,0);teaDish(252,1)
+  if(a){scatter(a.x,a.y,a.leaf,32,14);leaf(a.x+4,a.y+9,a.leaf,1)}
+ }
+ function cup(c){
+  const x=c.x,ok=inBand(c),deep=c.level,water=Math.round(137-46*deep)
+  oval(x+3,144,40,10,'#3d1b1799');oval(x,142,40,9,edge);oval(x,141,38,8,'#91c7b2')
+  oval(x,141,34,6,white);oval(x,141,27,4,'#57897b')
+  box(x-20,136,40,8,edge);box(x-18,136,36,6,'#83b6a4')
+  for(let i=0;i<=51;i++){
+   let ww=37-Math.round(i*i/165)
+   box(x-ww,89+i,2*ww+1,1,edge)
+   if(i>=50)continue
+   box(x-ww+2,89+i,2*ww-3,1,'#77a79b')
+   box(x-ww+4,89+i,2*ww-9,1,'#fff9d9')
+   if(i>=48)continue
+   box(x-ww+7,89+i,2*ww-14,1,89+i<water?'#dfefcf':m.leaf?'#e99128':'#94b341')
+   box(x-ww+10,89+i,3,1,'#fffde67a')
+  }
+  oval(x,90,38,7,edge);oval(x,90,36,5,white);oval(x,90,32,4,'#96b7a9')
+  if(deep>0){
+   const a=30-Math.round((water-89)**2/165)
+   oval(x,water,a,3,m.leaf?'#ffca48':'#c9db69')
+   box(x-a+5,water-1,9,1,white)
+   leaf(x+6+Math.cos(t*2)*3,water,m.leaf,0)
+   steam(x,84)
+  }
+  if(c.target){
+   const y=Math.round(137-c.target*46),color=ok?'#178054':'#ffcd4d'
+   for(let i of [-1,1]){
+    const h=x+i*41
+    path(dark,h+6*i,y-7,h-6*i,y,h+6*i,y+7)
+    path(color,h+5*i,y-5,h-3*i,y,h+5*i,y+5)
+   }
+   for(let i=-30;i<31;i+=8){box(x+i,y-1,6,3,'#59391e');box(x+i,y,6,1,color)}
+  }
+  const text=!c.target?(deep<.26?'添 茶':teaName(m)):ok?'正 好':deep>c.target?'偏 多':(c.target*10)+' 分'
+  label(x,159,text,ok||(!c.target&&deep>=.26),!c.target?64:44)
+ }
+ function serveTea(){
+  const c=underSpout(m),x=m.spout
+  for(let a of m.cups)cup(a)
+  const y=m.hold?52+m.lift*10:39
+  if(m.hold){
+   let end=c?Math.max(91,137-c.level*46):139
+   if(!c){oval(x,140,10,3,'#703b2388');oval(x,139,8,2,'#ffd96e')}
+   const w=m.lift>.5?5:m.lift<-.5?3:4
+   box(x-w/2,y,w,end-y+1,'#cd7921')
+   box(x-w/2+1,y,w-1,end-y+1,m.leaf?'#ffcf4a':'#d8de68')
+   for(let i=0;i<5;i++){
+    box(x,y+((t*120+i*15)%(end-y)),1,4,white)
+    const f=(t*3+i*.2)%1
+    box(x+(i%2?1:-1)*f*12,end-18*f*(1-f),2,2,white)
+   }
+  }else for(let i=0;i<7;i++)box(x,44+i*5,2,2,white)
+  pot(x+51,y+14,false,m.hold?-.39-m.lift*.1:0)
+ }
+
+ function cookPan(){
+  const cold=m.cold
+  oval(163,103,113,75,'#45201088')
+  for(let i of [-1,1]){
+   let x=160+i*115
+   oval(x,91,24,19,dark);oval(x,91,21,16,'#c3813a')
+   oval(x,91,15,11,dark);oval(x,91,12,9,'#9b5324')
+   for(let j=-4;j<5;j++)box(x+i*17-4,89+j*3,9,2,'#eebb6b')
+  }
+  oval(160,92,114,83,'#291c19');oval(160,90,112,80,cold?'#fffdcf':'#85888b')
+  oval(160,91,109,78,cold?'#88b4a1':'#333340');oval(160,92,105,75,cold?'#deeace':'#262327')
+  oval(160,95,96,68,cold?'#fef1c9':'#433638')
+  const foodColors=m.i===9||m.i===11?['#407e48','#d7eda0','#93c14d']:m.i===10?['#a54422','#d87724','#ffca75']:['#d7892c','#ffca50','#fff3b5']
+  for(let i=0;i<154;i++){
+   let a=i*2.4,r=Math.sqrt(i/154)
+   box(160+Math.cos(a)*89*r,94+Math.sin(a)*62*r,3,2,foodColors[i%3])
+  }
+  m.food.forEach((a,k)=>{
+   let x=a.x,y=a.y,done=a.mix===1
+   if(!done){
+    for(let j=0;j<36;j++){
+     const u=j*Math.PI/18-Math.PI/2
+     box(x+Math.cos(u)*26-1,y+Math.sin(u)*22-1,3,3,j<36*a.mix?'#71e399':'#ffdb69')
+    }
+   }
+   for(let i=0;i<60;i++){
+    let r=Math.sqrt(1-i/60),v=i*2.4+a.mix*2
+    const q=done?0:1-a.mix
+    let dx=x+(r*19+8*a.mix)*Math.sin(v)+a.dx*q
+    let dy=y+(r*14+4*a.mix)*Math.cos(v)+a.dy*q
+    let b=i%7===1?['#37632e','#76c13c']:i%9===1?['#a63313','#f67530']:i/60<a.mix?foodColors:['#d1aa72','#fff2ca']
+    box(dx-2,dy+1,6,4,b[0]);box(dx-2,dy,5,3,b[1]);box(dx,dy,2,1,'#fff4db')
+   }
+   if(done){
+    oval(x,y,8,8,edge);oval(x,y-1,7,7,'#378568')
+    stroke(x-4,y-1,x-1,y+2,2,white);stroke(x-1,y+2,x+4,y-4,2,white)
+   }
+  })
+  if(!cold){steam(93,60);steam(197,42);steam(130,145)}
+  const [x,y]=m.spoon
+  p.save();p.translate(Math.round(x),Math.round(y));p.rotate(.72)
+  oval(0,3,14,17,'#33201599')
+  box(-5,-72,10,65,dark);box(-3,-70,6,61,'#be6a29');box(-2,-70,2,60,'#ffca68')
+  oval(0,-2,14,16,dark);oval(0,-3,12,14,'#b36829');oval(0,-5,11,12,'#fcbd60');oval(0,-5,9,10,'#d58136')
+  box(-6,-8,2,8,'#ffcf72')
+  p.restore()
+ }
+ if(m.kind==='tea'){
+  tray(m.leaf<0?68:73)
+  if(m.leaf<0)loadTea()
+  else serveTea()
+ }else{tray(0);cookPan()}
+ out.clearRect(0,0,960,540)
+ out.imageSmoothingEnabled=false
+ out.drawImage(m.layer,0,0,960,540)
+ out.fillStyle=white;out.font='bold 34px "Microsoft YaHei",sans-serif';out.textBaseline='middle';out.textAlign='center'
+ for(let [x,y,str] of labels)out.fillText(str,x*3,y*3)
+}
+;
 function music(){
  let w=$('water');w.volume=.6
- if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再听水声')})
+ if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再打开声音')})
  else w.pause()
+}
+function finishOrder(i,good,detail=''){
+ if(view!=='order'||arg!==i)return
+ const first=!s.seats,r=serve(s,i,good)
+ if(!r)return go('tea')
+ tmp.result={k:i,r,worker:s.stores[i].staff,name:detail+places[i][0]+(good&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
+ return change('result')
 }
 function click(action,i,j,b){
  switch(action){
@@ -700,12 +1178,8 @@ function click(action,i,j,b){
  tmp.result={k:i,r,worker,name:line[worker][m.history[1]]}
  return change('result')
  }
- case 'finish':{
- if(view!=='order'||arg!==i)return
- let p=s.stores[i],first=!s.seats,r=serve(s,i,j===1)
- if(!r)return go('tea')
- tmp.result={k:i,r,worker:p.staff,name:places[i][0]+(j&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
- return change('result')}
+ case 'deliver':case 'drain':case 'redoHands':return handAction(action)
+ case 'finish':return finishOrder(i,j===1)
  case 'order':if(!s.stores[i]?.open)return go('shops')
  if(s.paused)return go('tea')
  if(s.stores[i].auto){s.stores[i].auto=false;save();alertMsg('已改为亲自接单。')}
@@ -715,7 +1189,6 @@ function click(action,i,j,b){
  case 'buildit':if(build(s,i)){change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
  case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
  case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
- case 'sip':s.tea=i?'桂花茶':performance.now()-tmp.when>3800?'浓茶':'嫩叶清茶';return change('sip')
  case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
  case 'export':{
  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
@@ -730,6 +1203,7 @@ function click(action,i,j,b){
  }
 }
 document.addEventListener('click',e=>{
+ if(view&&!$('shade').contains(e.target))return
  const button=e.target.closest('button[data-do]');if(!button){if(e.target===$('shade'))go();return}
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
@@ -798,7 +1272,7 @@ function tick(now){
  if(document.hidden||now-lastFrame<40)return
  let dt=Math.min(.2,(now-prev)/1000);prev=lastFrame=now
  environment(now/1000)
- if(view==='steep')$('soup').style.filter=`brightness(${1-Math.min(.44,(now-tmp.when)/14000)}) saturate(1.7)`
+ if(hand)handTick(dt)
  if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
  if(view==='fish'&&tmp.cast){
  let phase=(now-tmp.cast)%12500
@@ -816,10 +1290,11 @@ function tick(now){
  }
  if(now-lastSave>5000&&s.stores.some(p=>p.auto)){lastSave=now;save()}
 }
-addEventListener('resize',resize)
+addEventListener('resize',()=>{releaseHand(hand);resize()})
+addEventListener('blur',()=>releaseHand(hand))
 function saveActive(){if(s.stores.some(p=>p.auto))save()}
 addEventListener('pagehide',saveActive)
-document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){saveActive();$('qin').pause()}music()})
+document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){releaseHand(hand);saveActive();$('qin').pause()}music()})
 readSave();resize();requestAnimationFrame(tick)
 if(s.options.sound){document.addEventListener('pointerdown',()=>music(),{once:true})}
 })();</script>

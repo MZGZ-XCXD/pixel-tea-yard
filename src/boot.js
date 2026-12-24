@@ -1,8 +1,15 @@
 
 function music(){
  let w=$('water');w.volume=.6
- if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再听水声')})
+ if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再打开声音')})
  else w.pause()
+}
+function finishOrder(i,good,detail=''){
+ if(view!=='order'||arg!==i)return
+ const first=!s.seats,r=serve(s,i,good)
+ if(!r)return go('tea')
+ tmp.result={k:i,r,worker:s.stores[i].staff,name:detail+places[i][0]+(good&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
+ return change('result')
 }
 function click(action,i,j,b){
  switch(action){
@@ -35,12 +42,8 @@ function click(action,i,j,b){
  tmp.result={k:i,r,worker,name:line[worker][m.history[1]]}
  return change('result')
  }
- case 'finish':{
- if(view!=='order'||arg!==i)return
- let p=s.stores[i],first=!s.seats,r=serve(s,i,j===1)
- if(!r)return go('tea')
- tmp.result={k:i,r,worker:p.staff,name:places[i][0]+(j&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
- return change('result')}
+ case 'deliver':case 'drain':case 'redoHands':return handAction(action)
+ case 'finish':return finishOrder(i,j===1)
  case 'order':if(!s.stores[i]?.open)return go('shops')
  if(s.paused)return go('tea')
  if(s.stores[i].auto){s.stores[i].auto=false;save();alertMsg('已改为亲自接单。')}
@@ -50,7 +53,6 @@ function click(action,i,j,b){
  case 'buildit':if(build(s,i)){change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
  case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
  case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
- case 'sip':s.tea=i?'桂花茶':performance.now()-tmp.when>3800?'浓茶':'嫩叶清茶';return change('sip')
  case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
  case 'export':{
  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
@@ -65,6 +67,7 @@ function click(action,i,j,b){
  }
 }
 document.addEventListener('click',e=>{
+ if(view&&!$('shade').contains(e.target))return
  const button=e.target.closest('button[data-do]');if(!button){if(e.target===$('shade'))go();return}
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
@@ -133,7 +136,7 @@ function tick(now){
  if(document.hidden||now-lastFrame<40)return
  let dt=Math.min(.2,(now-prev)/1000);prev=lastFrame=now
  environment(now/1000)
- if(view==='steep')$('soup').style.filter=`brightness(${1-Math.min(.44,(now-tmp.when)/14000)}) saturate(1.7)`
+ if(hand)handTick(dt)
  if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
  if(view==='fish'&&tmp.cast){
  let phase=(now-tmp.cast)%12500
@@ -151,9 +154,10 @@ function tick(now){
  }
  if(now-lastSave>5000&&s.stores.some(p=>p.auto)){lastSave=now;save()}
 }
-addEventListener('resize',resize)
+addEventListener('resize',()=>{releaseHand(hand);resize()})
+addEventListener('blur',()=>releaseHand(hand))
 function saveActive(){if(s.stores.some(p=>p.auto))save()}
 addEventListener('pagehide',saveActive)
-document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){saveActive();$('qin').pause()}music()})
+document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){releaseHand(hand);saveActive();$('qin').pause()}music()})
 readSave();resize();requestAnimationFrame(tick)
 if(s.options.sound){document.addEventListener('pointerdown',()=>music(),{once:true})}

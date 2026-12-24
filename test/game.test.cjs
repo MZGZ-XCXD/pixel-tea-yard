@@ -42,3 +42,43 @@ test('拒绝损坏和重复派店存档',()=>{
  for(let corrupt of [null,{}, {format:2}, {...fresh(),coins:-1}, {...fresh(),known:['abc']}, {...fresh(),members:[]}])eq.ok(!valid(corrupt))
  let s=getYard();s.stores[1].open=true;s.stores[0].staff=1;s.stores[1].staff=1;eq.ok(!valid(s))
 })
+
+const {teaRound,pour,teaReady,teaGood,teaName,stirRound,stir,mixed}=require('../src/hands.js')
+test('拖壶分杯，松手、移出杯口与投茶前都不注水',()=>{
+ const m=teaRound(0),[a,b]=m.cups
+ const wait=n=>{for(let i=0;i<n;i++)pour(m,.05)}
+ m.spout=a.x;m.hold={};wait(60);eq.equal(a.level,0)
+ m.leaf=0;m.spout=150;wait(60);eq.equal(a.level,0);eq.equal(b.level,0)
+ m.spout=a.x;wait(34);eq.ok(!teaReady(m));eq.equal(b.level,0)
+ const before=a.level;m.hold=null;wait(90);eq.equal(a.level,before)
+ m.spout=b.x;m.hold={};wait(34)
+ eq.ok(teaGood(m));eq.ok(teaReady(m))
+ wait(120);eq.equal(a.level,before);eq.equal(b.level,1);eq.ok(!teaGood(m));eq.ok(teaReady(m))
+})
+test('六桌茶单可依次达成，分量不一时不能把两杯调换',()=>{
+ for(let n=0;n<6;n++){
+  let m=teaRound(n);m.leaf=m.want;m.hold={}
+  for(let c of m.cups){m.spout=c.x;for(let i=0;i<80&&c.level<c.target;i++)pour(m,.04)}
+  eq.ok(teaGood(m));eq.ok(teaReady(m))
+  m.leaf=1-m.want;eq.ok(!teaGood(m))
+ }
+ const m=teaRound(3)
+ m.leaf=m.want;m.cups[0].level=.8;m.cups[1].level=.5
+ eq.ok(!teaGood(m))
+})
+test('留给自己的三种茶都能写入旧格式',()=>{
+ const m=teaRound(0,true),s=fresh()
+ for(let [leaf,level,name] of [[0,.32,'浓茶'],[0,.8,'嫩叶清茶'],[1,.7,'桂花茶']]){
+  m.leaf=leaf;m.cups[0].level=level;s.tea=teaName(m);eq.equal(s.tea,name);eq.ok(valid(s))
+ }
+})
+test('锅铲不动、只拌一边或在锅外划都不能完成，快速划动能拌到沿途的食材',()=>{
+ const m=stirRound('饭')
+ m.spoon=[0,0];stir(m,320,0);eq.equal(mixed(m),0)
+ m.spoon=[223,91];for(let j=0;j<100;j++)stir(m,223,91)
+ eq.equal(mixed(m),0)
+ for(let j=0;j<4;j++)stir(m,j%2?265:180,91)
+ eq.equal(mixed(m),1)
+ for(let j=1;j<=52;j++)stir(m,160+Math.cos(j*Math.PI/12)*63,91+Math.sin(j*Math.PI/12)*49)
+ eq.equal(mixed(m),6)
+})

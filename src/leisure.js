@@ -29,13 +29,8 @@ const rests={
  arts(){
  dialog('忙里偷闲',note('修好场地，挂上招牌，给熟客留桌。灶房和书屋从第三次留桌起，每次再学一门。')+`<div class="choices">${s.known.slice().sort((a,b)=>a-b).map(i=>button(artIcon(i)+artNames[i],hobbyPath[i])).join('')}</div>`+(s.known.length?'':'<p>檐下还有热水。招呼第一桌，留一杯茶给自己。</p>')+acts(goBtn('去接一桌','tea'),button('小菜牌','goods'),button('画匣','gallery'),button('看风景','hide')),'',true)
  },
- brew(){
- dialog('屋檐下 · 泡茶',`<div class="banner">${icon(0)}</div><h4>给自己留一杯</h4><p>揭盖放茶。嫩叶初泡清甜，桂花多焖片刻更香。</p>${acts(goBtn('添嫩叶','steep:0'),button('放桂花','steep:1'))}`,'arts')
- },
- steep(t){
- tmp.when=performance.now()
- dialog('看汤色 · 随时出汤',`<div style="background:#d7ad72;padding:22px;border-radius:10px"><div id="soup" style="margin:auto;border:12px double #fbf3d7;width:146px;height:146px;background:#ffe4a2;border-radius:50%;box-shadow:0 5px #704122,0 10px 12px #46241a88,inset 0 4px #9354234a;display:grid;place-items:center;color:#59491e">${t?'✿　✿':'❧　❧'}</div></div><p>看茶色慢慢转深，想喝就倒。放一整天也不会坏。</p>${acts(goBtn('出汤，抿一口','sip:'+t),button('重新添茶','brew'))}`,'brew')
- },
+ brew(){openTable(teaRound(0,true),'arts')},
+ cookGame(i){startDish(i,tmp.recipe)},
  sip(){
  dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶给客人','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
  },
@@ -109,7 +104,7 @@ function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),h
 function hobby(action,i,j,b){
  switch(action){
  case 'offerTea':return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
- case 'dish':return makeDish(choices[i][j],i===9?0:i===10?1:i===11?3:4)
+ case 'dish':tmp.recipe=j;return go('cookGame',i)
  case 'drink':if(s.privateWine>0){s.privateWine--;sync();alertMsg('捧一小杯，坐在窗下看水。')}return
  case 'seal':s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};return sync()
  case 'uncork':{let d=s.brewing;if(!d||d.seat+2>s.seats)return;s.brewing=null;if(i===2){s.privateWine=(s.privateWine||0)+1;log(s,'自留一壶'+d.name,0)}return makeDish(d.name,d.name==='米酒'?4:3,true,false,i)}

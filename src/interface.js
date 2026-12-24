@@ -29,6 +29,8 @@ function dialog(title,body,back='',wide=false){
  $('paper').innerHTML=`<div class="bar">${back?`<button aria-label="返回" data-do="${back}">‹</button>`:''}<h2 id="ptitle">${title}</h2><span class="balance">${icon(6)} <span id="purse">${s.coins}</span> 文</span><button data-do="close" aria-label="关闭">×</button></div><div class="content">${body}</div>`
 }
 function go(v='',a=0,keep=false){
+ hand?.sound?.pause()
+ hand=null
  if(view==='draw'&&v!=='draw'){paintPen=null}
  if(view==='qin'&&v!=='qin')$('qin').pause()
  let pos=keep?document.querySelector('.content')?.scrollTop:0
@@ -71,7 +73,7 @@ function update(){
  document.body.classList.toggle('sky1',s.sky===1);document.body.classList.toggle('sky2',s.sky===2)
  $('money').innerHTML=`${icon(6)}${s.coins} 文`
  $('time').innerHTML=`<b>${['☀','☂','◐'][s.sky]}</b> 春日 · ${['晴','雨','暮'][s.sky]}`
- $('tools').innerHTML=tool('sound',s.options.sound?'关闭水声':'听听水声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
+ $('tools').innerHTML=tool('sound',s.options.sound?'关闭环境声和操作声':'听流水和操作声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
  let [chapter,msg,link]=goal()
  $('objective').innerHTML=`<button data-do="${link}"><strong>${chapter}</strong>${msg} ›</button>`
  let id=pending(),portrait=innerWidth<innerHeight,short=innerHeight<570
@@ -96,7 +98,7 @@ function update(){
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>点茶摊招呼第一桌客人，结账后就能遇见阿禾。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听水声。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」就能遇见阿禾。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
@@ -108,6 +110,8 @@ const panels={
  },
  order(k){
  if(!s.stores[k]?.open||s.paused){go('tea');return}
+ if(k===0)return openTable(teaRound(s.stores[0].orders),'tea')
+ if(k===3)return openTable(stirRound('葱花蛋炒饭'),'shop:3')
  let p=s.stores[k],who=p.staff
  const [line,right,other]=requests[k][p.orders%requests[k].length]
  const b=button(right,'finish:'+k+':1'),c=button(other,'finish:'+k+':0')
@@ -207,7 +211,7 @@ Object.assign(panels,{
  },
  settings(){
  dialog('小院手记 · 设置',`<div class="card"><h3 style="user-select:text;color:#99451f">玩家 QQ 群　1126911018</h3><p>群里有游戏攻略和存档分享。我是游戏作者，会在群里答疑，也负责更新游戏。</p>${button('复制群号','copy','mini')}</div>
- <h4>当前版本 v${VERSION}</h4>${acts(button('更新日志','changes'),button('玩法说明','help'),button(s.options.motion?'减少动态':'恢复动态','motion'),button(s.options.sound?'关闭水声':'听水声','sound'))}
+ <h4>当前版本 v${VERSION}</h4>${acts(button('更新日志','changes'),button('玩法说明','help'),button(s.options.motion?'减少动态':'恢复动态','motion'),button(s.options.sound?'关闭环境声和操作声':'开启环境声和操作声','sound'))}
  <h4>${saving?'本机存档':'当前只能临时保存，请导出备份'}</h4><p>关页后生意暂停。更换浏览器、移动离线文件或更新版本前，请先导出备份。</p>
  ${acts(goBtn('导出存档','export'),button('导入存档','import'))}<hr style="margin:22px 0 15px;border:1px solid #deb678">${button('清空存档','clear','red')}`)
  },
@@ -218,6 +222,6 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })
