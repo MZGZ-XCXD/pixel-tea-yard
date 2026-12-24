@@ -12,7 +12,9 @@ function finishOrder(i,good,detail=''){
  return change('result')
 }
 function click(action,i,j,b){
- if(guiding&&action==='brew')return endGuide(false,true)
+ if(lesson)lesson.action=action
+ if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
+ if(action==='study')return rehearseLesson(i)
  switch(action){
  case 'practice':return startGuide(true)
  case 'close':return go()
@@ -148,11 +150,13 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!['clear','load','ask','settings'].includes(view)){
+ if(!lesson&&!['clear','load','ask','settings','classes'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
+ if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)
  if(['tea','shop','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
- if(!view)alertMsg('掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
+ const unlocked=events.find(e=>e.learned>=0)
+ if(!view)alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
  }
  s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
  }

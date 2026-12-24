@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path')
 const root=path.resolve(__dirname,'..')
 const read=p=>fs.readFileSync(path.join(root,p),'utf8').trim()
-let code=['world','interface','leisure','hands','table','guide','boot'].map(x=>read(`src/${x}.js`)).join('\n;\n')
+let code=['world','interface','leisure','hands','table','guide','lessons','boot'].map(x=>read(`src/${x}.js`)).join('\n;\n')
 const ver=code.match(/VERSION="(.*?)"/)[1]
 let html=read('src/page.html').replace('/*STYLE*/',()=>read('src/main.css')).replace('/*GAME*/',()=>`"use strict";\n(()=>{\n${code}\n})();`)
 const outputs=['index.html','dist/pixel-tea-yard.html']

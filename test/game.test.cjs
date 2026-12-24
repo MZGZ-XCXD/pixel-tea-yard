@@ -120,3 +120,51 @@ test('引导依次照亮两盏茶，挪壶时不会给上一杯添水',()=>{
  for(let i=0;i<60;i++)pour(m,.05)
  eq.equal(guideCup(m),-1);eq.ok(teaReady(m))
 })
+
+const {LESSON,markLesson,learn}=require('../src/world.js')
+test('16 项闲趣分别记引导进度，旧档不会补弹已解锁的课',()=>{
+ const s=fresh()
+ s.known=[0,2]
+ eq.ok(valid(s));eq.equal(s.lessons,undefined)
+ eq.equal(learn(s,2),'');eq.equal(s.lessons,undefined)
+ for(const i of [1,3,4,5,6,7,8,9,10,11,12,13,14,15]){
+  eq.ok(learn(s,i));eq.equal(s.lessons[i],LESSON.NEW)
+  const state=i%2?LESSON.SKIPPED:LESSON.DONE
+  markLesson(s,i,state);eq.equal(learn(s,i),'');eq.equal(s.lessons[i],state)
+ }
+ eq.equal(s.lessons[2],0)
+ const saved=JSON.parse(JSON.stringify(s))
+ eq.ok(valid(saved));eq.deepEqual(s.lessons,saved.lessons)
+ s.lessons[2]=-1;eq.equal(valid(s),false)
+ s.lessons=[1,2];eq.equal(valid(s),false)
+})
+test('茶棚、木台、灶房和书屋的解锁会报出对应课程，自动接客也保留待学标记',()=>{
+ const s=fresh()
+ eq.equal(serve(s,0).learned,0);eq.equal(s.lessons[0],LESSON.NEW)
+ s.built=[0,1,2,3,4,5]
+ const lessons=[]
+ for(const [sign,count] of [[0,1],[1,1],[2,1],[3,1],[4,8],[5,5]]){
+  s.sign=sign
+  for(let i=0;i<count;i++)lessons.push(serve(s,0).learned)
+ }
+ eq.deepEqual(lessons,[1,2,3,4,5,-1,7,8,9,10,11,12,6,-1,13,14,15])
+ eq.ok(s.lessons.slice(0,17).every(n=>n===LESSON.NEW))
+ markLesson(s,12,LESSON.AGING);serve(s,0);eq.equal(s.lessons[12],LESSON.AGING)
+ const a=fresh()
+ serve(a,0);eq.ok(build(a,1));eq.ok(story(a,0,0));eq.ok(assign(a,0,0))
+ a.members[0].xp=5;a.members[0].work[0]=5
+ eq.ok(story(a,0,0));eq.ok(story(a,0,0));eq.equal(a.lessons[23],LESSON.NEW)
+ eq.ok(toggleAuto(a,0));eq.equal(advance(a,14)[0].learned,2);eq.equal(a.lessons[2],LESSON.NEW)
+ markLesson(a,2,LESSON.LATER);advance(a,14);eq.equal(a.lessons[2],LESSON.LATER)
+})
+test('街铺只有开张成功才登记课程，每间分开保存',()=>{
+ const s=fresh()
+ eq.equal(openShop(s,1),false);eq.equal(s.lessons,undefined)
+ s.seats=18;s.coins=2000;s.visited.fill(3);s.shopSales=1;s.party=true;s.soldDrink=true;s.garden={type:1,seat:1};s.paintings=[{seen:true}]
+ for(let k=1;k<=6;k++){
+  s.seats+=3;eq.ok(openShop(s,k))
+  eq.equal(s.lessons[k+16],LESSON.NEW)
+  markLesson(s,k+16,LESSON.DONE)
+  eq.equal(openShop(s,k),false);eq.equal(s.lessons[k+16],LESSON.DONE)
+ }
+})

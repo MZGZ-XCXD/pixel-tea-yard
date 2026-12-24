@@ -95,7 +95,7 @@ function openTable(m,back){
   }else{
    // Drag the handle without a jump, or point directly at a cup for a steady hand.
    m.hold={id:e.pointerId,offset:y<92&&Math.abs(x-m.spout-51)<57?x-m.spout:0,start:y}
-   if(guiding){
+   if(guiding&&!lesson){
     m.hold.aim=guideCup(m)
     if(m.hold.aim<0){m.hold=null;return}
     if(y>=84)m.hold.offset=x-m.cups[m.hold.aim].x

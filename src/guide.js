@@ -39,6 +39,7 @@ function teaLesson(m){
   ['serve',1,'多斟了一点，照样能收十六文。直接上茶，或回壶再练一遍。','deliver','drain']
 }
 function guideStep(){
+ if(lesson)return planLesson()
  if(!view)return openingLine(s)
  switch(view){
  case 'order':return teaLesson(hand)
@@ -60,6 +61,7 @@ function startGuide(practice=false){
  guiding=true
  document.body.classList.add('learning')
  $('coach').hidden=false
+ $('speaker').textContent=folks[0].name
  $('teacherFace').innerHTML=face(0)
  $('guideMode').textContent=practice?'练习 · 不存档':'新手引导'
  go(resumePoint(s)||'')
@@ -68,6 +70,7 @@ function restoreGuide(){
  if((saving&&ownSnapshot===null)||resumePoint(s)!==null)startGuide()
 }
 function endGuide(skip=true,brew=false){
+ if(lesson)return closeLesson()
  const back=rehearsal
  for(const el of guideTargets)el.classList.remove('litTarget')
  guiding=false;rehearsal=null;guidePlan=null;guideTargets=[];guideLayout=''
@@ -184,9 +187,9 @@ function guideSync(reset=false){
  if(!plan)return endGuide()
  const [step,chapter,line,...actions]=plan
  const scope=view?$('paper'):step==='welcome'?$('points'):$('dock')
- const targets=actions.map(a=>scope.querySelector(`[data-do="${a}"]`))
+ const targets=actions.map(a=>a.startsWith('@')?scope.querySelector(a.slice(1)):scope.querySelector(`[data-do="${a}"]`))
  if(targets.some(el=>!el))return endGuide()
- const changed=reset||!guidePlan||step!==guidePlan[0]||targets[0]!==guideTargets[0]
+ const changed=reset||!guidePlan||step!==guidePlan[0]||targets.length!==guideTargets.length||targets.some((el,i)=>el!==guideTargets[i])
  if(changed){
   for(const el of guideTargets)el.classList.remove('litTarget')
   for(const el of targets)el.classList.add('litTarget')
@@ -194,25 +197,30 @@ function guideSync(reset=false){
   $('guideChapter').textContent=chapterNames[chapter]
   $('guideDots').innerHTML=chapterNames.map((_,i)=>`<i class="${i<=chapter?'lit':''}"></i>`).join('')
   $('exitGuide').textContent=step==='finish'?(rehearsal?'回原小院':'结束引导'):rehearsal?'退出练习':'跳过教程'
+  if(lesson)styleLesson(step,chapter)
   if(targets.length&&view){
    const area=$('paper').querySelector('.content')
-   const top=targets[0].getBoundingClientRect().top,bot=targets.at(-1).getBoundingClientRect().bottom
+   const top=Math.min(...targets.map(el=>el.getBoundingClientRect().top)),bot=Math.max(...targets.map(el=>el.getBoundingClientRect().bottom))
    const r=area.getBoundingClientRect()
    if(top<r.top+4||bot>r.bottom-4)area.scrollTop+=(top+bot-r.top-r.bottom)/2
   }
  }
  guidePlan=plan;guideTargets=targets
  if($('guideLine').textContent!==line)$('guideLine').textContent=line
- const boxes=focusBoxes(step)
+ const boxes=lesson&&!targets.length?[]:focusBoxes(step)
  const signature=[step,line,innerWidth,innerHeight,...boxes.flatMap(b=>[b.x,b.y,b.w,b.h].map(Math.round))].join('|')
  if(changed||signature!==guideLayout){
-  drawSpots(boxes,step);placeTeacher(boxes,step);guideLayout=signature
+  drawSpots(boxes,step)
+  if(lesson)$('hintArrow').hidden=true
+  else placeTeacher(boxes,step)
+  guideLayout=signature
  }
 }
 
 // The mask is visual. Events still reach the actual highlighted controls.
 function guideAllows(e){
  if(!guiding||$('teacher').contains(e.target))return true
+ if(lesson&&guidePlan?.[0]==='learned')return false
  if(guideTargets.some(b=>b.contains(e.target)))return true
  if(!guideTargets.length&&e.target===$('table')){
   if(e.type==='click'||hand?.hold)return true
@@ -229,16 +237,26 @@ function guideGuard(e){
  e.stopImmediatePropagation()
 }
 function bindGuide(){
+ // Some touch browsers suppress the first tap just after a circular drag.
+ // Only recover a tap released over the same, still pending serving button.
+ document.addEventListener('pointerup',e=>{
+  if(!lesson||e.pointerType!=='touch'||!hand)return
+  const button=e.target.closest('button.litTarget[data-do="deliver"]')
+  if(!button||button.disabled||document.elementFromPoint(e.clientX,e.clientY)!==button)return
+  const round=hand
+  setTimeout(()=>{if(hand===round&&lesson&&guideTargets.includes(button)&&!button.disabled)button.click()},300)
+ })
 for(const type of ['pointerdown','click','contextmenu'])document.addEventListener(type,guideGuard,true)
 document.addEventListener('keydown',e=>{
  if(!guiding)return
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endGuide();return}
  if(e.key==='Tab'){
   e.preventDefault();e.stopImmediatePropagation()
-  const buttons=[...guideTargets,$('exitGuide')]
+  const buttons=lesson&&guidePlan[0]==='learned'?[$('lessonOK')]:[...guideTargets.filter(b=>b.matches('button,input')),$('exitGuide')]
   const i=buttons.indexOf(document.activeElement)
   buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length].focus({preventScroll:true})
  }
 },true)
 $('exitGuide').onclick=()=>endGuide(guidePlan[0]!=='finish'||!!rehearsal)
+$('lessonOK').onclick=()=>{if(lesson)closeLesson()}
 }
