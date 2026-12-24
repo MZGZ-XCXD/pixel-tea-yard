@@ -43,7 +43,7 @@ test('拒绝损坏和重复派店存档',()=>{
  let s=getYard();s.stores[1].open=true;s.stores[0].staff=1;s.stores[1].staff=1;eq.ok(!valid(s))
 })
 
-const {teaRound,pour,teaReady,teaGood,teaName,stirRound,stir,mixed}=require('../src/hands.js')
+const {teaRound,pour,teaReady,inBand,teaGood,teaName,stirRound,stir,mixed}=require('../src/hands.js')
 test('拖壶分杯，松手、移出杯口与投茶前都不注水',()=>{
  const m=teaRound(0),[a,b]=m.cups
  const wait=n=>{for(let i=0;i<n;i++)pour(m,.05)}
@@ -81,4 +81,42 @@ test('锅铲不动、只拌一边或在锅外划都不能完成，快速划动�
  eq.equal(mixed(m),1)
  for(let j=1;j<=52;j++)stir(m,160+Math.cos(j*Math.PI/12)*63,91+Math.sin(j*Math.PI/12)*49)
  eq.equal(mixed(m),6)
+})
+
+const {resumePoint,openingLine,guideCup}=require('../src/guide.js')
+test('阿禾的引导按实际进度续接，两条路都只用一桌茶钱',()=>{
+ for(let n of [0,1]){
+  const s=fresh()
+  eq.equal(resumePoint(s),null)
+  s.tutorial='active'
+  eq.equal(resumePoint(s),'')
+  eq.equal(openingLine(s)[0],'welcome')
+  serve(s,0,true)
+  eq.equal(resumePoint(s),'story')
+  eq.ok(story(s,0,n));eq.equal(resumePoint(s),'person')
+  eq.ok(assign(s,0,0))
+  eq.equal(resumePoint(s),'');eq.equal(openingLine(s)[0],'yard')
+  eq.ok(build(s,n));eq.equal(s.coins,0);eq.equal(s.seats,1)
+  eq.equal(openingLine(s)[0],'rest')
+  eq.ok(openingLine(s)[2].includes(n?'船夫':'棋友'))
+  eq.ok(valid(JSON.parse(JSON.stringify(s))))
+  for(const mark of ['done','skipped',undefined]){
+   s.tutorial=mark;eq.equal(resumePoint(s),null)
+  }
+ }
+})
+test('引导依次照亮两盏茶，挪壶时不会给上一杯添水',()=>{
+ const m=teaRound(0),[a,b]=m.cups
+ m.leaf=0;m.spout=b.x;m.hold={aim:guideCup(m)}
+ eq.equal(m.hold.aim,0)
+ pour(m,.05);eq.equal(b.level,0)
+ m.spout=a.x
+ for(let i=0;i<35;i++)pour(m,.05)
+ eq.ok(inBand(a));eq.equal(guideCup(m),1)
+ m.hold={aim:guideCup(m)}
+ const level=a.level
+ pour(m,.05);eq.equal(a.level,level)
+ m.spout=b.x
+ for(let i=0;i<60;i++)pour(m,.05)
+ eq.equal(guideCup(m),-1);eq.ok(teaReady(m))
 })

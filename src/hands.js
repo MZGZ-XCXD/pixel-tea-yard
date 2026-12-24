@@ -21,6 +21,7 @@ function underSpout(m){return m.cups.find(c=>Math.abs(c.x-m.spout)<=32)}
 function pour(m,dt){
  const c=underSpout(m)
  if(!m.hold||m.leaf<0||!c)return
+ if(m.hold.aim!==undefined&&c!==m.cups[m.hold.aim])return
  // The narrower stream near the requested line gives time to lift one's hand.
  const rate=(.4+.12*m.lift)*(inBand(c) ? .54 : 1)
  c.level=Math.min(1,c.level+rate*Math.min(.08,dt))
@@ -94,6 +95,11 @@ function openTable(m,back){
   }else{
    // Drag the handle without a jump, or point directly at a cup for a steady hand.
    m.hold={id:e.pointerId,offset:y<92&&Math.abs(x-m.spout-51)<57?x-m.spout:0,start:y}
+   if(guiding){
+    m.hold.aim=guideCup(m)
+    if(m.hold.aim<0){m.hold=null;return}
+    if(y>=84)m.hold.offset=x-m.cups[m.hold.aim].x
+   }
   }
   if(s.options.sound&&!m.cold&&(!tea||m.leaf>=0)){
    effect.volume=tea ? .72 : .28

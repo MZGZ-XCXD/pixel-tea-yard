@@ -1,10 +1,18 @@
 # 闲来小院
 
-**v0.2.0　亲手斟一盏**　·　单人像素经营游戏
+**v0.3.0　阿禾带您开张**　·　单人像素经营游戏
 
-[在线游玩](https://mzgz-xcxd.github.io/pixel-tea-yard/) · [下载单文件离线版](https://github.com/MZGZ-XCXD/pixel-tea-yard/releases/download/v0.2.0/pixel-tea-yard.html) · [本次发布](https://github.com/MZGZ-XCXD/pixel-tea-yard/releases/tag/v0.2.0) · [更新日志](CHANGELOG.md) · [问题日志](问题日志.md)
+[在线游玩](https://mzgz-xcxd.github.io/pixel-tea-yard/) · [下载单文件离线版](https://github.com/MZGZ-XCXD/pixel-tea-yard/releases/download/v0.3.0/pixel-tea-yard.html) · [本次发布](https://github.com/MZGZ-XCXD/pixel-tea-yard/releases/tag/v0.3.0) · [更新日志](CHANGELOG.md) · [问题日志](问题日志.md)
 
 春天的青溪渡，茶摊前来了两个赶集的人。给他们斟一壶茶，收下 16 文。先给棋友搭棚，还是把渡口的旧木台修好？
+
+## 阿禾的新手教程
+
+新档开场，阿禾会先在摊边搭把手。跟着她的对话，操作金框里亮起来的地方。暗下去的按钮暂时点不动。投茶时，从亮着的茶碟拖到壶口。斟茶时，按住亮着的杯子，等阿禾提醒就松手。
+
+- 从第一桌到收钱、留人、分工、营造和品茶，都在自己的小院里完成。茶棚和木台任选一个，都会花掉第一桌挣来的 16 文。
+- 点「跳过教程」或按 Esc 即可自己经营。跳过不会撤销已有收支。引导途中刷新，已办完的事保留，未上桌的茶要重新泡。
+- 已有存档不会强制进入教程。想再试试，点右上角齿轮，选「新手教程」。练习用一座临时小院，退出或刷新都不会把练习进度写进原档。
 
 ## 从第一桌到第一位掌柜
 
@@ -40,9 +48,9 @@
 点右上角齿轮查看版本、更新日志、攻略群与存档操作。**玩家 QQ 群 1126911018**，群里有游戏攻略和存档分享，作者会在群里答疑并负责游戏更新。
 
 - 页面隐藏或关闭时停止营业，回来接着玩。点喇叭听溪水、斟茶声和热锅声，点眼睛收起按钮。
-- 存档格式 1，兼容 v0.1.0，默认用浏览器本地存储。网页版和离线版各自保存。手机、电脑间可用 JSON 文件导出和导入。更换浏览器、改离线文件名、移动或升级文件前，建议导出备份。
+- 存档格式 1，兼容 v0.1.0 和 v0.2.0，默认用浏览器本地存储。网页版和离线版各自保存。手机、电脑间可用 JSON 文件导出和导入。更换浏览器、改离线文件名、移动或升级文件前，建议导出备份。
 - 离线版下载后用桌面浏览器直接打开 HTML 文件即可，不依赖服务器。若浏览器限制本地读写，请导出备份。清空前会再次确认，只删除当前环境的本作存档。
 
 ## 本地构建
 
-使用 Node.js 20 或更高版本，无需安装项目依赖。运行 `node --test test/game.test.cjs` 检查经营与小游戏规则，运行 `node tools/build.cjs` 从 `src` 和 `assets` 同时生成 `index.html` 与 `dist/pixel-tea-yard.html`。主场景和人物使用内置图像生成工具创作。操作台的茶具、锅铲与食材由 Canvas 绘制。环境声、操作声与琴声由 Sound 生成。
+使用 Node.js 20 或更高版本，无需安装项目依赖。运行 `node --test test/game.test.cjs` 检查经营、小游戏与引导规则，运行 `node tools/build.cjs` 从 `src` 和 `assets` 同时生成 `index.html` 与 `dist/pixel-tea-yard.html`。主场景和人物使用内置图像生成工具创作。操作台的茶具、锅铲与食材由 Canvas 绘制。环境声、操作声与琴声由 Sound 生成。

@@ -126,3 +126,73 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
  .hands .request .icon{display:none}.hands .cue b{padding:3px}.hands .serve .btn{font-size:13px;padding:5px 6px;min-height:36px}
  .hands .serve .go{min-width:30%}.hands .ordinary{margin-top:8px;font-size:12px}
 }
+
+/* 阿禾在茶摊边的对话。挪动提示框时，操作台和原来的按钮留在原位。 */
+.learning #paper,.learning .pin.main{animation:none}
+.learning #toast{display:none}
+.learning .content{overflow:hidden}
+.learning button:hover:enabled{translate:none}
+#coach,#dimmer{position:fixed;inset:0;pointer-events:none;width:100%;height:100%;z-index:30}
+#teacher{position:absolute;z-index:32;display:flex;align-items:center;gap:17px;width:min(514px,calc(100vw - 24px));pointer-events:auto;
+ background:radial-gradient(ellipse at 50% 20%,#fffbee,#ffebbc 83%);color:#452713;
+ padding:15px 19px 16px 15px;border:4px solid #472510;border-radius:15px;
+ box-shadow:0 4px #241307,0 10px 24px #150c0780,inset 0 0 0 3px #d38d47,inset 0 0 0 5px #ffecaa,inset 0 0 0 6px #dbac66}
+#teacherFace{align-self:center;position:relative;border-radius:10px;flex:none;isolation:isolate;width:100px;aspect-ratio:1;
+ background:radial-gradient(ellipse at 54% 95%,#fff5a7 5%,#ced687 38%,#7cac78 71%,#3c7761);
+ border:3px solid #653916;box-shadow:inset 0 0 0 2px #f5d992,0 2px #c28845}
+#teacherFace .face{position:absolute;bottom:-1px;left:-5%;width:110%;filter:drop-shadow(0 2px #36221844)}
+.guideText{flex:1;min-width:0}
+.speakerRow{display:flex;align-items:center;gap:10px}
+#speaker{font:900 23px/1.3 var(--serif);color:#18634f;letter-spacing:2px}
+#guideChapter{font-size:14px;font-weight:700;color:#995129;padding-left:9px;border-left:1px solid #cf9d53;line-height:1.1}
+#guideDots{display:flex;gap:5px}
+#guideDots i{width:7px;height:7px;background:#ebcf94;transform:rotate(45deg);border:1px solid #c4965d}
+#guideDots .lit{background:#398267;border-color:#1e644e}
+#exitGuide{margin-left:auto;color:#815032;font-size:14px;line-height:1.2;min-height:35px;text-decoration:underline;text-underline-offset:4px}
+#guideLine{font:700 19px/1.56 var(--serif);margin-top:3px}
+#guideMode{display:block;position:absolute;left:21px;bottom:10px;font-size:11px;letter-spacing:1px;font-weight:700;padding:3px 6px;color:#fff3bf;background:#285d4e;border:2px solid #e8bd78;box-shadow:0 1px #50270c;border-radius:5px;line-height:1.1;text-align:center;min-width:88px}
+#hintArrow{position:absolute;width:24px;height:16px;z-index:31;background:#ffe071;clip-path:polygon(0 0,100% 0,50% 100%);translate:-50% -50%;animation:hint 1.2s ease-in-out infinite}
+#hintArrow:after{content:'';position:absolute;inset:2px 4px 5px;background:#fffbd5;clip-path:inherit}
+#hintArrow.up{rotate:180deg}
+@keyframes hint{50%{transform:translateY(3px)}}
+.reduce #hintArrow{animation:none}
+body[data-lesson="choose"] .cards .card:nth-child(n+3){display:none}
+body[data-lesson="choose"] .cards{grid-template-columns:1fr 1fr}
+body[data-lesson="choose"] .cards .acts .btn{width:100%}
+body[data-lesson="choose"] .cards .card .row{flex-wrap:wrap;gap:6px}
+@media(max-width:580px),(max-height:550px){
+ #teacher{gap:10px;padding:11px 14px 14px 11px;border-width:3px}
+ #teacherFace{width:71px}
+ #guideMode{min-width:67px;left:16px;font-size:10px;letter-spacing:0;bottom:9px;padding:2px 3px}
+ #guideLine{font-size:16px;line-height:1.47;margin-top:0}
+ #speaker{font-size:19px;letter-spacing:1px}
+ #exitGuide{font-size:13px;min-height:31px}
+ #guideChapter{font-size:13px;padding-left:6px}.speakerRow{gap:7px}
+ #guideDots{gap:4px}#guideDots i{width:5px;height:5px}
+ body[data-lesson="choose"] .cards .card{padding:8px}
+ body[data-lesson="choose"] .cards .icon{display:none}
+ body[data-lesson="choose"] .cards .card p{font-size:12px}
+ body[data-lesson="choose"] .cards .card .btn{padding:6px 2px;font-size:13px}
+ body[data-lesson="choose"] .cards .card h3{font-size:15px}
+}
+@media(max-width:375px){
+ #teacherFace{width:61px}#guideDots{display:none}
+ #guideLine{font-size:15px}#guideMode{min-width:61px;left:14px;font-size:9px}
+}
+#teacher.aside{flex-direction:column;gap:3px;padding:12px}
+#teacher.aside #guideMode{position:static;min-width:0;margin:6px auto 0;width:max-content}
+#teacher.aside #guideDots{display:none}
+#teacher.aside #guideLine{font-size:15px}
+#teacher.aside #teacherFace{width:62px}
+@media(prefers-reduced-motion:reduce){#hintArrow{animation:none}}
+
+.learning button:not(.litTarget):not(#exitGuide){cursor:default}
+body:is([data-lesson="invite"],[data-lesson="join"]) #shade{background:transparent;backdrop-filter:none}
+body:is([data-lesson="invite"],[data-lesson="join"]) #paper{transform:translateY(min(12dvh,84px));background:none;box-shadow:none;border:none}
+body:is([data-lesson="invite"],[data-lesson="join"]) #paper .bar,
+body:is([data-lesson="invite"],[data-lesson="join"]) .content>:not(.acts),
+body[data-lesson="join"] .acts button:not(.litTarget){display:none}
+body:is([data-lesson="invite"],[data-lesson="join"]) #paper .content{padding:10px 4px}
+body:is([data-lesson="invite"],[data-lesson="join"]) #paper .acts{margin:0;gap:18px;justify-content:center}
+body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176px}
+@media(max-width:430px){body[data-lesson="invite"] #paper .acts{gap:14px;flex-direction:column}}

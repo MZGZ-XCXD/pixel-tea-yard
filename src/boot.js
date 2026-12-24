@@ -12,7 +12,9 @@ function finishOrder(i,good,detail=''){
  return change('result')
 }
 function click(action,i,j,b){
+ if(guiding&&action==='brew')return endGuide(false,true)
  switch(action){
+ case 'practice':return startGuide(true)
  case 'close':return go()
  case 'home':s.street=false;return change()
  case 'street':s.street=!s.street;return change()
@@ -22,6 +24,7 @@ function click(action,i,j,b){
  case 'sound':s.options.sound=!s.options.sound;music();return sync()
  case 'pause':s.paused=!s.paused;change();return alertMsg(s.paused?'全院歇业，想做什么都行。':'开门迎客。')
  case 'move':{let k=tmp.to;if(!assign(s,i,k))return go('team')
+ if(guiding)return change()
  change('person',i);alertMsg(folks[i].name+(k>=0?'已到'+places[k][0]:'在院里休息'));return}
  case 'ask':tmp.to=j;return go('ask',i)
  case 'reply':if(!story(s,i,j))return go('team');return change('reply',i)
@@ -50,7 +53,7 @@ function click(action,i,j,b){
  return go('order',i)
  case 'scatter':s.scatter=!s.scatter;return sync()
  case 'sign':if(has(s,i)){s.sign=i;s.scatter=false;change('tea');alertMsg('已挂「'+builds[i][4]+'」，给熟客留桌。')}return
- case 'buildit':if(build(s,i)){change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
+ case 'buildit':if(build(s,i)){if(guiding)return change();change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
  case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
  case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
  case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
@@ -58,10 +61,10 @@ function click(action,i,j,b){
  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
  let a=document.createElement('a');a.href=url;a.download='闲来小院-'+s.seats+'席.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);return}
  case 'import':$('file').value='';$('file').click();return
- case 'replace':if(!valid(deferred))return; s=deferred;deferred=null;saving=true;tmp={};change();music();return alertMsg('存档已导入')
+ case 'replace':if(!valid(deferred))return; s=deferred;deferred=null;saving=true;tmp={};change();restoreGuide();music();return alertMsg('存档已导入')
  case 'reset':if(view!=='clear')return
  s=fresh();tmp={};deferred=null;try{localStorage.removeItem(KEY);ownSnapshot=null;saving=true}catch{saving=false}
- go();music();return alertMsg('小院已重新开张。')
+ go();startGuide();music();return
  default:if(Object.hasOwn(panels,action)||Object.hasOwn(rests,action))return go(action,i)
  hobby(action,i,j,b)
  }
@@ -137,6 +140,7 @@ function tick(now){
  let dt=Math.min(.2,(now-prev)/1000);prev=lastFrame=now
  environment(now/1000)
  if(hand)handTick(dt)
+ if(guiding)guideSync()
  if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
  if(view==='fish'&&tmp.cast){
  let phase=(now-tmp.cast)%12500
@@ -154,10 +158,10 @@ function tick(now){
  }
  if(now-lastSave>5000&&s.stores.some(p=>p.auto)){lastSave=now;save()}
 }
-addEventListener('resize',()=>{releaseHand(hand);resize()})
+addEventListener('resize',()=>{releaseHand(hand);resize();guideSync(true)})
 addEventListener('blur',()=>releaseHand(hand))
 function saveActive(){if(s.stores.some(p=>p.auto))save()}
 addEventListener('pagehide',saveActive)
 document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){releaseHand(hand);saveActive();$('qin').pause()}music()})
-readSave();resize();requestAnimationFrame(tick)
+bindGuide();readSave();resize();restoreGuide();requestAnimationFrame(tick)
 if(s.options.sound){document.addEventListener('pointerdown',()=>music(),{once:true})}

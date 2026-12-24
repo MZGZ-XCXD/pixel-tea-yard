@@ -1,5 +1,5 @@
 
-const VERSION="0.2.0", KEY="pixel-tea-yard:save:1"
+const VERSION="0.3.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','两只茶盏','一页旧账'],
  lines:[
