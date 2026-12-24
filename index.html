@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#432e23"><title>闲来小院 · 青溪渡</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
+:root{--yard:url(assets/yard.webp?v=0.1.0);--street:url(assets/street.webp?v=0.1.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+body{background:#25352d;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transition:filter .14s,translate .14s}button:focus-visible{outline:3px solid #20cfae;outline-offset:3px}button:disabled{cursor:default;filter:grayscale(.45);opacity:.64}
+button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enabled{translate:0 2px}button,small{font-weight:700}small{font-size:.8em} [hidden]{display:none!important}
+#world,#land,#back,#sky,#decor,#points{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}#world{isolation:isolate}
+#land{z-index:-1}#back{background:center/cover var(--yard);transition:filter .6s}body.street #back{background-image:var(--street)}
+#land:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 7vw #29140237;background:linear-gradient(180deg,#2e302c22,transparent 18%,transparent 77%,#141e1d4f);pointer-events:none}
+.sky1 #back{filter:brightness(.85) saturate(.7) hue-rotate(5deg)}.sky2 #back{filter:sepia(.55) saturate(1.48) brightness(.85)}.sky2 #land:after{background:linear-gradient(#bc402062,#b7411108,#3e193366)}
+#points,#decor,header{pointer-events:none}#points button,header button{pointer-events:auto}
+.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.1.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
+.face{background-image:url(assets/faces.webp?v=0.1.0);background-size:200% 200%;width:82px}
+header{position:absolute;left:var(--pad);right:var(--pad);top:max(calc(var(--pad)*.74),env(safe-area-inset-top));display:flex;align-items:center;gap:22px}
+#brand{white-space:nowrap;font:900 clamp(31px,3.25vw,58px)/1.14 var(--serif);letter-spacing:.01em;color:#fff6d6;filter:drop-shadow(0 3px 0 #482411) drop-shadow(0 2px 6px #52230a8c);text-shadow:-2px -2px 0 #482411,2px -2px #482411,-2px 2px #482411,2px 2px #482411,0 3px #b67840}
+#brand small{display:inline-block;writing-mode:vertical-rl;vertical-align:middle;text-shadow:none;background:#ae3120;color:#fff9de;font:700 .28em/1.25 var(--serif);letter-spacing:.07em;border:1px solid #fff2ce;margin-left:7px;padding:3px 0}
+#states,#tools{display:flex;align-items:center;gap:12px}#tools{margin-left:auto}#tools button,#states button,.pin,#show{border:3px solid #482916;border-radius:10px;box-shadow:inset 0 0 0 2px #ffe6a4,inset 0 -5px #d39450,0 3px 0 #703413,0 5px 10px #2d14095c;background:linear-gradient(#fff2c1,#ffda88);color:#502e16;display:flex;align-items:center;justify-content:center}
+#tools button{width:46px;height:46px}svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.15}
+#states button{background:linear-gradient(#57341f,#3a2016);box-shadow:inset 0 0 0 2px #ad6b34,0 2px 0 #452615,0 4px 10px #190b0855;color:#fff3cc;padding:3px 16px 4px 11px;min-height:42px;font-size:16px;gap:8px;white-space:nowrap}
+#states .icon{width:30px}#time b{font-size:21px;line-height:1.12;color:#ffcf4b}
+#objective{position:absolute;left:var(--pad);top:calc(max(calc(var(--pad)*.74),env(safe-area-inset-top)) + clamp(54px,5vw,84px))}
+#objective button{position:relative;display:flex;align-items:center;gap:10px;background:#321d13df;color:#fff4cf;border-radius:6px;padding:9px 15px 10px 12px;border:2px solid #6a3a24;box-shadow:inset 0 0 0 1px #de9f55,0 3px 0 #30190e88;font-size:14px;text-align:left;letter-spacing:.03em}
+#objective button:before{content:'◆';font-size:18px;color:#fadb81}#objective strong{color:#ffcd68;padding-right:9px;border-right:1px solid #b88852}
+.pin{position:absolute;transform:translate(-50%,-100%);padding:7px 15px 9px;font-size:clamp(15px,1.28vw,23px);min-height:44px;gap:6px;white-space:nowrap;letter-spacing:.04em}
+.pin:after{content:'';position:absolute;bottom:-9px;left:calc(50% - 6px);width:12px;height:12px;transform:rotate(45deg);background:#e9b65c;border:solid #482916;border-width:0 3px 3px 0}
+.pin.main{background:linear-gradient(#ffbe4d,#ef7a28);color:#4b240c;border-color:#522714;font-size:clamp(17px,1.52vw,25px);padding:6px 17px 9px 10px;box-shadow:inset 0 0 0 2px #ffdf75,inset 0 -5px #de6a22,0 3px 0 #612e15,0 5px 12px #48280d5c;animation:float 3.2s ease-in-out infinite}
+.pin.main:after{background:#f19428}.pin i{width:32px}.pin .face{width:38px}
+.pin.sign{font-size:clamp(14px,1.16vw,19px);background:#4a291be8;color:#ffecc1;box-shadow:inset 0 0 0 2px #cf914d,0 3px 0 #432513,0 4px 7px #38230d5e}.pin.sign:after{background:#cb8b43}
+@keyframes float{50%{margin-top:-6px}}
+#dock{position:absolute;bottom:max(env(safe-area-inset-bottom),clamp(12px,2.6vh,40px));left:50%;transform:translateX(-50%);display:flex;align-items:stretch;padding:7px;gap:6px;background:linear-gradient(#bb6c32,#85421f 19%,#643116);border:4px solid #44220f;border-radius:14px;box-shadow:inset 0 0 0 2px #e19e55,0 4px 0 #3a1d10,0 6px 15px #15140968}
+#dock button{position:relative;display:flex;flex-flow:column;justify-content:center;align-items:center;gap:2px;padding:5px 0 6px;width:clamp(74px,6.4vw,110px);border:2px solid #5e2d14;border-radius:7px;box-shadow:inset 0 0 0 2px #ffeda4,inset 0 -6px #e4a85f,0 2px #421e0c;background:linear-gradient(#ffedb5,#f7cc80);font-size:clamp(15px,1.23vw,21px);line-height:1.38;color:#552c11;letter-spacing:.12em}
+#dock .icon{width:clamp(37px,5.9vh,68px)}#dock button:hover:enabled{translate:0 -6px}.dot:after{content:'';display:block;width:11px;height:11px;border-radius:50%;background:#d53921;box-shadow:inset 2px 2px #ff9d60,0 1px 2px #48250b;border:2px solid #fff5bd;position:absolute;right:2px;top:1px}
+#show{display:none;position:absolute;right:15px;bottom:15px;padding:8px 14px;font-size:14px;opacity:.7}
+.hidden #world>:not(#land):not(#show){display:none}.hidden #show{display:block}
+#shade{position:fixed;inset:0;display:grid;place-items:center;z-index:9;padding:15px;background:#20170e80;backdrop-filter:blur(3px)}
+#paper{width:min(620px,100%);max-height:min(88dvh,880px);overflow:hidden;display:flex;flex-direction:column;border:4px solid #45210e;border-radius:15px;box-shadow:0 5px #35190d,0 18px 45px #170b0869,inset 0 0 0 3px #d4924f,inset 0 0 0 5px #ffe2a0;background:radial-gradient(ellipse at 50% 0,#fff8df,#ffebbe);animation:pop .15s ease-out}
+#paper.wide{width:min(784px,100%)}@keyframes pop{from{scale:.97;opacity:.4}}
+.bar{flex:none;display:flex;align-items:center;background:linear-gradient(#95542c,#633519);box-shadow:inset 0 2px #cb8846,inset 0 -2px #b47942;border-bottom:3px solid #4b250f;padding:9px 13px;gap:10px;color:#fff2c7}
+.bar h2{font:900 24px/1.4 var(--serif);text-shadow:0 2px #48190b;letter-spacing:.04em;margin:0;flex:1;white-space:nowrap}
+.bar button{border:2px solid #46220d;color:#562c17;background:#fbd484;box-shadow:inset 0 -3px #db9353,0 2px #472011;border-radius:7px;width:39px;height:38px;display:grid;place-items:center;font-size:24px;line-height:1}
+.bar .icon{width:25px}.balance{font-size:15px;font-weight:700;white-space:nowrap}
+.content{padding:18px 21px 22px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#c28542 transparent}
+h3,h4,p,figure{margin:0}h3{font-size:19px}h4{margin:14px 0 8px;color:#824218}p{font-size:15px;margin:7px 0;line-height:1.68}b,strong{font-weight:800}input,select{background:#fff8de;border:2px solid #b88245;border-radius:6px;padding:9px;max-width:100%}
+.row,.acts,.tabs{display:flex;align-items:center;gap:10px}.row>.grow,.grow{flex:1;min-width:0}.acts,.tabs{flex-wrap:wrap;margin-top:12px}.tabs{margin:0 0 15px;border-bottom:2px solid #d9ac70;padding-bottom:12px;gap:7px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:43px;line-height:1.32;border-radius:7px;border:2px solid #75431e;background:linear-gradient(#fff1bc,#efbe71);padding:9px 15px;box-shadow:inset 0 2px #fffa, inset 0 -3px #b2632840,0 2px #663915;position:relative;font-size:15px}
+.btn.go,.tabs .active{color:#fffde4;background:linear-gradient(#4b9672,#226553);box-shadow:inset 0 2px #99cd8e,inset 0 -3px #194c41,0 2px #2a3621;border-color:#224e3c}
+.btn.red{color:#fff2d5;border-color:#742814;background:linear-gradient(#d25c39,#a03a24)}.btn.mini,.tabs .btn{font-size:14px;padding:7px 11px;min-height:38px}
+.card,.block{position:relative;display:block;text-align:left;border:2px solid #cc9857;box-shadow:inset 0 0 0 2px #fffae2;border-radius:10px;padding:13px 15px;background:#fff6d9;overflow-wrap:anywhere}
+.card+.card,.card+.block,.block+.block{margin-top:10px}.card p,.block p{font-size:14px;margin:4px 0}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.cards>.card{margin:0;display:flex;flex-direction:column}.card .acts{margin-top:auto;padding-top:10px}
+.muted{color:#835735;font-size:14px}.tag{display:inline-block;background:#efd398;font-size:13px;line-height:1.6;padding:2px 7px;border-radius:4px;color:#744119;font-weight:700}.tag.ok,.ok{color:#20614a}.tag.ok{background:#d7e6b4}.money{font-weight:900;color:#a55015;font-size:18px}.warn{color:#a03219}.desc{border-left:4px solid #cc803e;margin:0 0 14px;padding:5px 10px;background:#f5d6976b;font-size:14px}
+.avatar{display:flex;align-items:flex-end;background:#e8c883;border:2px solid #ad6d35;border-radius:9px;overflow:hidden;flex:none}.avatar .face{margin-bottom:-2px}
+.talk{display:flex;align-items:center;gap:16px;margin:3px 0 18px}.talk .face{width:36%}.talk h3{font:900 28px var(--serif)}.speech{font:700 19px/1.75 var(--serif);margin-top:8px}
+.meter{height:9px;border:1px solid #a66834;border-radius:4px;background:#edd9a9;overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;background:#60a67a}
+.banner{display:flex;align-items:center;justify-content:center;border:2px solid #b37742;min-height:136px;border-radius:10px;background:linear-gradient(#21381930,#35241766),center 58%/cover var(--yard);box-shadow:inset 0 0 0 2px #ffe6ac;color:#fff3c5;text-shadow:1px 2px 2px #40230f}
+.banner .icon{width:104px;filter:drop-shadow(0 4px 3px #1e0d0a88)}.banner.streetArt{background-image:linear-gradient(#34281b30,#35241744),var(--street)}
+.log{display:flex;align-items:center;gap:12px;padding:10px 1px;border-bottom:1px dashed #c59663}.log b{margin-left:auto;white-space:nowrap}
+#toast{position:fixed;top:14%;left:50%;translate:-50% 0;z-index:20;background:#3b2719f5;box-shadow:0 2px 6px #20150c40;color:#fff1c5;padding:10px 18px;border:2px solid #eda749;border-radius:9px;opacity:0;pointer-events:none;max-width:92%;width:max-content;transition:opacity .18s;text-align:center}#toast.on{opacity:1}
+
+#decor>*{position:absolute;transform:translate(-50%,-50%)}.hung{width:5%;min-width:45px;border:4px solid #6f3521;box-shadow:0 4px #552512;background:#fff1c4}
+.paint{background:#f9eacc;border:4px double #93602d;touch-action:none;display:block;max-width:100%;margin:8px auto;width:340px}.miniart{width:82px;border:3px double #906639;background:#fff7d6}
+#board{max-width:100%;width:360px;display:grid;grid-template-columns:repeat(9,1fr);background:#dda55c;border:5px ridge #996238;margin:auto;aspect-ratio:1}
+#board button{display:grid;place-items:center;background:linear-gradient(transparent 48%,#99602f 49% 51%,transparent 52%),linear-gradient(90deg,transparent 48%,#99602f 49% 51%,transparent 52%)}
+#board button:before{content:"";width:78%;aspect-ratio:1;border-radius:50%}#board .black:before{background:radial-gradient(at 30% 24%,#665b4c,#1a130d 65%);box-shadow:0 3px #1e120a88}
+#board .white:before{background:radial-gradient(at 30% 24%,#fff,#f9eccd 66%,#c7aa83);box-shadow:0 3px #351f1288}#board .last:before{outline:2px solid #c42}
+#pond{width:100%;height:200px;background:100% 76%/225% auto var(--yard);position:relative;overflow:hidden;border:3px solid #805032;border-radius:10px}#pond i{position:absolute;left:64%;top:50%;width:11px;height:48px;background:linear-gradient(#ff3012 0 30%,white 30% 60%,#351507 61%);border:2px solid #723212;border-radius:6px;animation:float 1.8s infinite}
+#pond.bite i{margin-top:30px;opacity:.5;animation:none}#pond.bite:before{content:'';position:absolute;width:130px;height:42px;border:4px solid #fff9d9;border-radius:50%;left:calc(64% - 60px);top:60%}#pond span{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);color:#fff5cb;background:#1a251cd9;padding:5px 12px;border-radius:6px;white-space:nowrap}
+#tai{display:block;width:100%;background:linear-gradient(#ffeba866,#ffeba8aa),center 55%/cover var(--yard);image-rendering:pixelated;border-radius:9px}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.choices .btn{display:flex;flex-direction:column}
+@media(max-width:850px){
+header{gap:12px}#states,#tools{gap:7px}#states button{font-size:14px;padding:2px 10px;gap:5px}#tools button{width:41px;height:42px}.cards{gap:8px}
+}
+@media(max-width:690px){
+:root{--pad:11px}body{font-size:15px}#brand{font-size:29px}header{gap:8px;flex-wrap:wrap;align-items:center;top:max(12px,env(safe-area-inset-top))}
+#states{position:absolute;top:54px;left:0}#states button{font-size:13px;min-height:35px;padding:2px 9px;border-width:2px}#states .icon{width:24px}
+#objective{top:calc(107px + env(safe-area-inset-top))}#objective button{font-size:12px;padding:6px 9px;gap:6px}
+#dock{width:calc(100% - 18px);max-width:475px;gap:3px;padding:5px;border-width:3px;bottom:max(15px,env(safe-area-inset-bottom))}
+#dock button{flex:1;width:auto;font-size:13px;letter-spacing:0;padding:4px 0 6px;border-radius:5px}#dock .icon{width:min(10vw,43px)}
+.pin{font-size:14px!important;padding:5px 10px 7px;min-height:39px}.pin.main{font-size:16px!important}
+#shade{padding:9px}#paper{max-height:92dvh;border-width:3px}#paper .content{padding:13px 12px 17px}.card,.block{padding:11px 12px}.bar{padding:7px 9px;gap:7px}.bar h2{font-size:20px}.bar .icon{width:22px}
+.cards{grid-template-columns:1fr}.row{gap:8px}.btn{padding:9px 11px;font-size:14px}.tabs .btn{padding:6px 8px;font-size:13px}.talk{gap:10px}.talk .face{width:34%}.speech{font-size:17px}.talk p{font-size:14px}.choices .btn{font-size:14px}.acts{gap:7px}
+}
+@media(max-aspect-ratio:1/1){
+#back{background-position:43% center}
+#world{background:linear-gradient(#92d3de,#216055)}
+.street #back{background-position:50% center}
+}
+@media(max-height:560px) and (orientation:landscape){
+header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#states button{font-size:12px;min-height:34px}.pin{min-height:33px;font-size:13px!important;padding:3px 10px 4px}.pin.main{padding:2px 8px 4px}.pin i{width:25px}
+#objective{top:57px}#objective button{font-size:12px;padding:3px 9px}
+#dock{bottom:9px;padding:4px;max-width:410px;gap:4px}#dock button{width:58px;font-size:12px;padding:1px 0 4px}#dock .icon{width:26px}
+#paper{max-height:93dvh}.bar{padding:4px 10px}.banner{min-height:85px}.banner .icon{width:70px}.content{padding:12px 16px}.talk .face{width:115px}
+}
+.reduce *{transition:none!important;animation:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.hobby{background-image:url(assets/arts.webp?v=0.1.0);background-size:400% 400%}
+#toast{top:auto;bottom:8%;font-size:15px}
+#shade[hidden]~#toast{top:14%;bottom:auto}</style></head>
+<body>
+<main id="world">
+<div id="land"><div id="back"></div><canvas id="sky"></canvas><div id="decor"></div></div>
+<header><button id="brand" data-do="help">闲来小院<small>青溪</small></button>
+<div id="states"><button data-do="sky" id="time"></button><button data-do="ledger" id="money"></button></div>
+<aside id="tools"></aside></header>
+<div id="objective"></div><div id="points"></div><nav id="dock"></nav>
+<button id="show" data-do="hide">显示界面</button>
+</main><div id="shade" hidden><section id="paper" role="dialog" aria-modal="true" aria-labelledby="ptitle"></section></div><div role="status" id="toast"></div>
+<input id="file" type="file" hidden accept="application/json,.json">
+<audio id="water" src="assets/river.mp3?v=0.1.0" loop preload="none"></audio>
+<audio id="qin" src="assets/qin.mp3?v=0.1.0" preload="none"></audio>
+<script>"use strict";
+(()=>{
+const VERSION="0.1.0", KEY="pixel-tea-yard:save:1"
+const folks=[
+ {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','两只茶盏','一页旧账'],
+ lines:[
+ ['有人在门外把湿斗笠一顶顶挂好，又把靠窗的凳子挪进来半尺。','我叫阿禾，从前跟娘赶集摆摊。那位客官进门先揉了揉膝盖，给他留高一点的凳子吧。这里缺人搭手么？','把靠窗这一桌交给你','留下来，跟我学做生意'],
+ ['阿禾从袖里摸出两张折得小小的纸。','我给熟客记了点习惯。白胡子老先生茶要淡，喝到第二杯才肯开口。这些事，记在账上合适吗？','另缝一本小册子','你亲自把它讲给新伙计听'],
+ ['她摊开一页旧账，背面歪歪扭扭画着门前的长凳。','小时候我娘出门，把摊交给我。我数了五遍铜板，却忘了给客人搬凳子。如今我总算敢接这把钥匙了。','请阿禾当掌柜','过会儿再交钥匙']],
+ replies:['我先给他垫块软布。','那我从认人开始学。','这本我自己收着，不叫旁人翻。','成。第一件，别急着往人家碗里添满。','您去坐会儿，靠窗那张我一直给您留着。'],idle:'壶里还有半盏。您要不要坐会儿？',master:'您要的那杯，温着呢。'},
+ {name:'小满',color:'#365b8c',trait:'爱琢磨物件，记得个子矮的客人',talent:'巧手修整',shops:[1,2,5],where:'渡口',why:'修好木台，再接一席茶',title:['够不着的竹竿','两道刻痕','没挂签的那一根'],
+ lines:[
+ ['一个束蓝头巾的少年在渡口补网。两个孩子踮脚够竹竿，他顺手把架子往下挪了挪。','小个子也能自己挑竿啦！东家，我叫小满。网眼我都补得齐，店里的细活也能试试吧？','帮孩子们挑一挑','先跟我学待客'],
+ ['他在木架上比出两道深浅不一的刻痕。','东家，我把常用的物件搁低些，省得客人次次开口求我。可我舅说，铺子看着得齐整。','照你想的摆','高低各放一份'],
+ ['小满把一串新削的木签递来，身后却藏着一根没挂签的竹竿。','那兄弟俩如今自己就够得着了。这根没挂签，是您的。我看铺子，您去钓一会儿？','把钥匙递给小满','过会儿再交钥匙']],
+ replies:['那根沉的别给弟弟，手腕得酸。','好嘞！先问人家想做什么。','明儿我再磨一磨边角。','对啊，大人也省得弯腰了。','您放心，天黑前一根都不会少。'],idle:'这回试试短的？拿起来不累。',master:'东家，您的竿还在老地方。'},
+ {name:'兰芷',color:'#88547d',trait:'话少，落笔前爱听完一段故事',talent:'识墨辨色',shops:[2,4,5],where:'茶棚',why:'搭好茶棚，再接一席茶',title:['借一方桌角','落款','留白的半扇门'],
+ lines:[
+ ['茶棚角落，姑娘把散落的棋子描在旧纸上。纸边露出半只偷棋的猫爪。','我替书局抄过六年书。难得今日能画只猫。掌柜的，若准我留下，我也想学着和人打交道。','拿张新纸给她','请她替客人记一盘棋'],
+ ['兰芷在一张笺纸前停了许久。','有人订了张笺送给故友，说不出要什么花，只说从前一起避过雨。我想在纸边添一把伞。','伞下留两双鞋','只画雨滴，让他自己填'],
+ ['门板只漆了一半。兰芷把笔横搁在另一半的空白上。','以往我只管抄旁人的字。如今有人记得我的名字，肯等我落笔。若我看店，这半扇门能留给我画吗？','连钥匙一起交给她','过会儿再交钥匙']],
+ replies:['那……我就不客气了。','这局我记得。第七手，他悔过一回。','一双向里，一双向外。刚好。','嗯。想说的话，得留给他。','等春天过去了，这里还会有一树花。'],idle:'那枝花，先别挪。影子正好。',master:'今儿有人问，那半扇门卖不卖。'},
+ {name:'老陆',color:'#a1512e',trait:'爱说笑，掂得准火候和分量',talent:'掌火调味',shops:[0,3,6],where:'街口',why:'茶摊累计接待 5 席',title:['一只空饭篮','脆的那半边','灶头的旧勺'],
+ lines:[
+ ['收摊的汉子拿锅铲轻轻敲了敲空饭篮，篮底露出一只用荷叶包好的饭团。','跑船二十年，锅里给人留过上千顿饭。这最后一个饭团，是留给还没吃饭的东家的。尝尝？','掰开一人一半','请他留下吃顿热饭'],
+ ['老陆端着两碗饭，一碗松软，一碗焦脆，笑眯眯地叫你猜哪碗先卖完。','赶早船的老两口，天天抢这口锅巴。你说我该怎么分？','小锅里再煎一片','分两碗，都藏在饭底'],
+ ['灶边挂起一把弯了柄的木勺。','这是头一回上船时师父给的。船晃，舀满了就洒。做掌柜也得留点余地。我想带个徒弟，把这把勺传下去。','挂好木勺，交出钥匙','过会儿再交钥匙']],
+ replies:['这下好了，谁也别想独吞。','哈！这顿可轮着我坐下了。','有道理。好吃的哪能嫌多。','让他俩各自偷偷乐一回。','灶上有我守着，去吧！'],idle:'听，这响声。锅巴马上就好。',master:'今儿的饭，您爱吃的那口我留了。'}
+]
+const places=[
+ ['茶摊',0,'歇脚茶','先为路过的客人沏壶热茶。',0],
+ ['渡口竿铺',7,'租一根竹竿','两个孩子踮着脚轮着用一根竿。船夫说，岸边的棚子倒能挂七八根。',80],
+ ['树下棋铺',4,'借一张棋桌','茶客拿黑豆白豆摆了一盘棋，老先生护住碟子不肯让人下锅。',80],
+ ['灶边饭铺',8,'包一份热饭','米铺掌柜带来一张赶船人的饭单。灶房外开扇小窗，正好递饭。',144],
+ ['笺画铺',5,'订一张花笺','写字先生在廊下看了许久，想给学生捎一叠这样的花笺。',144],
+ ['篱边花铺',4,'扎一束鲜花','小聚散了，客人还不肯走。他想把桌上这束春色也带回家。',208],
+ ['桂香酒坊',1,'替客人封坛','邻村捎来一船空坛子，托你替大伙照看新酒。',208]]
+const builds=[
+ ['茶棚',16,4,'老先生卷起棋谱，等着树荫下那张桌子。','树下清谈'],
+ ['木台',16,7,'修好旧桩，船夫愿意把竹竿借你。','渡口热茶'],
+ ['石坪',48,2,'整平后院，跟着晨练师傅打一段云手。','晨练茶'],
+ ['花圃',48,4,'从花贩那里接过一小包种子。','花市茶'],
+ ['灶房',96,8,'焖饭、拌小菜，慢慢学会酿酒。','早市茶'],
+ ['书屋',96,5,'练字，画眼前的风景，听一段琴。','书会茶']]
+const arts=['茶','棋','钓','拳','花','米','书','柴','油','盐','酱','醋','酒','画','诗','琴']
+const artNames=['品茶','五子棋','看漂钓鱼','太极云手','种花','煮饭','写字','拨柴','淋油','腌菜','调酱','点醋','酿酒','画景','题诗','抚琴']
+const quests=['茶摊开张','棚下棋友','渡口人家','七里春风','满院灯火']
+const requests=[
+ [['赶集的两人把扁担搁在门外，想喝一壶清淡的茶。','嫩叶清茶','桂花浓茶'],['老先生闻着花香找来，说想喝杯桂花茶。','桂花茶','竹叶茶'],['船夫刚靠岸，想带一壶热茶上船。','装进竹筒','摆上茶盏']],
+ [['小客人握不稳沉竿，想靠近岸边试试。','短竹竿','长海竿'],['船夫要够到远处那团水草。','长竹竿','短竹竿']],
+ [['老人家说眼神不好，棋子得看得分明。','黑白大子','青绿小子'],['有人想边喝茶边复盘，怕打湿棋谱。','挪开茶壶','铺开纸谱']],
+ [['赶渡船的客人要带一份路上吃的。','荷叶饭团','砂锅热粥'],['客人惦记着锅底那层脆皮。','小锅焖饭','清水煮粥']],
+ [['书塾要订一叠给孩子练字的纸。','方格笺','满花笺'],['有人想写信给远方的故人，捎去一枝春色。','桃花笺','素白笺']],
+ [['姑娘想要一束带着清香的白花。','栀子花','海棠花'],['新人来订一束喜庆的桌花。','红芍药','白玉兰']],
+ [['客人要把新酒带上船，怕洒。','系牢坛口','倒进浅盏'],['来客放下湿斗笠，想要一盏暖酒。','隔水温酒','冰镇新酒']]]
+
+function fresh(){
+ return {format:1,coins:0,seats:0,base:0,built:[],visited:[0,0,0,0,0,0],sign:-1,scatter:false,party:false,partyName:'闲来小院',paused:false,datetime:0,sky:0,
+  members:folks.map(()=>({stage:0,xp:0,history:[],work:Array(7).fill(0)})),
+  stores:places.map((p,i)=>({open:i===0,staff:-1,auto:false,elapsed:0,orders:0,net:0})),lastOpen:-3,ledger:[],moneyIn:0,
+  known:[],garden:null,dishes:[],brewing:null,paintings:[],tea:'',fish:0,wins:0,chess:[],redraw:0,shopSales:0,soldDrink:false,options:{motion:true,sound:false},street:false,stamp:0}
+}
+const includes=(a,k)=>a.includes(k)
+const has=(s,k)=>includes(s.built,k),skill=(s,k)=>includes(s.known,k)
+function enter(s){return [s.seats>=1,has(s,1)&&s.visited[1]>0,has(s,0)&&s.visited[0]>0,s.seats>=5]}
+function role(m){return ['初识','学徒','伙计','掌柜'][m.stage]}
+function nextStory(s,i){
+ const m=s.members[i];if(!enter(s)[i])return -1
+ return [0,2,5,Infinity][m.stage]<=m.xp?m.stage:-1
+}
+function story(s,i,choice){
+ let step=nextStory(s,i),m=s.members[i]
+ if(step<0||step===2&&choice===1)return false
+ m.stage++; m.history.push(choice)
+ log(s,folks[i].name+' · '+folks[i].title[step],0);return true
+}
+function log(s,text,money){
+ s.coins+=money;if(money>0)s.moneyIn+=money
+ s.ledger.unshift({text,money,seat:s.seats})
+ if(s.ledger.length>55)s.ledger.pop()
+}
+function job(s,i){return s.stores.findIndex(p=>p.staff===i)}
+function assign(s,i,k){
+ if(!s.members[i]?.stage ||!Number.isInteger(k)||k< -1||k>=0&&!s.stores[k]?.open)return false
+ const prev=job(s,i)
+ if(prev===k)return false
+ const other=k>=0?s.stores[k].staff:-1
+ for(const [n,id] of [[prev,other],[k,i]])if(n>=0){
+  Object.assign(s.stores[n],{staff:id,auto:false,elapsed:0})
+ }
+ log(s,folks[i].name+(k===-1?'回院歇息':'去'+places[k][0])+(other<0?'':'，'+folks[other].name+(prev<0?'回院':'换去'+places[prev][0])),0)
+ return true
+}
+function canAuto(s,k){let p=s.stores[k],m=s.members[p?.staff];return !!(p?.open&&m?.stage===3&&m.work[k]>0)}
+function toggleAuto(s,k){
+ if(!canAuto(s,k))return false
+ const p=s.stores[k];p.auto=!p.auto;return true
+}
+function expBonus(s,k){
+ let i=s.stores[k].staff
+ return i<0?0:folks[i].shops.includes(k)?(s.members[i].stage===3?5:3):0
+}
+function startPrice(s,k){
+ return (k===0?16+s.built.reduce((a,n)=>a+(n<2?8:4),0)+(s.scatter?4:0)+(s.party&&!s.scatter?4:0):6)+expBonus(s,k)
+}
+function canBuild(s,k){
+ if(!builds[k]||has(s,k))return '已经修好'
+ if(s.seats===0)return '先接一席茶'
+ if(k===2||k===3){if(Math.max(s.visited[0],s.visited[1])<2)return '清谈或渡口，同一招牌留桌两次'}
+ if(k>=4&&(s.seats<8||s.built.length<2||s.visited.filter(Boolean).length<2))return '接满8席，修两处，招待两类熟客'
+ return ''
+}
+function build(s,k){
+ if(canBuild(s,k)||s.coins<builds[k][1])return false
+ s.built.push(k);s.sign=k;s.scatter=false;log(s,'修好'+builds[k][0],-builds[k][1]);return true
+}
+function shopLock(s,k){
+ if(!places[k]||s.stores[k].open)return '已开张'
+ if(s.seats<5)return '茶摊接满 5 席'
+ if(s.seats<s.lastOpen+3)return `再接 ${s.lastOpen+3-s.seats} 席茶`
+ return ['',s.visited[1]<2?'渡口热茶留桌两次':'',s.visited[0]<2?'树下清谈留桌两次':'',
+ !s.shopSales?'卖出一份饭菜':'',!s.paintings.some(x=>x.seen)?'挂一幅有人问价的作品':'',
+ !(s.party&&s.garden)?'办过小聚并种花':'',!(s.party&&s.soldDrink)?'办过小聚并卖出自酿酒':''][k]
+}
+function openShop(s,k){
+ if(shopLock(s,k)||s.coins<places[k][4])return false
+ s.stores[k].open=true;s.lastOpen=s.seats;log(s,places[k][0]+'开张',-places[k][4]);return true
+}
+function partyLock(s){
+ if(s.party)return '已经办过开院小聚'
+ if(s.seats<15||s.built.length<3||s.visited.filter(x=>x>=2).length<2)return '接满15席，修好三处，至少两位熟客各来两次'
+ return ''
+}
+function learn(s,n){if(!skill(s,n)){s.known.push(n);return artNames[n]}return ''}
+function collect(s,k){return s.dishes.find(x=>x.sign===k&&x.on&&x.num>0)}
+function serve(s,k,good=false){
+ const p=s.stores[k]
+ if(!p?.open||s.paused)return null
+ good=good&&s.seats>0
+ let amt=startPrice(s,k)+(good?2:0), note='',freshArt='',vis=-1
+ const before=s.members.map((m,i)=>nextStory(s,i))
+ if(k===0){
+  s.seats++
+  if(s.seats===1)freshArt=learn(s,0)
+  if(s.sign>=0&&!s.scatter){
+   vis=s.sign;s.visited[vis]++
+   freshArt=learn(s,vis+1)||freshArt
+   let line=vis===4?[7,8,9,10,11,12]:vis===5?[13,14,15]:[]
+   if(line.length&&s.visited[vis]>=3&&!freshArt){
+    const pick=line.find(n=>!skill(s,n));if(pick)freshArt=learn(s,pick)
+   }
+   let sample=s.dishes.find(x=>x.sign===vis&&x.trial&&x.num>0)
+   if(sample){sample.trial=false;sample.tasted=true;note+=' · 尝了'+sample.name}
+   let dish=collect(s,vis)
+   if(dish){amt+=dish.price;dish.num--;dish.sold++;if(dish.drink)s.soldDrink=true;else if(!dish.tea)s.shopSales++
+    if(!dish.num)dish.on=false;note+=' · 卖出'+dish.name}
+   const art=s.paintings.find(x=>x.hung&&!x.seen&&!x.sold&&x.sign===vis)
+   if(art){art.seen=true;note+=' · 有人问画价'}
+  }
+ }
+ p.orders++;p.net+=amt;p.elapsed=0
+ if(p.staff>=0){let m=s.members[p.staff];m.work[k]++;if(m.stage<3)m.xp++}
+ const news=s.members.findIndex((m,i)=>nextStory(s,i)>=0&&before[i]<0)
+ log(s,(k===0?(vis>=0?builds[vis][4]:s.scatter?'散座':'歇脚茶'):places[k][0])+(good?' · 合心意':'')+note,amt)
+ return {amt,note,freshArt,news}
+}
+function advance(s,dt){
+ if(s.paused)return []
+ let events=[]
+ s.datetime+=dt
+ s.stores.forEach((p,k)=>{
+  if(!p.auto||!canAuto(s,k))return
+  p.elapsed+=dt
+  const duration=k===0?14:18
+  if(p.elapsed>=duration){p.elapsed=0;events.push(serve(s,k))}
+ })
+ return events
+}
+function valid(s){
+ const num=x=>Number.isSafeInteger(x)&&x>=0
+ if(!s||s.format!==1||s.privateWine!==undefined&&!num(s.privateWine)||typeof s.tea!=="string"||!["","桂花茶","浓茶","嫩叶清茶"].includes(s.tea)||![s.coins,s.seats,s.moneyIn,s.fish,s.wins,s.shopSales].every(num))return false
+ if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
+ if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
+ if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
+ if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
+ if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)&&[4,6,10].includes(d.price)))return false
+ if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false
+ if(s.ledger.length>55||s.known.length>16||new Set(s.known).size!==s.known.length||s.dishes.some(d=>![0,1,2,3,4,5].includes(d.sign)))return false
+ if(!Array.isArray(s.chess)||s.chess.length>81||!s.chess.every(n=>num(n)&&n<81)||s.garden&&(!num(s.garden.type)||s.garden.type>2||!num(s.garden.seat))||s.brewing&&(!num(s.brewing.seat)||typeof s.brewing.name!=='string'))return false
+ return true
+}
+if(typeof module!=='undefined')module.exports={folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn}
+;
+const $=id=>document.getElementById(id),esc=str=>String(str??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+let ownSnapshot=null
+let s=fresh(),view='',arg=0,tmp={},toastTimer,ready=true,saving=true,deferred,paintPen=null
+function readSave(){
+ try{const raw=localStorage.getItem(KEY);ownSnapshot=raw;if(raw){let a=JSON.parse(raw);if(!valid(a))throw Error('corrupt');s=a}}
+ catch{saving=false}
+}
+function save(){
+ if(!saving)return
+ try{
+  if(localStorage.getItem(KEY)!==ownSnapshot)throw Error('stale')
+  const data=JSON.stringify(s)
+  localStorage.setItem(KEY,data);ownSnapshot=data
+ }catch{saving=false;alertMsg('本页未能保存，其他页面可能已更新。请导出备份后刷新。')}
+}
+function icon(i){return `<i aria-hidden="true" class="icon" style="background-position:${i%3*50}% ${Math.floor(i/3)*50}%"></i>`}
+function face(i){return `<i aria-hidden="true" class="face" style="background-position:${i%2*100}% ${Math.floor(i/2)*100}%"></i>`}
+function avatar(i){return `<span class="avatar">${face(i)}</span>`}
+function button(title,a,style='',disabled=false){return `<button type="button" class="btn ${style}" data-do="${a}"${disabled?' disabled':''}>${title}</button>`}
+function goBtn(title,a,disabled){return button(title,a,'go',disabled)}
+function tag(t,on){return `<span class="tag ${on?'ok':''}">${t}</span>`}
+function note(t){return `<div class="desc">${t}</div>`}
+function acts(...x){return `<div class="acts">${x.join('')}</div>`}
+function alertMsg(t){clearTimeout(toastTimer);$('toast').textContent=t;$('toast').className='on';toastTimer=setTimeout(()=>$('toast').className='',2500)}
+function dialog(title,body,back='',wide=false){
+ $('shade').hidden=false
+ $('paper').className=wide?'wide':''
+ $('paper').innerHTML=`<div class="bar">${back?`<button aria-label="返回" data-do="${back}">‹</button>`:''}<h2 id="ptitle">${title}</h2><span class="balance">${icon(6)} <span id="purse">${s.coins}</span> 文</span><button data-do="close" aria-label="关闭">×</button></div><div class="content">${body}</div>`
+}
+function go(v='',a=0,keep=false){
+ if(view==='draw'&&v!=='draw'){paintPen=null}
+ if(view==='qin'&&v!=='qin')$('qin').pause()
+ let pos=keep?document.querySelector('.content')?.scrollTop:0
+ view=v;arg=+a||0;update()
+ if(!view){$('shade').hidden=true;$('paper').innerHTML='';return}
+ const f=panels[view]||rests[view]
+ if(!f)throw Error('missing view '+view)
+ f(arg)
+ if(pos)document.querySelector('.content').scrollTop=pos
+}
+function sync(){save();go(view,arg,true)}
+function change(v='',a=0){save();go(v,a)}
+function pending(){return folks.findIndex((_,i)=>nextStory(s,i)>=0)}
+function goal(){
+ let n=pending(),ready=s.members.findIndex((m,i)=>m.stage>0&&job(s,i)===-1&&s.stores.some(p=>p.open&&p.staff===-1))
+ if(!saving)return ['临时存档','记得导出备份','settings']
+ if(!s.seats)return ['初到青溪渡','招呼第一桌客人','order:0']
+ if(n>=0)return [folks[n].name+'在等你',folks[n].title[s.members[n].stage],`story:${n}`]
+ if(ready>=0)return ['安顿伙计',`给${folks[ready].name}安排活儿`,`person:${ready}`]
+ if(!s.built.length)return ['修整小院','给客人添个落脚处','build']
+ if(s.paused)return ['今日歇业','点这里重新开张','pause']
+ if(s.stores.some((p,k)=>p.open&&canAuto(s,k)&&!p.auto))return ['掌柜就位','可交给掌柜照看','team']
+ if(s.seats<5)return ['小院开张',`茶摊接客 ${s.seats} / 5 席`,'tea']
+ if(s.stores.filter(p=>p.open).length===1&&places.some((_,k)=>!shopLock(s,k)))return ['街坊来信','有人想和你开间小铺','shops']
+ if(!s.party)return ['邀客小聚',partyLock(s)?`院内 ${s.built.length}/3 处 · 茶席 ${s.seats}/15`:'选两位老朋友','party']
+ return ['满院春色','见见老朋友','team']
+}
+const paths={
+ help:'M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3h.01M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0',
+ sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
+ mute:'M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6',
+ hide:'M2 12Q12-4 22 12Q12 28 2 12M15 12a3 3 0 1 1-6 0a3 3 0 1 1 6 0',
+ settings:'M9 3l.5-1h5l.5 3 2 1 3-1 2 4-2 2v2l2 2-2 4-3-1-2 1-.5 3h-5L9 19l-2-1-3 1-2-4 2-2v-2L2 9l2-4 3 1 2-1Z M15.5 12a3.5 3.5 0 1 1-7 0a3.5 3.5 0 1 1 7 0'
+}
+function tool(a,t,d=a){return `<button title="${t}" aria-label="${t}" data-do="${a}"><svg viewBox="0 0 24 24"><path d="${paths[d]}"/></svg></button>`}
+function pin(title,x,y,action,kind='sign'){return `<button class="pin ${kind}" data-do="${action}" style="left:${x}%;top:${y}%">${title}</button>`}
+function update(){
+ document.body.classList.toggle('street',s.street)
+ document.body.classList.toggle('reduce',!s.options.motion)
+ document.body.classList.toggle('sky1',s.sky===1);document.body.classList.toggle('sky2',s.sky===2)
+ $('money').innerHTML=`${icon(6)}${s.coins} 文`
+ $('time').innerHTML=`<b>${['☀','☂','◐'][s.sky]}</b> 春日 · ${['晴','雨','暮'][s.sky]}`
+ $('tools').innerHTML=tool('sound',s.options.sound?'关闭水声':'听听水声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
+ let [chapter,msg,link]=goal()
+ $('objective').innerHTML=`<button data-do="${link}"><strong>${chapter}</strong>${msg} ›</button>`
+ let id=pending(),portrait=innerWidth<innerHeight,short=innerHeight<570
+ let left=portrait?17:16,right=portrait?83:75
+ let menu=['茶摊',s.street?'回院':'街市','伙计','营造','闲趣','账本']
+ $('dock').innerHTML=menu.map((name,i)=>`<button data-do="${['tea','street','team','build','arts','ledger'][i]}" class="${i===2&&id>=0?'dot':''}">${icon(i)}${name}</button>`).join('')
+ let points=''
+ if(s.street){
+  points=pin('渡口 · 竿铺',portrait?20:17,portrait?43:35,'shop:1')+pin('灶边饭铺',50,portrait?60:32,'shop:3')+pin('棋铺 · 笺画',portrait?80:83,portrait?43:35,'shops')+pin(icon(1)+'逛逛小街',50,short?72:77,'shops','main')
+ }else{
+  let chosen=s.stores[0], who=chosen.staff
+  points=pin(s.paused?'重新开张':(who>=0?face(who):icon(0))+(chosen.auto?'掌柜看店':s.seats?'招呼下一桌':'招呼第一桌'),portrait?50:43,short?42:portrait?45:35,s.paused?'pause':chosen.auto?'tea':'order:0','main')
+  points+=pin('逛小街 ›',left,portrait?64:short?49:48,'street')
+  points+=pin(skill(s,2)?'去钓鱼':has(s,1)?'等船来':'修木台',right,portrait?64:short?52:55,skill(s,2)?'fish':has(s,1)?'tea':'build')
+  if(id>=0)points+=pin(face(id)+'聊一聊',portrait?49:58,portrait?76:74,'story:'+id,'main')
+  const hanging=s.paintings.find(a=>a.hung&&!a.sold)
+  $('decor').innerHTML=(hanging?`<img class="hung" style="left:${portrait?72:62}%;top:52%" src="${hanging.pic}">`:'')+(s.garden?`<b style="font-size:clamp(26px,3vw,46px);left:27%;top:68%">${s.seats>=s.garden.seat+2?['🌸','🌻','🌷'][s.garden.type]:'🌱'}</b>`:'')
+ }
+ if(s.street)$('decor').innerHTML=''
+ $('points').innerHTML=points
+ if($('purse'))$('purse').textContent=s.coins
+}
+const panels={
+ help(){
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>点茶摊招呼第一桌客人，结账后就能遇见阿禾。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听水声。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ },
+ tea(){
+ let p=s.stores[0]
+ dialog('青溪茶摊',`<div class="row">${icon(0)}<div class="grow"><h3>${s.sign<0?'歇脚茶':builds[s.sign][4]} · ${s.scatter?'摆散座':'留桌'}</h3><span class="muted">已接 ${s.seats} 席 · 每席净收 ${startPrice(s,0)} 文起</span></div>${tag(p.auto?'掌柜照看':'自己招呼',p.auto)}</div>
+ ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'))}
+ <h4>挂哪块招牌</h4>${s.built.length?`<div class="acts">${s.built.map(n=>button(builds[n][4]+' '+s.visited[n]+'席','sign:'+n,n===s.sign?'go':'')).join('')}</div><p>留桌能等来${['棋友','船夫','晨练师傅','花贩','米铺掌柜','写字先生'][s.sign]||'熟客'}，散座每席多 4 文，熟客下次再来。</p>`:`<p>攒 16 文就能搭茶棚或修木台，添一块新招牌。</p>`}
+ ${acts(button('修整小院','build'),s.built.length?button(s.scatter?'切回留桌':'摆散座 +4 文','scatter'):'',button('小菜牌','goods'))}
+ <h4>院里的生意</h4>${autoBox(0)}${acts(button(s.paused?'全院开张':'今日留给自己','pause'),button('我想静静坐会儿','hide'))}`)
+ },
+ order(k){
+ if(!s.stores[k]?.open||s.paused){go('tea');return}
+ let p=s.stores[k],who=p.staff
+ const [line,right,other]=requests[k][p.orders%requests[k].length]
+ const b=button(right,'finish:'+k+':1'),c=button(other,'finish:'+k+':0')
+ dialog(places[k][0]+' · 第'+(p.orders+1)+(k?'单':'席'),`<div class="banner ${k?'streetArt':''}">${icon(places[k][1])}</div><h4>${k?places[k][2]:s.sign<0?'歇脚茶':builds[s.sign][4]}</h4><p>${line}</p>
+ ${acts(...(p.orders%2?[c,b]:[b,c]))}<p class="muted">${s.seats?'照客人的心意，多收 2 文。':'开张头一席，两人共付 16 文。'}基础净收 ${startPrice(s,k)} 文${expBonus(s,k)?'，已含拿手活的额外收入':''}。</p>
+ ${who<0?'':`<div class="row">${avatar(who)}<div><b>${folks[who].name} · ${role(s.members[who])}</b><p>${folks[who].idle}</p></div></div>`}
+ ${acts(button(k?'照常做一单':'照常泡一壶','finish:'+k+':0'),button('换位伙计','staff:'+k))}`,k?'shop:'+k:'tea')
+ },
+ result(){
+ let {k,r,name,worker}=tmp.result
+ const id=pending()
+ dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
+ ${worker>=0?`<div class="card row">${avatar(worker)}<div><b>${folks[worker].name}</b> · 跟做了 ${s.members[worker].work[k]} 单<p>${progress(worker)}</p></div></div>`:''}
+ ${r.freshArt?`<h4>新学会了 · ${r.freshArt}</h4>`:''}
+ ${id>=0?`<div class="card row">${avatar(id)}<div class="grow"><b>${folks[id].name}在等你</b><p>${folks[id].title[s.members[id].stage]}</p></div>${goBtn('聊一聊','story:'+id)}</div>`:''}
+ ${acts(!s.built.length?goBtn('花 16 文修小院','build'):'',sideWork(k),goBtn('再接一单','order:'+k),button('安排伙计','staff:'+k),button('先歇一会儿','close'))}`)
+ },
+ build(){
+ dialog('营造 · 修整小院',note('修好后自动挂上新招牌。给熟客留一桌，散席时学一门闲趣。')+`<div class="cards">${builds.map(([name,cost,ic,desc,sign],i)=>{
+ let lock=canBuild(s,i),own=has(s,i)
+ return `<div class="card"><div class="row">${icon(ic)}<h3>${name}</h3>${tag(own?'已修好':cost+' 文',own)}</div><p>${desc}</p>${acts(own?button(`挂「${sign}」`,'sign:'+i,'go'):goBtn(lock|| (s.coins<cost?`还差 ${cost-s.coins} 文`:`花 ${cost} 文修${name}`),'buildit:'+i,!!lock||s.coins<cost))}</div>`
+ }).join('')}</div>`+acts(button('去接客','tea'),button('看街边铺子','shops')),'',true)
+ },
+ shops(){
+ dialog('青溪街 · 铺子',note('开铺先亲自做一单。每家铺子独立派人、结账，街铺的单子不算茶席。')+`<div class="cards">${places.map(([name,ic,desc,story,cost],i)=>{
+ let p=s.stores[i]
+ return `<button class="card" data-do="${i?'shop:'+i:'tea'}"><div class="row">${icon(ic)}<h3>${name}</h3></div><p>${p.open?staffName(i)+' · '+(p.auto?'掌柜照看':p.orders+' 单已结'):shopLock(s,i)||'有开店的消息了'}</p>${tag(p.open?'进店看看 ›':cost+' 文 · 听故事',p.open)}</button>`
+ }).join('')}</div>`+acts(button('伙计分工','team'),button('回到院里','home')),'',true)
+ },
+ shop(k){
+ const [name,ic,desc,storyText,cost]=places[k],p=s.stores[k],lock=shopLock(s,k)
+ dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4><p>${storyText}</p>`+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${autoBox(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn('亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'))}`:`${note(lock||'街坊已经备好钥匙。花 '+cost+' 文，下一单就能开张。')}${acts(goBtn(lock?'还没到开店的时候':s.coins<cost?`还差 ${cost-s.coins} 文`:`花 ${cost} 文开张`,'buy:'+k,!!lock||s.coins<cost),button('回茶摊接客','tea'))}`),'shops')
+ },
+ party(){
+ let lock=partyLock(s)
+ dialog('小院第一场茶会',`<div class="banner">${icon(4)}</div><h4>${s.party?'宾朋满座':'留两张椅子给老朋友'}</h4><p>接过 ${s.seats} 席茶，修好 ${s.built.length} 处，有 ${s.visited.filter(x=>x>=2).length} 位来过两次的熟客。</p><p>${lock||'阿禾把桌子挪到了花树底下。你挑一壶茶给大伙儿吧。'}</p>${s.party?note('从此每席留桌多收 4 文。新铺子也有了消息。'):lock?'':acts(goBtn('带桂花茶赴约','feast:0'),button('给大家泡嫩叶','feast:1'))}${acts(button('看看茶摊','tea'),button('营造','build'))}`,'tea')
+ }
+}
+
+function staffName(k){let i=s.stores[k].staff;return i===-1?'自己照料':folks[i].name+' · '+role(s.members[i])}
+function best(i,k){return folks[i].shops.includes(k)}
+function progress(i){
+ let m=s.members[i],next=nextStory(s,i)
+ if(!m.stage)return next<0?folks[i].why:'有缘相遇 · 等你搭话'
+ if(m.stage===3)return '可独立看店 · 换到新店先带一单'
+ return next>=0?(next===1?'聊聊最近的心事':'可以交钥匙了'):`已经学了 ${m.xp} / ${m.stage===1?2:5} 单`
+}
+function sideWork(k){
+ const p=s.stores[k],m=s.members[p.staff]
+ if(!m||m.stage!==2||s.paused||!m.work[k])return ''
+ return goBtn('让'+folks[p.staff].name+'独立做一单','helpOne:'+k)
+}
+function autoBox(k){
+ let p=s.stores[k],m=s.members[p.staff]
+ return `<div class="block" style="margin-top:10px">${!m?'暂时由你自己照料。请伙计来，就能带着他学做生意。':`<div class="row">${avatar(p.staff)}<div class="grow"><b>${staffName(k)}</b> ${expBonus(s,k)?tag('拿手 +'+expBonus(s,k)+' 文',true):''}<p>${m.stage<3?progress(p.staff):!canAuto(s,k)?'在这家新店里，先跟着做一单。':p.auto?'照常接客，离开页面暂停。':'做过这里的活，能独立当班。'}</p></div></div>${p.auto?`<div class="meter"><i id="clock${k}" style="width:${p.elapsed/(k?18:14)*100}%"></i></div>`:''}${acts(sideWork(k),canAuto(s,k)?goBtn(p.auto?'下一单我来':'交给掌柜','auto:'+k):'',button(nextStory(s,p.staff)>=0?'聊一聊':'看看经历',(nextStory(s,p.staff)>=0?'story:':'person:')+p.staff))}`}</div>`
+}
+Object.assign(panels,{
+ team(){
+ dialog('院里的伙计',note('店铺随你安排。拿手的活每单多收 3 文，升掌柜后多收 5 文。换店保留经历。')+`<div class="cards">${folks.map((f,i)=>{
+ let m=s.members[i],j=job(s,i),n=nextStory(s,i)
+ return `<div class="card"><div class="row">${avatar(i)}<div><h3 style="color:${f.color}">${f.name} ${tag(enter(s)[i]?role(m):'未遇见',m.stage>=2)}</h3><p>${m.stage?j<0?'院里歇着':places[j][0]+(s.stores[j].auto?' · 当班':''):f.where}</p><b style="font-size:14px">${f.talent}</b></div></div><p>${f.shops.map(k=>places[k][0]).join('、')}</p><div class="muted">${progress(i)}</div>${m.stage?`<div class="meter"><i style="width:${m.xp*20}%"></i></div>`:''}${acts(n>=0?goBtn(f.title[n],'story:'+i):'',m.stage?button('安排去处','person:'+i,n<0?'go':''):!enter(s)[i]?button('去看看',i===1||i===2?'build':'tea','mini'):'')}</div>`
+ }).join('')}</div>`+acts(button('各店分工','roster'),button('回茶摊','tea')),'',true)
+ },
+ roster(){
+ dialog('各店分工',s.stores.map((p,k)=>p.open?`<div class="card"><div class="row">${icon(places[k][1])}<div class="grow"><h3>${places[k][0]}</h3><p>${staffName(k)} · ${p.auto?'自动接客':'亲自照看'}</p></div>${button('派人','staff:'+k)}</div>${acts(button('自己接单','order:'+k),canAuto(s,k)?goBtn(p.auto?'收回钥匙':'交班','auto:'+k):p.staff>=0?button('看看经历','person:'+p.staff):'')}</div>`:'').join('')+acts(goBtn('所有能交班的照旧开','all'),button('各店停下等我','stop')),'team')
+ },
+ person(i){
+ let f=folks[i],m=s.members[i],k=job(s,i),n=nextStory(s,i)
+ dialog(f.name+' · '+role(m),`<div class="talk">${face(i)}<div><h3 style="color:${f.color}">${f.talent}</h3><p>${f.trait}。</p><p>“${m.stage===3?f.master:f.idle}”</p><b>${progress(i)}</b>${m.stage===2?`<p class="ok">做过的店，能让${f.name}独立接一单。</p>`:""}</div></div>
+ ${n>=0?goBtn(f.title[n],'story:'+i):''}
+ <h4>去哪家店 · 选择后可确认换岗</h4>
+ ${s.stores.map((p,j)=>!p.open?'':`<div class="card"><div class="row">${icon(places[j][1])}<div class="grow"><b>${places[j][0]}</b> ${best(i,j)?tag('拿手 +'+(m.stage===3?5:3)+' 文',true):''}<p>${staffName(j)} · 做过 ${m.work[j]} 单</p></div>${k===j?button('进店',j?'shop:'+j:'tea'):goBtn(p.staff>=0?'换岗':'派去','ask:'+i+':'+j)}</div>${k===j&&canAuto(s,k)?acts(goBtn(p.auto?'改为亲自照看':'交给掌柜','auto:'+k)):k===j&&m.stage===2?acts(sideWork(k)):''}</div>`).join('')}
+ ${k>=0?acts(button('回院歇息','ask:'+i+':-1')):''}
+ <h4>相识以来</h4>${m.history.map((c,n)=>`<div class="card"><b>${f.title[n]}</b><p>${f.lines[n][2+c]}</p><p>“${f.replies[n*2+c]}”</p></div>`).join('')}`,'team')
+ },
+ staff(k){
+ dialog('安排到'+places[k][0],note('同一时间每人只照看一家店。未入伙的朋友可以在「伙计」里认识。')+folks.map((f,i)=>{
+ let m=s.members[i],prev=job(s,i)
+ return !m.stage?'':`<div class="card row">${avatar(i)}<div class="grow"><b>${f.name}</b> ${tag(role(m))}<p>${prev<0?'歇息中':places[prev][0]} · ${best(i,k)?'擅长这家店':'可以跟做'}</p></div>${prev===k?button('在这里','person:'+i):goBtn('安排','ask:'+i+':'+k)}</div>`
+ }).join('')+acts(button('去见伙计','team')),k?'shop:'+k:'tea')
+ },
+ ask(i){
+ let k=tmp.to,j=job(s,i),other=s.stores[k]?.staff??-1,dest=k<0?'回院歇息':'去'+places[k][0]
+ dialog('确认分工',`<div class="talk">${face(i)}<div><h3>${folks[i].name}${dest}</h3><p>${other>=0?folks[other].name+(j>=0?'换到'+places[j][0]:'回院歇息')+'。':j>=0?'原来的店由你照料。':'这家店就有人帮忙了。'}</p>${k>=0&&best(i,k)?tag('拿手活，每单多收 '+(s.members[i].stage===3?5:3)+' 文',true):''}</div></div>${note('保留两人的学艺进度。换岗后相关店铺先停下自动接客，未结的自动单不计钱。做过这家店的掌柜可以直接重新交班。')}${acts(goBtn('确认安排','move:'+i),button('取消','person:'+i))}`,'team')
+ },
+ story(i){
+ let n=nextStory(s,i);if(n<0){go('team');return}
+ let f=folks[i],l=f.lines[n]
+ dialog(f.title[n],`<p class="desc">${l[0]}</p><div class="talk">${face(i)}<div><h3 style="color:${f.color}">${f.name}</h3><div class="speech">“${l[1]}”</div></div></div>${acts(goBtn(l[2],'reply:'+i+':0'),button(l[3],'reply:'+i+':1'))}<p class="muted">${['选一句回应，请人入伙。','谈过心事，便能独立帮忙做单。','交钥匙后可以安排自动看店。'][n]}</p>`,'team')
+ },
+ reply(i){
+ let f=folks[i],m=s.members[i],j=job(s,i)
+ dialog(['','新伙计入院','一起做事','掌柜上任'][m.stage],`<div class="talk">${face(i)}<div><h3>${f.name} · ${role(m)}</h3><div class="speech">“${f.replies[(m.stage-1)*2+m.history.at(-1)]}”</div></div></div>${note(progress(i))}${acts(goBtn('安排去处','person:'+i),j>=0?sideWork(j):'',j>=0&&canAuto(s,j)?button('交给掌柜','auto:'+j):'',j>=0?button('再带一单','order:'+j):'',button('回小院','home'))}`)
+ },
+ ledger(){
+ dialog('收支账簿',`<div class="row">${icon(6)}<div><h3>钱匣 · ${s.coins} 文</h3><p>共收 ${s.moneyIn} 文，已花 ${s.moneyIn-s.coins} 文</p></div></div>${s.stores.map((p,k)=>p.open?`<div class="log"><span>${places[k][0]}</span>${tag(p.orders+(k?' 单':' 席'))}<b>${p.net} 文</b></div>`:'').join('')}<h4>最近的流水</h4>${s.ledger.map(x=>`<div class="log"><small>${x.seat}席</small>${esc(x.text)}<b class="${x.money<0?'warn':'ok'}">${x.money?(x.money>0?'+':'')+x.money+' 文':'·'}</b></div>`).join('')||'还没开张，第一桌正在等茶。'}${acts(button('去接客','tea'),button('看看伙计','team'))}`)
+ },
+ settings(){
+ dialog('小院手记 · 设置',`<div class="card"><h3 style="user-select:text;color:#99451f">玩家 QQ 群　1126911018</h3><p>群里有游戏攻略和存档分享。我是游戏作者，会在群里答疑，也负责更新游戏。</p>${button('复制群号','copy','mini')}</div>
+ <h4>当前版本 v${VERSION}</h4>${acts(button('更新日志','changes'),button('玩法说明','help'),button(s.options.motion?'减少动态':'恢复动态','motion'),button(s.options.sound?'关闭水声':'听水声','sound'))}
+ <h4>${saving?'本机存档':'当前只能临时保存，请导出备份'}</h4><p>关页后生意暂停。更换浏览器、移动离线文件或更新版本前，请先导出备份。</p>
+ ${acts(goBtn('导出存档','export'),button('导入存档','import'))}<hr style="margin:22px 0 15px;border:1px solid #deb678">${button('清空存档','clear','red')}`)
+ },
+ clear(){
+ dialog('要清空这座小院吗？',`<p>${saving?'这会删除当前浏览器在此处保存的':'这会清空当前页面里的'}《闲来小院》全部进度，包括钱匣、店铺、伙计、作品和设置。已导出的备份和其他游戏会保留。清空不能撤销，有备份才能导回。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('确认清空','reset','red'))}`,'settings')
+ },
+ load(){
+ dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
+ },
+ changes(){
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ }
+})
+;
+function artIcon(i){return `<i class="icon hobby" aria-hidden="true" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></i>`}
+const choices={5:['清粥','竹筒饭','米糕'],7:['脆锅巴','焖饭','炭火米汤'],8:['葱油面','煎米饼','葱香锅巴'],9:['脆萝卜','腌小瓜','爽口笋片'],10:['芝麻米团','豆酱米团','双酱拌饭'],11:['醋拌脆藕','陈醋花生','酸香黄瓜']}
+const labels={5:['多加水','一筒米一筒水','蒸到软糯'],7:['拢火煎底','旺火焖饭','拨开留炭'],8:['绕葱花','沿饼边','淋饭边'],9:['腌萝卜','翻拌小瓜','捞出笋片'],10:['多些芝麻','多些豆酱','两味调匀'],11:['拌进藕片','浸花生','点在瓜边']}
+const guests=['老先生','船夫','晨练师傅','花贩','米铺掌柜','写字先生']
+function makeDish(name,sign,drink=false,tea=false,num=1){
+ let d=s.dishes.find(d=>d.name===name&&d.sign===sign)
+ if(!d){d={name,sign,on:false,tasted:false,trial:false,num:0,price:tea?4:drink?10:6,sold:0,drink,tea};s.dishes.push(d)}
+ d.num+=num;change('goods');alertMsg(name+'已留好')
+}
+const hobbyPath=['brew','chess','fish','tai','flower','cook:5','draw:6','cook:7','cook:8','cook:9','cook:10','cook:11','wine','draw:13','poem','qin']
+function win(list){
+ let cell=Array(81).fill(0)
+ list.forEach((n,i)=>cell[n]=i%2+1)
+ for(let n of list)for(let [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]]){
+ if(n%9+4*dx>=9||Math.floor(n/9)+4*dy<0||Math.floor(n/9)+4*dy>=9)continue
+ if([1,2,3,4].every(t=>cell[n+t*(dy*9+dx)]===cell[n]))return cell[n]
+ }
+ return 0
+}
+function replyMove(list){
+ let xs=Array.from({length:81},(_,i)=>i).filter(n=>!list.includes(n))
+ for(let n of xs)if(win([...list,n])===2)return n
+ for(let n of xs)if(win([...list,100,n])===1)return n
+ const score=n=>list.reduce((p,c,i)=>p+(Math.max(Math.abs(n%9-c%9),Math.abs(Math.floor(n/9)-Math.floor(c/9)))===1?(i%2?4:3):0),0)-Math.abs(n%9-4)*.2-Math.abs(Math.floor(n/9)-4)*.2
+ return xs.sort((a,b)=>score(b)-score(a))[0]
+}
+const rests={
+ arts(){
+ dialog('忙里偷闲',note('修好场地，挂上招牌，给熟客留桌。灶房和书屋从第三次留桌起，每次再学一门。')+`<div class="choices">${s.known.slice().sort((a,b)=>a-b).map(i=>button(artIcon(i)+artNames[i],hobbyPath[i])).join('')}</div>`+(s.known.length?'':'<p>檐下还有热水。招呼第一桌，留一杯茶给自己。</p>')+acts(goBtn('去接一桌','tea'),button('小菜牌','goods'),button('画匣','gallery'),button('看风景','hide')),'',true)
+ },
+ brew(){
+ dialog('屋檐下 · 泡茶',`<div class="banner">${icon(0)}</div><h4>给自己留一杯</h4><p>揭盖放茶。嫩叶初泡清甜，桂花多焖片刻更香。</p>${acts(goBtn('添嫩叶','steep:0'),button('放桂花','steep:1'))}`,'arts')
+ },
+ steep(t){
+ tmp.when=performance.now()
+ dialog('看汤色 · 随时出汤',`<div style="background:#d7ad72;padding:22px;border-radius:10px"><div id="soup" style="margin:auto;border:12px double #fbf3d7;width:146px;height:146px;background:#ffe4a2;border-radius:50%;box-shadow:0 5px #704122,0 10px 12px #46241a88,inset 0 4px #9354234a;display:grid;place-items:center;color:#59491e">${t?'✿　✿':'❧　❧'}</div></div><p>看茶色慢慢转深，想喝就倒。放一整天也不会坏。</p>${acts(goBtn('出汤，抿一口','sip:'+t),button('重新添茶','brew'))}`,'brew')
+ },
+ sip(){
+ dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶给客人','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
+ },
+ cook(i){
+ dialog('灶房 · '+artNames[i],`<div class="banner streetArt">${artIcon(i)}</div><p>柴米调料都已备好，你想怎么做？</p>`+choices[i].map((n,c)=>`<button class="card" style="width:100%" data-do="dish:${i}:${c}">${labels[i][c]}　<span class="muted">做一份${n}</span></button>`).join(''),'arts')
+ },
+ wine(){
+ let d=s.brewing,wait=d?d.seat+2-s.seats:0
+ dialog('灶房 · 酿一坛酒',`<div class="banner streetArt">${artIcon(12)}</div>`+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>挑一种酒封坛，过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
+ },
+ goods(){
+ let rows=s.dishes.map((d,i)=>{
+ const who=guests[d.sign],target=builds[d.sign][4]
+ let buy=has(s,d.sign)?goBtn(d.on?'取下菜牌':d.trial?'请他来':d.tasted?'挂到'+target:'请'+who+'尝尝',d.trial?'sign:'+d.sign:'offer:'+i,d.num===0):button('修'+builds[d.sign][0],'build')
+ return `<div class="card"><div class="row">${icon(d.tea?0:d.drink?1:8)}<div class="grow"><h3>${esc(d.name)} × ${d.num}</h3>${who}喜欢 · 每份 ${d.price} 文 · 卖过 ${d.sold} 份</div></div>
+ <p>${d.on?'正在卖给'+who:d.trial?'下次留桌试味':d.tasted?'客人尝过，可以挂牌':'还没尝过'} · ${has(s,d.sign)?target:'先修'+builds[d.sign][0]}</p>${acts(buy,d.on?button('请他来','sign:'+d.sign):'')}</div>`
+ }).join('')
+ dialog('小菜牌 · 卖给熟客',note('先请客人尝一口，下一回再挂牌。每家招牌同时只卖一样。没挂牌就留在手里。')+(rows||'<p>先自己泡一杯茶，或去灶房做一碗饭吧。</p>')+acts(button('去做一份','arts'),button('接客','tea')))
+ },
+ chess(){
+ const game=s.chess,v=win(game)
+ dialog('树下 · 五子棋',`<div id="board">${Array.from({length:81},(_,n)=>`<button aria-label="落子 ${n+1}" data-do="stone:${n}" class="${!game.includes(n)?'':(game.indexOf(n)%2?'white':'black')+(game.at(-1)===n?' last':'')}"></button>`).join('')}</div><p>${v===1?'你赢了！老先生伸手要再来一盘。':v===2?'老先生赢了，笑着把棋盘转向你。':game.length>=81?'这一盘和了。':'你执黑，横竖斜连成五子就赢。可以随时封盘。'}</p>${acts(button('悔棋','undo','',!game.length),button('重开一盘','newChess'),goBtn('封盘回院','close'))}`,'arts')
+ },
+ fish(){
+ tmp.cast=0
+ dialog('木台 · 看漂',`<button id="pond" data-do="catch"><i hidden></i><span>挑个落点吧</span></button><p>漂沉下去、水纹散开时，点水面提竿。错过了鱼还会来。已放归 <b id="count">${s.fish}</b> 尾。</p>${acts(button('抛向荷叶','cast:0'),button('抛到远处','cast:1'),goBtn('提竿','catch'))}`,'arts')
+ },
+ tai(){
+ tmp.phase=0;tmp.still=false
+ dialog('石坪 · 二十四秒云手',`<canvas width="240" height="118" id="tai"></canvas><h4 id="pose">起势</h4><p>可以放下手机，跟着画面同侧舒展。随时停，无需摄像头。</p>${acts(goBtn('停在这儿','still'),button('收势回院','close'))}`,'arts')
+ },
+ flower(){
+ let g=s.garden,ripe=g&&s.seats>=g.seat+2
+ dialog('花圃 · 窗下花盆',`<div class="banner" style="font-size:74px">${g?ripe?['🌸','🌻','🌷'][g.type]:'🌱':icon(4)}</div><p>${g?ripe?'开花了。花会留在院里，也可以重新播种。':'还差 '+(g.seat+2-s.seats)+' 席就开花了。':'选一包种子，过两席再来。花不会枯。'}</p>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i))), 'arts')
+ }
+}
+
+Object.assign(rests,{
+ draw(i){
+ dialog(i===6?'笔墨 · 写字':'丹青 · 画眼前景',`<p class="muted">用鼠标或手指落笔。选一处取景，挂起后等喜欢它的客人上门。</p><canvas class="paint" id="paint" width="360" height="225"></canvas>${acts(button('墨黑','color:0'),button('朱砂','color:1'),button('青绿','color:2'),button('清纸','blank'))}<h4>落款题签</h4>${acts(goBtn('渡口','frame:1'),button('花信','frame:3'),button('棋趣','frame:0'),button('无题','frame:5'))}`,'arts')
+ initPaint(i)
+ },
+ poem(){
+ dialog('诗笺 · 留一句话',`<p>檐下滴着水，你想写点什么？</p><input id="verse" style="width:100%" maxlength="24" value="雨停还欠一颗白">${acts(button('换一句','randomVerse'),goBtn('落在纸上','write'))}`,'arts')
+ },
+ qin(){
+ dialog('书屋 · 抚琴',`<p>指尖轻触，听一声余韵。再点一次可再拨一声。</p><button aria-label="轻拨琴弦" data-do="pluck" style="display:block;width:100%;padding:18px;border:5px double #d6924f;border-radius:28%;background:#50291d">${'<hr style="border:1px solid #f4ce9a;margin:10px 0">'.repeat(7)}</button>${acts(button('按弦止音','hush'))}`,'arts')
+ },
+ gallery(){
+ dialog('画匣 · 廊下留影',note('挂一幅在院里。约喜欢它的客人来，对方会留下出价。原作只卖一次。')+s.paintings.map((a,i)=>`<div class="card"><div class="row"><img class="miniart" src="${a.pic}"><div><b>${esc(a.name)}</b><p>${a.sold?'原作已售，留影在此':a.seen?guests[a.sign]+' 愿出 24 文':a.hung?'挂在院里，等'+guests[a.sign]+'来':'收在画匣里'}</p></div></div>${a.sold?'':acts(button(a.hung?'摘下':'挂在院里','hang:'+i),a.seen?goBtn('看看出价','sale:'+i):a.hung?goBtn(has(s,a.sign)?'请'+guests[a.sign]+'来':'先修'+builds[a.sign][0],has(s,a.sign)?'sign:'+a.sign:'build'):'')}</div>`).join('')+(s.paintings.length?'':'<p>书屋开张后，可以把写好的字和小景挂在这里。</p>')+acts(button('回闲趣','arts')))
+ },
+ sale(i){
+ let a=s.paintings[i]
+ dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),button('卖出原作，收 24 文','sell:'+i))}`,'gallery')
+ }
+})
+function initPaint(i){
+ const c=$('paint'),ctx=c.getContext('2d')
+ ctx.fillStyle='#f8e8bb';ctx.fillRect(0,0,360,225)
+ if(i===13){
+  ctx.fillStyle='#7d9980';ctx.beginPath();ctx.moveTo(0,115);ctx.lineTo(75,50);ctx.lineTo(160,123);ctx.lineTo(231,65);ctx.lineTo(360,130);ctx.lineTo(360,140);ctx.lineTo(0,140);ctx.fill()
+  ctx.fillStyle='#a3beb0';ctx.fillRect(0,140,360,85)
+ }
+ tmp.ink='#382418';tmp.inked=false
+ function pos(e){let b=c.getBoundingClientRect();return [(e.clientX-b.x)*c.width/b.width,(e.clientY-b.y)*c.height/b.height]}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);paintPen=pos(e);tmp.inked=true;ctx.fillStyle=tmp.ink;ctx.fillRect(...paintPen,4,4)}
+ c.onpointermove=e=>{if(!paintPen)return;ctx.beginPath();ctx.moveTo(...paintPen);paintPen=pos(e);ctx.lineTo(...paintPen);ctx.lineWidth=i===6?7:3;ctx.lineCap='round';ctx.strokeStyle=tmp.ink;ctx.stroke()}
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>paintPen=null
+}
+function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),hung:false,sold:false,seen:false});change('gallery')}
+function hobby(action,i,j,b){
+ switch(action){
+ case 'offerTea':return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
+ case 'dish':return makeDish(choices[i][j],i===9?0:i===10?1:i===11?3:4)
+ case 'drink':if(s.privateWine>0){s.privateWine--;sync();alertMsg('捧一小杯，坐在窗下看水。')}return
+ case 'seal':s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};return sync()
+ case 'uncork':{let d=s.brewing;if(!d||d.seat+2>s.seats)return;s.brewing=null;if(i===2){s.privateWine=(s.privateWine||0)+1;log(s,'自留一壶'+d.name,0)}return makeDish(d.name,d.name==='米酒'?4:3,true,false,i)}
+ case 'offer':{let d=s.dishes[i]
+ if(!d||!d.num)return
+ if(d.on){d.on=false;return sync()}
+ for(const e of s.dishes)if(e.sign===d.sign){e.on=false;e.trial=false}
+ if(!d.tasted)d.trial=true;else d.on=true
+ s.scatter=false;s.sign=d.sign;change('tea');alertMsg(d.trial?'下次留桌，先尝一口':'已经上牌，下次留桌就卖');return}
+ case 'stone':{let g=s.chess;if(g.includes(i)||win(g)||g.length>=81)return
+ g.push(i);if(!win(g)&&g.length<81)g.push(replyMove(g));if(win(g)===1)s.wins++;return sync()}
+ case 'undo':s.chess.splice(-((s.chess.length%2)||2));return sync()
+ case 'newChess':s.chess=[];return sync()
+ case 'cast':tmp.cast=performance.now();tmp.bite=false;tmp.near=i;$('pond').querySelector('i').hidden=false;$('pond').querySelector('i').style.left=i?'30%':'65%';return
+ case 'catch':if(tmp.bite&&tmp.cast){s.fish++;save();go('fish');alertMsg('掌心里一尾小鲫鱼，翻了个身又游走了。')}else alertMsg(tmp.cast?'只带起几滴水。再等等。':'先选个落点。');return
+ case 'still':tmp.still=!tmp.still;b.textContent=tmp.still?'继续云手':'停在这儿';return
+ case 'plant':s.garden={seat:s.seats,type:i};return sync()
+ case 'color':tmp.ink=['#382418','#bd4329','#206552'][i];alertMsg('已换墨色');return
+ case 'blank':return initPaint(6)
+ case 'frame':if(!tmp.inked)return alertMsg('先在纸上落一笔。');return sealArt($('paint'),['棋趣','渡口','','花信','','无题'][i],i)
+ case 'randomVerse':$('verse').value=['一壶春雨半溪云','桥头灯火等归人','满院落花茶未凉'][(tmp.verse=(tmp.verse||0)+1)%3];return
+ case 'write':{let t=$('verse').value.trim();if(!t)return
+ let c=document.createElement('canvas');c.width=360;c.height=225;let x=c.getContext('2d');x.fillStyle='#faeaba';x.fillRect(0,0,360,225);x.fillStyle='#372515';x.textAlign='center';x.font='bold 24px KaiTi,serif';x.fillText(t.slice(0,12),180,100,320);x.fillText(t.slice(12),180,145,320);sealArt(c,t,5);return}
+ case 'hang':{let a=s.paintings[i],hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
+ case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
+ case 'pluck':$('qin').currentTime=0;$('qin').play().catch(()=>alertMsg('声音没能播放。'));return
+ case 'hush':$('qin').pause();return
+ }
+}
+;
+function music(){
+ let w=$('water');w.volume=.6
+ if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再听水声')})
+ else w.pause()
+}
+function click(action,i,j,b){
+ switch(action){
+ case 'close':return go()
+ case 'home':s.street=false;return change()
+ case 'street':s.street=!s.street;return change()
+ case 'hide':go();document.body.classList.toggle('hidden');return
+ case 'sky':s.sky=(s.sky+1)%3;return change()
+ case 'motion':s.options.motion=!s.options.motion;return sync()
+ case 'sound':s.options.sound=!s.options.sound;music();return sync()
+ case 'pause':s.paused=!s.paused;change();return alertMsg(s.paused?'全院歇业，想做什么都行。':'开门迎客。')
+ case 'move':{let k=tmp.to;if(!assign(s,i,k))return go('team')
+ change('person',i);alertMsg(folks[i].name+(k>=0?'已到'+places[k][0]:'在院里休息'));return}
+ case 'ask':tmp.to=j;return go('ask',i)
+ case 'reply':if(!story(s,i,j))return go('team');return change('reply',i)
+ case 'auto':if(toggleAuto(s,i)){if(s.stores[i].auto)s.paused=false;save();alertMsg(s.stores[i].auto?'掌柜已经接手，页面隐藏时暂停。':'下一单由你来。');if(view==='reply')return go('roster');return sync()}return
+ case 'all':case 'stop':{let on=action==='all',count=0;if(on)s.paused=false
+ s.stores.forEach((p,k)=>{if(canAuto(s,k)){p.auto=on;count++}})
+ sync();return alertMsg(count?(on?'已交班 '+count+' 家':'已停止自动接客'):'先带出一位掌柜吧。')}
+ case 'helpOne':{
+ const p=s.stores[i],worker=p.staff,m=s.members[worker]
+ if(!m||m.stage!==2||!m.work[i]||s.paused)return
+ let r=serve(s,i,best(worker,i))
+ if(!r)return
+ let line=[
+ ['阿禾翻开小册子，给老客添了半盏茶。','阿禾先安顿好客人，才抬头朝你笑。'],
+ ['小满把常用的物件又挪低了一格。','小满把柜台分了高低两层，取用很顺手。'],
+ ['兰芷在包纸上留了两双小鞋印。','兰芷画了两滴檐雨，特意给客人留了空白。'],
+ ['老陆笑眯眯的，连客人也跟着笑起来。','老陆把零钱放在包袱最上头，省得客人翻找。']]
+ tmp.result={k:i,r,worker,name:line[worker][m.history[1]]}
+ return change('result')
+ }
+ case 'finish':{
+ if(view!=='order'||arg!==i)return
+ let p=s.stores[i],first=!s.seats,r=serve(s,i,j===1)
+ if(!r)return go('tea')
+ tmp.result={k:i,r,worker:p.staff,name:places[i][0]+(j&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
+ return change('result')}
+ case 'order':if(!s.stores[i]?.open)return go('shops')
+ if(s.paused)return go('tea')
+ if(s.stores[i].auto){s.stores[i].auto=false;save();alertMsg('已改为亲自接单。')}
+ return go('order',i)
+ case 'scatter':s.scatter=!s.scatter;return sync()
+ case 'sign':if(has(s,i)){s.sign=i;s.scatter=false;change('tea');alertMsg('已挂「'+builds[i][4]+'」，给熟客留桌。')}return
+ case 'buildit':if(build(s,i)){change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
+ case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
+ case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
+ case 'sip':s.tea=i?'桂花茶':performance.now()-tmp.when>3800?'浓茶':'嫩叶清茶';return change('sip')
+ case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
+ case 'export':{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
+ let a=document.createElement('a');a.href=url;a.download='闲来小院-'+s.seats+'席.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);return}
+ case 'import':$('file').value='';$('file').click();return
+ case 'replace':if(!valid(deferred))return; s=deferred;deferred=null;saving=true;tmp={};change();music();return alertMsg('存档已导入')
+ case 'reset':if(view!=='clear')return
+ s=fresh();tmp={};deferred=null;try{localStorage.removeItem(KEY);ownSnapshot=null;saving=true}catch{saving=false}
+ go();music();return alertMsg('小院已重新开张。')
+ default:if(Object.hasOwn(panels,action)||Object.hasOwn(rests,action))return go(action,i)
+ hobby(action,i,j,b)
+ }
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-do]');if(!button){if(e.target===$('shade'))go();return}
+ let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden')}
+ if(e.key==='Tab'&&view){
+ let list=$('paper').querySelectorAll('button:enabled,input')
+ if(!list.length)return
+ if(!$('paper').contains(document.activeElement)||document.activeElement===list[e.shiftKey?0:list.length-1]){
+ e.preventDefault();list[e.shiftKey?list.length-1:0].focus()
+ }
+ }
+})
+$('file').addEventListener('change',async e=>{
+ let file=e.target.files[0];if(!file)return
+ try{if(file.size>8e6)throw Error()
+ const data=JSON.parse(await file.text())
+ if(!valid(data))throw Error()
+ deferred=data;go('load')
+ }catch{alertMsg('没读出这份存档。原进度还在，请选择本作导出的 JSON 文件。')}
+})
+function tai(){
+ let t=tmp.phase%24,amp=Math.min(1,t/4,(24-t)/4)
+ let r=-Math.sin((t-4)*Math.PI/8)*amp
+ let a=$('tai').getContext('2d')
+ a.clearRect(0,0,240,118)
+ const box=(x,y,w,h,c)=>{a.fillStyle=c;a.fillRect(Math.round(x),Math.round(y),w,h)}
+ const stroke=(x,y,u,v,n,c)=>{let l=Math.hypot(u-x,v-y)
+ for(let k=0;k<=l;k++)box(x+(u-x)*k/l-n/2,y+(v-y)*k/l-n/2,n,n,c)}
+ const x=120+r*10,y=38+amp*5,blue='#233c49',cloth='#2b796c',light='#fae2b1',hair='#432e2b'
+ box(84,103,72,4,'#3b2a2455')
+ for(let i of [-1,1]){
+ let foot=120+i*(10+amp*13),knee=foot+r*5
+ stroke(x+i*6,y+30,knee,85,12,blue);stroke(knee,85,foot,99,10,blue);box(foot-7,100,15,5,hair)
+ }
+ box(x-13,y,26,31,cloth);box(x-13,y+22,26,5,'#6e3921');box(x-16,y+27,32,7,cloth)
+ stroke(x-7,y,x+5,y+18,3,light);stroke(x+7,y,x-6,y+22,3,light)
+ box(x-11,y-21,22,19,hair);box(x-9,y-15,18,14,'#ffcb92');box(x-5,y-27,10,7,hair);box(x-7,y-22,14,2,'#d78b44')
+ box(x-6+r*2,y-10,2,3,hair);box(x+4+r*2,y-10,2,3,hair)
+ for(let i of [-1,1]){
+ let h=(i*r+1)/2,ex=x+i*(14+amp*12),ey=y+18-amp*(h*12),px=x+14*i+amp*(19*r-8*i),py=y+31-amp*(14+30*h)
+ stroke(x+10*i,y+6,ex,ey,10,cloth);stroke(ex,ey,px,py,9,'#163f42');stroke(ex,ey,px,py,7,'#4e9a83');box(px-4,py-4,8,7,light)
+ }
+ $('pose').textContent=t<4?'松肩，抬手':t<12?'向画面左边云手':t<20?'慢慢换到右边':'下按，收势'
+}
+let lastFrame=0,prev=performance.now(),lastSave=0
+const canvas=$('sky'),g=canvas.getContext('2d')
+function resize(){canvas.width=Math.ceil(innerWidth/2);canvas.height=Math.ceil(innerHeight/2);update()}
+function environment(t){
+ let W=canvas.width,H=canvas.height
+ g.clearRect(0,0,W,H)
+ if(!s.options.motion)return
+ for(let i=1;i<32;i++){
+ const y=(i*137+t*(7+(i%5)))%(H+10),x=(i*333+Math.sin(i+t*.65)*19+t*6)%W
+ g.fillStyle=i%3?'#ffc8bd':'#fff1c8'
+ g.fillRect(x|0,y|0,i%3+1,2)
+ if(!s.street&&i<20){
+ g.fillStyle='rgba(255,255,225,'+(.4+.38*Math.sin(t*2+i))+')'
+ g.fillRect((.68+(i*.191)%0.32)*W,(.68+(i*.233)%0.23)*H,3+(i%6),1)
+ }
+ }
+ if(s.sky===1){g.fillStyle='#efffffa1';for(let i=1;i<160;i++)g.fillRect((i*89+W-(t*24)%W)%W,(i*313+t*240)%H,1,5+i%5)}
+}
+function tick(now){
+ requestAnimationFrame(tick)
+ if(document.hidden||now-lastFrame<40)return
+ let dt=Math.min(.2,(now-prev)/1000);prev=lastFrame=now
+ environment(now/1000)
+ if(view==='steep')$('soup').style.filter=`brightness(${1-Math.min(.44,(now-tmp.when)/14000)}) saturate(1.7)`
+ if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
+ if(view==='fish'&&tmp.cast){
+ let phase=(now-tmp.cast)%12500
+ tmp.bite=phase>=4500&&phase<10500
+ let p=$('pond');p.classList.toggle('bite',tmp.bite)
+ p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
+ }
+ if(!['clear','load','ask','settings'].includes(view)){
+ let events=advance(s,dt)
+ if(events.length){save();update()
+ if(['tea','shop','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
+ if(!view)alertMsg('掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
+ }
+ s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
+ }
+ if(now-lastSave>5000&&s.stores.some(p=>p.auto)){lastSave=now;save()}
+}
+addEventListener('resize',resize)
+function saveActive(){if(s.stores.some(p=>p.auto))save()}
+addEventListener('pagehide',saveActive)
+document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){saveActive();$('qin').pause()}music()})
+readSave();resize();requestAnimationFrame(tick)
+if(s.options.sound){document.addEventListener('pointerdown',()=>music(),{once:true})}
+})();</script>
+</body></html>

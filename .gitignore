@@ -1,0 +1,8 @@
+/企划/
+/dist/
+/node_modules/
+/work/
+*.dat
+*.log
+Thumbs.db
+.DS_Store
