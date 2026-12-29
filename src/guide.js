@@ -220,7 +220,7 @@ function guideSync(reset=false){
 
 // The mask is visual. Events still reach the actual highlighted controls.
 function guideAllows(e){
- if(!guiding||$('teacher').contains(e.target))return true
+ if(!guiding||$('openBook')?.open||$('teacher').contains(e.target))return true
  if(lesson&&guidePlan?.[0]==='learned')return false
  if(guideTargets.some(b=>b.contains(e.target)))return true
  if(!guideTargets.length&&e.target===$('table')){
@@ -239,16 +239,21 @@ function guideGuard(e){
 }
 function bindGuide(){
  // Some touch browsers suppress the first tap just after a circular drag.
- // Only recover a tap released over the same, still pending serving button.
+ // Recover taps on the serving button or notebook only if no click was dispatched.
  document.addEventListener('pointerup',e=>{
   if(e.pointerType!=='touch'||!hand||!e.isPrimary)return
-  const button=e.target.closest('button[data-do="deliver"]')
+  const button=e.target.closest('button[data-do="deliver"],button[data-do="peek"]')
   if(!button||button.disabled||document.elementFromPoint(e.clientX,e.clientY)!==button)return
-  const round=hand
-  setTimeout(()=>{if(hand===round&&(!guiding||guideTargets.includes(button))&&!button.disabled)button.click()},280)
+  const round=hand,guard=()=>clearTimeout(timer)
+  const timer=setTimeout(()=>{
+   button.removeEventListener('click',guard)
+   if(hand===round&&button.isConnected&&!$('openBook')?.open&&(!guiding||guideTargets.includes(button))&&!button.disabled)button.click()
+  },280)
+  button.addEventListener('click',guard,{once:true})
  })
 for(const type of ['pointerdown','click','contextmenu'])document.addEventListener(type,guideGuard,true)
 document.addEventListener('keydown',e=>{
+ if($('openBook')?.open)return
  if(!guiding)return
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endGuide();return}
  if(e.key==='Tab'){

@@ -1,5 +1,5 @@
 
-const VERSION="0.6.0", KEY="pixel-tea-yard:save:1"
+const VERSION="0.7.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -235,6 +235,7 @@ function valid(s){
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
  if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
+ if(!(typeof module!=='undefined'?require('./journal.js').validBook:validBook)(s))return false
  if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
  if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)&&[4,6,10].includes(d.price)))return false
  if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false

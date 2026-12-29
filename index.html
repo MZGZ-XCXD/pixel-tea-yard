@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#432e23"><title>闲来小院 · 青溪渡</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-:root{--yard:url(assets/yard.webp?v=0.6.0);--street:url(assets/street.webp?v=0.6.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+:root{--yard:url(assets/yard.webp?v=0.7.0);--street:url(assets/street.webp?v=0.7.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
 body{background:#25352d;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transition:filter .14s,translate .14s}button:focus-visible{outline:3px solid #20cfae;outline-offset:3px}button:disabled{cursor:default;filter:grayscale(.45);opacity:.64}
 button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enabled{translate:0 2px}button,small{font-weight:700}small{font-size:.8em} [hidden]{display:none!important}
@@ -9,8 +9,8 @@ button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enab
 #land:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 7vw #29140237;background:linear-gradient(180deg,#2e302c22,transparent 18%,transparent 77%,#141e1d4f);pointer-events:none}
 .sky1 #back{filter:brightness(.85) saturate(.7) hue-rotate(5deg)}.sky2 #back{filter:sepia(.55) saturate(1.48) brightness(.85)}.sky2 #land:after{background:linear-gradient(#bc402062,#b7411108,#3e193366)}
 #points,#decor,header{pointer-events:none}#points button,header button{pointer-events:auto}
-.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.6.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
-.face{background-image:url(assets/faces.webp?v=0.6.0);background-size:200% 200%;width:82px}
+.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.7.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
+.face{background-image:url(assets/faces.webp?v=0.7.0);background-size:200% 200%;width:82px}
 header{position:absolute;left:var(--pad);right:var(--pad);top:max(calc(var(--pad)*.74),env(safe-area-inset-top));display:flex;align-items:center;gap:22px}
 #brand{white-space:nowrap;font:900 clamp(31px,3.25vw,58px)/1.14 var(--serif);letter-spacing:.01em;color:#fff6d6;filter:drop-shadow(0 3px 0 #482411) drop-shadow(0 2px 6px #52230a8c);text-shadow:-2px -2px 0 #482411,2px -2px #482411,-2px 2px #482411,2px 2px #482411,0 3px #b67840}
 #brand small{display:inline-block;writing-mode:vertical-rl;vertical-align:middle;text-shadow:none;background:#ae3120;color:#fff9de;font:700 .28em/1.25 var(--serif);letter-spacing:.07em;border:1px solid #fff2ce;margin-left:7px;padding:3px 0}
@@ -92,7 +92,7 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
 }
 .reduce *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.hobby{background-image:url(assets/arts.webp?v=0.6.0);background-size:400% 400%}
+.hobby{background-image:url(assets/arts.webp?v=0.7.0);background-size:400% 400%}
 #toast{top:auto;bottom:8%;font-size:15px}
 #shade[hidden]~#toast{top:14%;bottom:auto}
 
@@ -324,7 +324,7 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 @media (max-width:920px){.shopLights{top:24%}}
 @media (max-height:530px){.shopLights{display:none}}
 @media (max-width:520px){.script{font-size:15px}.saying{padding:8px 9px;gap:7px}.saying .face{width:47px}}
-.neighbor{display:inline-block;flex:none;width:74px;aspect-ratio:1;background:#fff5cf url(assets/neighbors.webp?v=0.6.0) 0 0/400% 200%;border:2px solid #77432a;border-radius:12px;box-shadow:0 2px #a66432;image-rendering:pixelated}
+.neighbor{display:inline-block;flex:none;width:74px;aspect-ratio:1;background:#fff5cf url(assets/neighbors.webp?v=0.7.0) 0 0/400% 200%;border:2px solid #77432a;border-radius:12px;box-shadow:0 2px #a66432;image-rendering:pixelated}
 .btn .neighbor{width:36px;border-radius:6px}
 .townList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
 .townList button.card{margin:0;display:flex;text-align:left;padding:10px;font-size:14px}
@@ -335,6 +335,25 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 .walkIn>div,.receipt>div{flex:1}
 .client,.craftLabel,.brewHold,.castDepth{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:bold;color:#754123}
 .client button{color:#096152;font-size:14px;border-bottom:1px solid #4f8d74;padding:2px}
+.leafLinks,.shopTabs{display:flex;gap:10px;flex-wrap:wrap}
+.shopTabs button{flex:1 1 28%}
+.peekHand{font-size:14px;color:#125c49;text-decoration:underline;font-weight:700;padding:3px 6px}
+#openBook{color:#573318;background:#fff0c9;border:4px solid #663918;padding:0;border-radius:15px;width:min(480px,93vw);max-height:85dvh;box-shadow:0 8px 25px #38180588;margin:auto;overflow:auto;overscroll-behavior:contain;text-align:left}
+#openBook::backdrop{background:#24150794}
+#openBook header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#285849;color:#fff5d4;padding:6px 16px;font-size:18px}
+#openBook header button{border:1px solid #794728;background:#ffe1a1;color:#4c230b;padding:8px 13px;border-radius:7px;font-size:15px}
+#openBook article{padding:12px 16px 18px}
+#openBook h3{margin:4px 0 12px}
+.kept{border:1px solid #849754;background:#ebebc1;color:#235537;border-radius:8px;padding:10px 12px;margin:10px 0 5px}
+.pastOrder{border-bottom:1px dashed #c29c68;padding:8px 4px}
+.kept p,.pastOrder p{margin:4px 0;font-weight:bold}
+.pastOrder strong{float:right;color:#874522;font-size:13px}
+.pastOrder small,.oldWords small,.shopSlip small{color:#6b4934;font-size:13px}
+.oldWords{background:#fce5b5;padding:6px 12px;border-left:3px solid #b36634;margin:10px 0}
+.oldWords small{display:block;color:#265840}
+.shopSlip,#openBook details{padding:12px;border-radius:8px;background:#ffe6b8;margin:10px 0}
+.shopSlip summary,#openBook summary{cursor:pointer;font-weight:bold;color:#205644}
+.studying .peekHand{display:none}
 .words{margin-top:4px;font-size:16px;line-height:1.6}
 .pairLine{display:flex;align-items:center;gap:8px}.pairLine .neighbor{width:48px}
 #asked{padding:10px 12px;background:#e3e9be;border-left:4px solid #45805d;font-size:15px;margin-top:7px}
@@ -411,6 +430,9 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
  .studying .counter .walkIn{padding:5px}
  .studying .counter .pickRow .btn,.studying .counter .acts .btn{min-height:32px;padding:5px}
  .studying .counter .fishDepth{height:94px}
+ .studying .counter .printGrid{padding:5px}
+ .studying .counter .printGrid button{height:31px}
+ .studying .counter .printGrid b{font-size:22px;line-height:24px;width:30px}
  .studying .counter .castDepth{padding:2px}
  .studying .counter .bouquet button{height:92px}
 }</style></head>
@@ -431,13 +453,72 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 <div id="guideLine" aria-live="polite"></div><button id="lessonOK" class="btn go mini" hidden>知道了</button><span id="guideMode"></span>
 </div></section></aside>
 <input id="file" type="file" hidden accept="application/json,.json">
-<audio id="pour" src="assets/pour.mp3?v=0.6.0" loop preload="none"></audio>
-<audio id="wok" src="assets/wok.mp3?v=0.6.0" loop preload="none"></audio>
-<audio id="water" src="assets/river.mp3?v=0.6.0" loop preload="none"></audio>
-<audio id="qin" src="assets/qin.mp3?v=0.6.0" preload="none"></audio>
+<audio id="pour" src="assets/pour.mp3?v=0.7.0" loop preload="none"></audio>
+<audio id="wok" src="assets/wok.mp3?v=0.7.0" loop preload="none"></audio>
+<audio id="water" src="assets/river.mp3?v=0.7.0" loop preload="none"></audio>
+<audio id="qin" src="assets/qin.mp3?v=0.7.0" preload="none"></audio>
 <script>"use strict";
 (()=>{
-const VERSION="0.6.0", KEY="pixel-tea-yard:save:1"
+// Separate pages for a guest's own tea, each workshop, and each shared table.
+// Only save numbers describing the work the player actually handed over.
+function pageOf(s,k,c){return s.book?.find(p=>p.k===k&&p.c===c)}
+function guestKey(o){
+ if(o.pair)return 8+o.pairId
+ if(o.id>=0)return o.id
+ // The wine buyer in the first row is also the ferryman.
+ return o.k===6&&o.row===0?1:8+o.row
+}
+function oldOrder(s,o){
+ const page=pageOf(s,o.k,guestKey(o))
+ return !!(page?.usual&&!o.pair&&!o.kind&&(o.k||page.n>=2))
+}
+function chatStage(r){
+ return r.job===2?2:r.visits>=1?1:0
+}
+function jotDown(s,o,made,tip){
+ const k=o.k,c=guestKey(o)
+ s.book??=[]
+ let page=pageOf(s,k,c)
+ if(!page){
+  page={k,c,n:0,recent:[]}
+  s.book.push(page)
+ }
+ const kind=o.pair?3:o.kind||0
+ page.n++
+ page.recent.unshift({made:made.slice(),tip,kind})
+ page.recent.length=Math.min(page.recent.length,3)
+ if(o.spoke&&o.chatStage!==undefined&&s.town?.[c]){
+  s.town[c].chats=(s.town[c].chats||0)|(1<<o.chatStage)
+ }
+ if(tip===6&&kind===0&&!page.usual){
+  page.usual=k===2?[made[0]]:made.slice()
+  return true
+ }
+ return false
+}
+function validBook(s){
+ if(s.town?.some(r=>r.chats!==undefined&&(!Number.isInteger(r.chats)||r.chats<0||r.chats>7)))return false
+ if(s.book===undefined)return true
+ if(!Array.isArray(s.book)||s.book.length>49)return false
+ const pages=new Set(),int=(n,lo,hi)=>Number.isSafeInteger(n)&&n>=lo&&n<=hi
+ for(const p of s.book){
+  if(!p||!int(p.k,0,6)||!int(p.c,0,12))return false
+  const {k,c,n,recent,usual}=p,key=k*16+c
+  if(pages.has(key)||!int(n,1,s.stores[k].orders)||!Array.isArray(recent)||recent.length!==Math.min(3,n))return false
+  pages.add(key)
+  const pair=!k&&c>=8
+  if(!k&&(c>11||!pair&&!(s.town?.[c]?.visits>=n)))return false
+  if(k&&(c<8?[2,1,5,4,4,3,6,2][c]!==k&&!(k===6&&c===1):k===2&&c===12||k===6&&c===8))return false
+  const limits=[pair?[7,2,10,10]:[7,2,10],[2,5],[1,48],[3,2,1],[2,8],[3,3,3],[2,2,2]][k]
+  const validMade=a=>Array.isArray(a)&&a.length===limits.length&&a.every((v,j)=>int(v,!k&&j>=2?3:k===1&&j===1?1:0,limits[j]))
+  if(usual!==undefined&&(pair||!(k===2?Array.isArray(usual)&&usual.length===1&&int(usual[0],0,1):validMade(usual))))return false
+  if(!recent.every(r=>r&&validMade(r.made)&&int(r.tip,0,pair?7:6)&&(pair?r.kind===3:k?r.kind===0:int(r.kind,0,2))))return false
+ }
+ return true
+}
+if(typeof module!=='undefined')module.exports={pageOf,guestKey,oldOrder,chatStage,jotDown,validBook}
+;
+const VERSION="0.7.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -673,6 +754,7 @@ function valid(s){
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
  if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
+ if(!(typeof module!=='undefined'?require('./journal.js').validBook:validBook)(s))return false
  if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
  if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)&&[4,6,10].includes(d.price)))return false
  if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false
@@ -691,96 +773,105 @@ const blends=[
 ]
 const neighbors=[
  {name:'何先生',trade:'棋友',shop:2,title:'悔过的第七手',
-  memory:'怕苦，常常一坐就是半日。爱闻春天剥豆子的气味。',
+  memory:'阿梨给我缝了个袖套。原来她早知道，我说袖子碰翻了茶碗，是想赖那步棋。',
   tale:'我孙女昨儿赢了我一盘。我说让了她七手，她非把那盘棋记下来了。劳驾，哪天在棋铺替我瞧瞧？',
-  favor:'孙女执白。她说我光顾着往角上摆，漏看她一条线。你替我执黑，救救这盘棋。',ask:'就看白子，下一手她落哪儿能凑成五个？我得先占住。',
+  favor:'孙女执白。她说我光顾着往角上摆，漏看她一条线。你替我执黑，救救这盘棋。',ask:'我那孙女，赢了我也不吭声，就把凳子挪到我这边，等我自己看出来。',
   done:'孙女翻过棋谱，背面写着“爷爷今天没悔棋”。嗐，我还以为她记的是输赢呢。',
-  tea:[['昨儿剥豌豆，孙女说闻着跟你家一罐茶似的。沏半盏我尝尝，刚闻着香就成。','我不经苦，叶子才展开就出汤吧。给半盏，别叫袖子又带翻了。',0,0,5],
-   ['还要昨儿剥豆子那一味。孙女去听书了，我能坐久些，照平常泡，留三分空。','还喝那股豆香。今儿多浸一会儿，别太浓，斟到七分。',0,1,7]]},
+  tea:[['昨儿剥豌豆，孙女说闻着跟你家一罐茶似的。沏半盏我尝尝，刚闻着香就成。','孙女手快，豆荚一掐就开。我帮她剥了半盆，到头来还没她吃得快。',0,0,5],
+   ['还要昨儿剥豆子那一味。孙女去听书了，我能坐久些，照平常泡，留三分空。','我下棋有个毛病。拿着子想半天，等想好了，茶也凉了。凉茶一苦，我这眉头就松不开。',0,1,7]]},
  {name:'谢婶',trade:'撑渡船',shop:1,title:'船尾那口小鱼篓',
-  memory:'船上风大，爱有焙火味的浓茶。带上船只装半盏。',
+  memory:'老爷子钓着鱼了，一高兴，把我那杯端走喝了一口。好家伙，嫌我泡的茶能拿来染船篷。',
   tale:'我爹的旧鱼篓还挂在舱里。这两年眼神差，他怕下石阶，连竿也不碰了。我想让他坐船头试试。',
-  favor:'我爹坐在船头，水面离手就两尺。鱼都躲在船底下，坠儿沉到底又要挂泥。给我配一套吧。',ask:'短的好收。那片水三尺深，钩子悬在泥上头一尺就成。',
+  favor:'我爹就在船头钓，竿得能收进舱里。船底那片水三尺深，钩子挂泥就麻烦了，得离底一尺。',ask:'爹总说最大的鱼就躲在自己鞋底下。我从前不信，后来哪，船一动，底下一群银光。',
   done:'他坐船头骂了我半天，说我一个撑船的，连条鱼都不会遛。骂完，叫我明儿还带他来。',
-  tea:[['船上风大，吹得我直打哆嗦。来盏在炭火上烘过的，够劲儿才好。离杯口留两分啊。','炭笼上焙过的才对路。闷到最浓，我坐这儿喝，八分吧。',3,2,8],
-   ['还是老样子，炭笼里烘过的，闷足了。这回得端着上跳板，倒一半，省得洒。','还是炭焙的，酽些。就半盏，多了我这双鞋又得洗。',3,2,5]]},
+  tea:[['船上风大，吹得我直打哆嗦。来盏烘得透的，够劲儿才好。离杯口留两分啊。','有回冬天起雾，大伙儿找不着岸。我循着烘茶的炭火味儿，愣把船撑回来了。',3,2,8],
+   ['我还得赶船，炭笼里烘过的，闷足了。这杯得端着上跳板，倒一半，省得洒。','我端茶上跳板，手得空出一只来牵缆绳。那回洒的是凉水，换了滚茶可不得了。',3,2,5]]},
  {name:'绣娘阿绫',trade:'做嫁衣',shop:5,title:'袖子里的喜事',
-  memory:'爱甜香，不爱酸。做针线时杯口要留得宽。',
+  memory:'我姐把花样教给了闺女。小丫头拿黄线绣了块糖糕，我闻了半天，她笑得直打滚。',
   tale:'我姐出门那天嫌我起得迟。其实我是赶着绣最后一朵花。她下月回娘家，我想照袖子上的样子扎一束给她。',
-  favor:'姐姐的喜服我缝的。领口一朵大红，袖子上各一朵白的。花束也照着配，成不成？',ask:'红的在中间，两边白。她一瞧就认得。',
+  favor:'姐姐的喜服我缝的。领口一朵大红，袖子上各一朵白的。花束也照着配，成不成？',ask:'我娘当时还说，两只袖子做一样的，省得我姐穿反。你说，这衣裳怎么反着穿？',
   done:'我姐一见花就把袖口翻给我看。你猜怎么着？我打歪了的那个结，她还留着呢。',
-  tea:[['巷口那棵树还没开花，我倒惦记起糖糕上那点碎金子了。照常沏吧，半盏，手边有绸子。','甜香的，不添酸。泡到刚好有味，半杯就好，我得铺块绸子。',1,1,5],
-   ['针线都收了，给我多添点，八分吧。要那金灿灿的花，过一道水，闻闻香就好。','糖糕上撒的那种小黄花。淡淡的，八分满。',1,0,8]]},
+  tea:[['巷口那棵树还没开花，我倒惦记起糖糕上那点碎金子了。照常沏吧，半盏，手边有绸子。','我姐出嫁那年，我把院里落的小黄花缝进了枕头。过了冬，拆开来还有香气呢。',1,1,5],
+   ['针线都收了，给我多添点，八分吧。要那金灿灿的花，过一道水，闻闻香就好。','绣一块帕子，最怕打翻茶碗。师父可厉害了，光听落水声就晓得谁又倒多了。',1,0,8]]},
  {name:'罗师傅',trade:'糊油纸伞',shop:4,title:'借伞的人',
-  memory:'常念叨灶上炒米的香气，沏得久些也不怕。',
+  memory:'徒弟头一回看火，差点把米炒糊。我说你师娘瞧见要骂人，快盛我碗里。',
   tale:'有个人来借伞，送回来时伞里夹了张笺，说改日来学手艺。人倒没来，纸上的雨点快让我看掉色了。',
-  favor:'给等着学糊伞的那孩子回个信。我要在左边画伞骨，右下角还得署名，空出来的地方印点雨吧。',ask:'空处在右边靠上。就盖水滴的印，别盖到伞上。',
+  favor:'给等着学糊伞的那孩子回个信。我要在左边画伞骨，右下角还得署名，右边天上添点雨吧。',ask:'我左手撑伞，右手写字。上回给人画了把伞，客官一抬头，说怎么还漏雨呢？',
   done:'那孩子进门就问，师父，雨点怎么落伞底下了？我一瞧，嘿，信拿倒了。',
-  tea:[['隔壁一揭锅，我才想起还没吃饭。有带点锅巴香的么？多焖会儿，老规矩，茶七饭八。','炒到金黄的谷子那味。多焖一阵，给我七分。',2,2,7],
-   ['伞面还得晾一晾。来半盏有饭香的，泡到平日的火候，闻着就踏实。','泡得不浓不淡。半盏就成，手上还沾着桐油。',2,1,5]]},
+  tea:[['隔壁一揭锅，我才想起还没吃饭。有带点锅巴香的么？多焖会儿，我娘说茶七饭八。','小时候看灶，锅底那一圈总归我。掰一块揣在怀里，走到学堂还是热的。',2,2,7],
+   ['伞面还得晾一晾。来半盏有饭香的，泡到平日的火候，闻着就踏实。','糊一把伞得等三回干。我这茶也跟着等，等到碗边挂了圈印子，喝着才过瘾。',2,1,5]]},
  {name:'阿梨',trade:'书塾学生',shop:4,title:'给娘的第一封信',
-  memory:'认得白花香，怕苦。总要给娘留半杯。',
+  memory:'娘把窗台擦干净了，说好等我放学回来，一人一只碗，坐在信底下喝。',
   tale:'先生说我写满一张纸才准带回去。可是娘的名字就两个字，剩下的地方我想画朵花。',
-  favor:'我在纸底下画了条河，想把娘的名字写在正当间。你把花盖在左上角吧，就当是岸上的那棵树。',ask:'小花那枚印。左边，最上头，别把河给堵上啦。',
+  favor:'我把河画在了纸底下。桥这头，左边，最高的地方，有棵开花的树。能替我印上去吗？',ask:'我从桥上望过去，娘总爱倚着窗子朝我挥手。我要把那棵树也画上。',
   done:'娘把信贴在窗上了。现在我每回走到桥上，就能看见我写的那两个大字。',
-  tea:[['娘从前拿线串小白花卖。你家茶里也有那股香吗？给我小半……就一半吧。别泡苦了呀。','我一闻见苦味儿就皱鼻子。淡的，半盏，我两只手捧着喝。',4,0,5],
-   ['这杯给娘。她想闻闻从前卖的那些小白花。比我的多泡一会儿，娘说，倒茶要留三分。','小白花，多泡一会儿，别泡到最浓。七分，空的地方留着闻香。',4,1,7]]},
+  tea:[['娘从前拿线串小白花卖。你家茶里也有那股香吗？给我小半……就一半吧。别泡苦了呀。','娘串花，我给她递针。收摊时剩下一朵，她就往我辫子里别。你瞧，正好卡在这儿。',4,0,5],
+   ['这杯给娘。她想闻闻从前卖的那些小白花。比我的多泡一会儿，娘说，倒茶要留三分。','爷爷说，吃苦能长个儿。我把茶泡深了，苦得直吐舌头，拿尺一量，半寸也没长！',4,1,7]]},
  {name:'周石匠',trade:'修桥凿石',shop:3,title:'饭盒里的两双筷子',
-  memory:'爱嚼晒干的橘皮，喝茶也要有点苦尾。',
+  memory:'徒弟给我留了个橘子。掰开一瞧，瓤没了，皮还在。这小子，倒知道我喜欢哪个。',
   tale:'徒弟长得比我还壮实，工地上吃饭却专拣白的扒。我这才晓得他嫌我辣椒放得多。',
-  favor:'今儿徒弟跟我抬了半日石头。给他盛碗软和好咽的，别让他再吃辣椒拌白饭了。',ask:'米熬得能用勺舀，咸味也轻些。就他那一碗，我回家吃。',
+  favor:'今儿徒弟跟我抬了半日石头。给他盛碗软和好咽的，别让他再吃辣椒拌白饭了。',ask:'前几日他嘴上起了个泡，嚼口锅巴都疼。怕我笑话，硬说牙缝里卡了米。',
   done:'他吃罢把饭盒还我，里边摆了两双筷子。说师父，下回您也别空着肚子干活了。',
-  tea:[['冬天晒在檐下，掰开能蹦出油星子的，给我泡一碗。酽点，才压得住嘴里这股石灰味。八分！','橘子吃完剩下那层皮。劲儿足点，八分，喝完还要抡锤。',5,2,8],
-   ['中午那碗肉有点腻。果皮带点苦的，来半杯。今儿歇工，照平常人喝的泡。','别泡太过，平常火候。给个半杯，我还等人来换班。',5,1,5]]},
+  tea:[['冬天晒在檐下，掰开能蹦出油星子的，给我泡一碗。得压住嘴里这股石灰味。八分！','我这双手，石头凿得开，剥个橘子倒费劲。皮得剥成一整条，回去好挂上。',5,2,8],
+   ['中午那碗肉有点腻。果皮带点苦的，来半杯。今儿歇工，照平常人喝的泡。','工地上风大，茶晾不了几口。喝完我就拿碗扣住壶口，省得落一层白灰。',5,1,5]]},
  {name:'桂婆婆',trade:'做果脯',shop:6,title:'迟了三年的酒',
-  memory:'不吃齁甜的东西，爱青果那一口酸。',
+  memory:'妹妹这回坐到天黑才走。说我那罐青梅藏得好，她悄悄数过，少了七颗。你猜谁吃的？',
   tale:'妹妹出门那年，我应了她一壶酒。后来渡口走着不方便，一拖就是三年。眼下她说，自己过来拿。',
-  favor:'我妹妹一闻见花香就犯愁，说头上簪了一朵还得喝一朵？她偏爱青果，怕酸过了头。',ask:'一勺青梅酒打个底，另两勺用米酒压一压。别掺花。',
+  favor:'我妹妹一闻见花香就犯愁，说头上簪了一朵还得喝一朵？她偏爱青果，怕酸过了头，让米香占大头吧。',ask:'我妹小时候偷吃青梅，酸得两眼泪汪汪。往后看见那棵树还得绕个圈去摘。',
   done:'妹妹一口就尝出来了，问我哪年换了手艺。我说你再迟来三年，下回可就得喝醋喽。',
-  tea:[['我那罐果子还青着，咬一口牙根儿软。你拿蜜渍过的呢？照寻常火候泡半盏，给我解解馋。','得有蜜吊着那点酸。泡到不浓不淡，半盏。',6,1,5],
-   ['给我来点酸甜的，一沾水就捞起来，别盖住嘴里这块桃脯的味儿。七分就够。','青果加蜜，略泡一泡就捞出来，给七分。',6,0,7]]},
+  tea:[['我那罐果子还青着，咬一口牙根儿软。你拿蜜渍过的呢？照寻常火候泡半盏，给我解解馋。','别瞧我卖蜜饯的，太甜的我一颗都吃不完。总得酸得这儿一紧，才想吃第二颗。',6,1,5],
+   ['给我来点酸甜的，一沾水就捞起来，别盖住嘴里这块桃脯的味儿。七分就够。','我家晾果子的竹匾底下，常有几个娃娃等着。果子还没透黄呢，倒先把他们馋坏了。',6,0,7]]},
  {name:'阿砚',trade:'捎信跑腿',shop:2,title:'没人收的棋谱',
-  memory:'爱闻松枝烧过的香气。赶路时常把茶一口喝完。',
+  memory:'收棋谱那老头说，他没见过我也认得我。哪家送信的小子身上，总有这么重的松烟味儿？',
   tale:'有封信只写了“树下那位常输的收”。我问了一圈，个个都说自己常赢。里边夹了张棋谱，帮我瞧瞧？',
-  favor:'信上说，黑棋再下一手就能赢。谁认得这手，信就捎给谁。你来走黑棋吧。',ask:'甭管白的。找一处空当，落下去黑棋就连成五个。',
+  favor:'信上说，黑棋再下一手就能赢。谁认得这手，信就捎给谁。你来走黑棋吧。',ask:'我挨桌问谁输过，嗬，一个个忙着低头剥瓜子。倒是有个老头，盯着棋谱不肯撒手。',
   done:'找到啦！那老头不认自己常输，可一见这盘棋就急了，说我那天明明赢了，是他把信写反了。',
-  tea:[['路过山坳，有人烧松枝，把我的馋虫勾出来了。有那股烟气的，闷足了给我八分，我一口闷！','烟味足些才好。泡得浓浓的，给我八分，一口闷。',7,2,8],
-   ['信送到啦。还是山里烧柴那股香，今儿不赶路，照常泡。半杯吧，腾只手剥栗子。','松木熏过的，泡到中间就好。半杯，给我空只手剥栗子。',7,1,5]]}
+  tea:[['路过山坳，有人烧松枝，把我的馋虫勾出来了。有那股烟气的，闷足了给我八分，我一口闷！','我跑山路，哪家的灶烧松枝，闭着眼都找得到。烟气往衣襟里一钻，跑十里也散不了。',7,2,8],
+   ['信送到啦。还是山里烧柴那股香，今儿不赶路，照常泡。半杯吧，腾只手剥栗子。','歇脚的工夫得把信翻一遍。茶水要是洇了信，我得挨家挨户给人背去。',7,1,5]]}
 ]
 const awayOrders=[
- ['这半盏给孙女，沾点香就好。糕铺那金黄的小花一撒上去，她就走不动道，偏说自己不馋。','她惦记的是糕上那一撮桂花。茶泡淡些，半盏就够。',1,0,5],
- ['给爹带一杯。他想喝刚剥开豆荚那味儿。照平常泡，给我空三分。','是嫩叶子那股清气。平常浓淡，七分。',0,1,7],
- ['替蒸糕的大娘端半杯。她头一屉米糕蒸焦了，倒说香。那气味越足她越喜欢。','就要米炒过的那股焦香。浓些，半盏，端过去不洒。',2,2,5],
- ['收伞的客官等了半天。劳驾，替我招呼一碗，炭笼上烘的，寻常火候，八分满。','炭焙过的，泡得不浓不淡，给他八分。茶钱记我这儿。',3,1,8],
- ['今儿我请先生喝半盏！他抽屉里有一堆晒干的橘子皮，泡水喝，颜色深得像我砚台里的墨。','剥下来的皮带点苦。泡浓些，留半杯给他慢慢喝。',5,2,5],
- ['徒弟的茶，七分就成。他娘从前串白花卖。浅浅过一遍水，给他留点香。','细线串的白花。轻轻一泡，七分满。',4,0,7],
- ['妹妹捎话说要八分满，照常泡，得有股烧柴味。你说说，这喝的哪门子茶？','她说像松枝熏过，别太浓也别太淡。八分，省得再跑一趟。',7,1,8],
- ['给收信那家的婆婆捎半杯。她爱吃蘸蜜的青果脯，可怕苦得很，别把叶子泡开了。','带点蜜的那罐。浸一小会儿，半盏就够了。',6,0,5]
+ ['这半盏给孙女，沾点香就好。糕铺那金黄的小花一撒上去，她就走不动道，偏说自己不馋。','我给她买糕，她倒先把糕上的花一粒粒拨下来，拿纸包好，说是回家给我闻。',1,0,5],
+ ['给爹带一杯。他想喝刚剥开豆荚那味儿。照平常泡，给我空三分。','爹种了两垄豌豆，说要等我回去剥。我才靠岸，他老人家都吃得只剩皮了。',0,1,7],
+ ['替蒸糕的大娘端半杯。她头一屉米糕蒸焦了，倒说香。那气味越足她越喜欢。','大娘听得出锅里米粒开花的响动。她一笑，我就知道能上门讨块锅巴吃了。',2,2,5],
+ ['收伞的客官等了半天。劳驾，替我招呼一碗，炭笼上烘的，寻常火候，八分满。','那位客官宁肯在烘笼边上坐半天，也嫌我伞上沾了香粉。挑得很哪。',3,1,8],
+ ['今儿我请先生喝半盏！他抽屉里有一堆晒干的橘子皮，泡水喝，颜色深得像我砚台里的墨。','先生说晒干了的皮留着有用。他说着说着，自己先掰了一块嚼起来。',5,2,5],
+ ['徒弟的茶，七分就成。他娘从前串白花卖。浅浅过一遍水，给他留点香。','上工头一天，他娘塞给他一串花。如今都干成那样了，他还舍不得扔。',4,0,7],
+ ['妹妹捎话说要八分满，照常泡，得有股烧柴味。你说说，这喝的哪门子茶？','小时候我俩烤红薯，火灭了她也不走，就爱闻那股烟。',7,1,8],
+ ['给收信那家的婆婆捎半杯。她爱吃蘸蜜的青果脯，可怕苦得很，别把叶子泡开了。','婆婆每回给我塞两颗果脯，一颗路上吃，一颗到了再吃。哪回都没留到地方。',6,0,5]
 ]
 const sharedTables=[
  {ids:[0,4],title:'一盘棋的学费',
   chat:['阿梨，你替我把那盘棋誊一份。我拿茶钱抵，成么？','爷爷，您可说好了！我想喝娘串的那种花。您喝一半，我喝八分，咱俩都怕苦。'],
-  q:['','白花香。茶都泡淡些。左边的我怕洒，半盏。右边阿梨誊完字就能腾出手了，给她八分。',4,0,5,8],
+  q:['','爷爷说抄错一个字扣我一文。我说这可不成，他那盘棋，自己都摆不回去了。',4,0,5,8],
   end:'阿梨把棋谱递过去，正中间一团墨。“爷爷，这一手您悔了三回，我只好涂了。”'},
  {ids:[1,5],title:'船板上的墨线',
   chat:['我还得上船，只要半杯。哎，周师傅，我船板上这条黑线，你别给我刨喽。','谁要刨了？我是说给它描深些。东家，来壶带果皮苦味的，闷足了。我那杯八分。'],
-  q:['','橘子皮晒干那味，多闷些。左边谢婶一会儿上船，给半盏。我坐岸上喝，八分。',5,2,5,8],
+  q:['','我在石阶上凿了个豁口。船再靠过来，让谢婶站船头瞧瞧，能不能一眼认出来。',5,2,5,8],
   end:'谢婶把空杯摆到线上，正对着石阶缺过角的地方。“往后就照这条线停船，谁来撑都错不了。”'},
  {ids:[2,3],title:'绣在伞上的花',
   chat:['罗师傅，伞边缝朵花，合上去会不会夹坏？哎，茶给我四分就好，手里捏着针呢。','你缝伞套上嘛！用茶碗里漂的金黄小花做样子。东家，照常泡，我这杯斟七分。'],
-  q:['','用熏糖糕的花，平常浓淡。左边阿绫两手捏着针线，四分就好。右边给我七分。',1,1,4,7],
+  q:['','我姐总说我一见好看的花，恨不得连石头缝里的都绣到衣裳上。',1,1,4,7],
   end:'阿绫绣了两只伞套，给罗师傅的那只多缝了个口袋。他放了三回针，才发现那是装眼镜的。'},
  {ids:[6,7],title:'一封没写地址的信',
   chat:['阿砚，替我送封信，拿壶茶抵脚钱，行不？我七分，给你半杯带着走。','那得是您做果脯剩的酸果子，添点蜜，浅浅一泡。咦，信上怎么没写地方？'],
-  q:['','青果兑蜜，淡一点儿。左边婆婆七分，右边我赶着走，半盏就好。',6,0,7,5],
+  q:['','阿砚从小就这样，一接过信，头一件事是摸摸封口。信写给谁，他倒放到最后才看。',6,0,7,5],
   end:'阿砚拆开信，头一行是娘的字。“小砚子，夹衣在你桂婆婆那儿，取了再走。”'}
 ]
 function tableReady(s,n){
  return sharedTables[n].ids.every(i=>recordOf(s,i).job===2)&&sharedTables[n].q[2]<leafCount(s)
 }
+const usualTeaLines=[
+ '老样子。棋子先搁你这儿。','今儿不赶船。老样子！','绣绷我自个儿搬，茶嘛，照旧。','老样子，搁窗边那张桌。','我自己喝。还是老样子！','老样子。碗我洗过了。','还是我常喝的那杯。','老样子！今儿可算赶上了。']
+const teaNods=[
+ '对，就是这杯。往后我说老样子，你就照这杯沏。','好！下回我在岸上喝，就这么来。','嗯，搁绣绷边上正合适。往后记着这杯呀。','好茶。下回来，照这个样子给我留一碗。','这一杯算我的！下回我说老样子，你就知道啦。','舒坦。替我记一笔，往后就喝这个。','你瞧，我连最后一滴都喝了。下回还要这样的。','就是它！下回我一跑进门，你就照这个来。']
+function teaKind(s,id){
+ const round=recordOf(s,id).visits%4
+ if(round===3&&awayOrders[id][2]<leafCount(s))return 2
+ return round===1?1:0
+}
 function teaRequest(s,id){
- const r=recordOf(s,id),other=awayOrders[id]
- return r.visits%3===2&&other[2]<leafCount(s)?other:neighbors[id].tea[r.visits%3===1?1:0]
+ const kind=teaKind(s,id)
+ return kind===2?awayOrders[id]:neighbors[id].tea[kind]
 }
 const leafCount=s=>s.seats>=7?8:s.seats>=5?6:4
 const recordOf=(s,i)=>s.town?.[i]||{visits:0,job:0,tea:-1,last:0}
@@ -794,7 +885,11 @@ function nextGuest(s,k,invite=-1){
  }
  if(!s.stores[k].orders)return -1
  const waiting=possible.filter(i=>neighbors[i].shop===k&&recordOf(s,i).visits&&recordOf(s,i).job===0)
- return waiting.includes(invite)?invite:waiting[0]??-1
+ const known=possible.filter(i=>neighbors[i].shop===k&&recordOf(s,i).job===2)
+ if(waiting.includes(invite)||known.includes(invite))return invite
+ if(waiting.length)return waiting[0]
+ const n=s.stores[k].orders
+ return known.length&&n%7===6?known[Math.floor(n/7)%known.length]:-1
 }
 function teaTip(guest,leaf,brew,level,second){
  const [,,want,strength,amount]=guest
@@ -802,7 +897,7 @@ function teaTip(guest,leaf,brew,level,second){
  const pair=guest.length===6
  const points=[leaf===want?3:0,brew===strength?2:0,error===0?1:0]
  const text=[
-  leaf===want?'香气对了':'更喜欢'+blends[want][0]+'的'+blends[want][1].split(' · ')[1],
+  leaf===want?'香气对了':'香气和想的有些出入',
   brew===strength?'浓淡合适':brew>strength?'泡得太浓了':'还想喝浓些',
   (pair?'左杯':'')+(points[2]?'分量刚好':level>amount/10?'下回少斟些':'还能多添点')
  ]
@@ -828,7 +923,7 @@ function remember(s,id,k,score,tea){
  if(r.visits===1)return f.tale
  return ''
 }
-if(typeof module!=='undefined')module.exports={blends,neighbors,leafCount,recordOf,nextGuest,teaTip,remember,tableReady,sharedTables,teaRequest}
+if(typeof module!=='undefined')module.exports={blends,neighbors,awayOrders,teaKind,usualTeaLines,teaNods,leafCount,recordOf,nextGuest,teaTip,remember,tableReady,sharedTables,teaRequest}
 ;
 // The first commission belongs to the opening scene. Later customers may bring a personal errand.
 const toolsByShop=[null,'配竿调漂','五子残局','选菜掌勺','落印花笺','搭配花束','勾调酒盏']
@@ -840,40 +935,89 @@ const lessonsByShop=[null,
  '每按一次添一枝，从左到右扎三枝。扎错了，点花就能抽出来。',
  '一壶舀三勺，先后无妨。要改味儿，点壶里的那一勺就能舀出去。']
 const jobList=[null,[
- ['船夫家的小儿子','哥哥那根我举不动。我就坐在脚边的石头上，钓水面底下的小鱼。','钩子放一尺就成，竿别太长。',0,1],
- ['撑篙的伙计','远处那片荷叶底下起了泡，水深五尺，我想把钩子送到离底一尺。','得够得着对岸。钩尖比河底高一尺就行。',2,4],
- ['补网的陈叔','我站船舷边，船桨伸出去那么远就行。鱼在五尺深的泥底拱呢。','别用最长的，也别拿小娃娃那根。钩子要挨到底。',1,5],
- ['采菱姑娘','就在脚底那片水草钓。鱼沉在水底和水面正中间。','我这篓子只装得下短竿。水深六尺，取一半。',0,3],
- ['水脚行伙计','远滩刚涨水。鱼浮得高，离水面才两尺。','手边这两根够不着那片滩，得换最长的。',2,2]
+ ['船夫家的小儿子','哥哥那根我举不动。我就坐在脚边的石头上，钓水面底下的小鱼。','上回我哥把手搭在我手背上，鱼倒是钓着了，旁边人都说算他的。这回我要自己钓。',0,1],
+ ['撑篙的伙计','远处那片荷叶底下起了泡，水深五尺，我想把钩子送到离底一尺。','我小时候拿藕叶当帽子戴。如今一见那片叶子直抖，就知道底下有动静。',2,4],
+ ['补网的陈叔','我站船舷边，船桨伸出去那么远就行。鱼在五尺深的泥底拱呢。','我补网补了三十年，哪儿的河泥软，闭着眼都能摸出来。',1,5],
+ ['采菱姑娘','就在脚底那片水草钓。水有六尺深，鱼沉在水底和水面正中间。','采菱的篓子得留半边给鱼。那一带水深六尺，头一回去，我拿篙量过。',0,3],
+ ['水脚行伙计','远滩刚涨水。鱼浮得高，离水面才两尺。','别人都往深处找。你瞧远处那片水，鱼脊梁都快露出来了。',2,2]
 ],[
- ['老先生','新搁板倒好用。小姑娘快赢了！我执黑，得先封她那一手。','看白子。哪一处让她下了就能连五？堵上它。',1],
- ['卖饼的姑娘','我拿黑棋，饼快糊了！要是这一步能赢，快替我下了！','找一手能把黑子连成五个的。',0],
- ['教书先生','先别急着赢，我让学生用白子摆了道题。用黑子把他的路拦住。','白棋还缺哪一子就能凑五颗？',1],
- ['修鞋匠','瞧我这黑棋，差一颗就收摊了。可这颗往哪里补呢？','就差一个空，直的斜的都算。',0]
+ ['老先生','新搁板倒好用。小姑娘快赢了！我执黑，得先封她那一手。','对面那小丫头换了颗缺口的棋子。我问她为什么，她说好记得是哪一颗赢的我。',1],
+ ['卖饼的姑娘','我拿黑棋，饼快糊了！要是这一步能赢，快替我下了！','早知道我该把棋桌支在炉子边。一盘棋下完，我那芝麻都烤黑了。',0],
+ ['教书先生','先别急着赢，我让学生用白子摆了道题。用黑子把他的路拦住。','我叫学生轮流出题。谁的题难倒了我，今儿的字就少写一行。',1],
+ ['修鞋匠','瞧我这黑棋，差一颗就收摊了。可这颗往哪里补呢？','刚换过鞋底的那位还等在外头呢。他一咳嗽，我这手就不知道往哪儿搁。',0]
 ],[
- ['卸米的小伙','师父说从小窗取饭。得有蛋有米，葱香够足，我闻着味才找得着。','热锅炒的那样，葱花多放。',0,1],
- ['门口的婆婆','我想吃勺子一舀就散的，别放葱，也免辣。','米多煮些水，清淡就好。',1,0],
- ['跑堂的小二','来碗细长的，吸溜两口就好。舌尖要有点火气。','不要米做的，得带辣。',2,2],
- ['送粮的脚夫','今天走山路，饭得有筒子装。就拌点葱，别弄得满手油。','竹子蒸出来才带香气，加点葱花。',3,1],
- ['刻印的师傅','来盘粒粒分得开的，别糊成一锅。辣子罐呢？','鸡蛋跟米炒，添口辣。',0,2]
+ ['卸米的小伙','师父说从小窗取饭。得有蛋有米，葱香够足，我闻着味才找得着。','扛米袋子的时候，最盼后厨那把刀在案板上哒哒哒地响。',0,1],
+ ['门口的婆婆','我想吃勺子一舀就散的，别放葱，也免辣。','这两天牙松了。小孙子跟我换了一副碗筷，把他的小勺也塞给了我。',1,0],
+ ['跑堂的小二','来碗细长的，吸溜两口就好。舌尖要有点火气。','我们掌柜说跑堂的得腿脚快。我可跟你说，吃得慢了，连坐的凳子都轮不上。',2,2],
+ ['送粮的脚夫','今天走山路，饭得有筒子装。就拌点葱，别弄得满手油。','我上路从来不背碗，吃完把筒子一劈，正好生堆火。',3,1],
+ ['刻印的师傅','来盘粒粒分得开的，别糊成一锅。辣子罐呢？','案头上落了一点红，我徒弟以为是印泥。哪儿啊，我吃饭掉的。',0,2]
 ],[
- ['书塾的小姑娘','先生拿了方格纸，又叫我取一张给同窗。她爱花，名字要写在右边。','花印放在最左边，上边齐着纸头。',0,0],
- ['借宿的书生','我从青溪渡来。给信上留条回家的船，右边最下头，别压到字。','我这枚印得是带帆的，靠右下。',2,8],
- ['药铺学徒','我画了把伞，想请你在伞尖正上头添些落雨。','取雨印，纸顶上正中间。',1,1],
- ['挑花担的姑娘','我想把花枝从左下角探进来，右半张我还要写价钱呢。','花印挨着最底下，贴左边。',0,6],
- ['替人送行的客人','一叶舟，四面都是水。纸的四条边离它得一样远。','用小船，放正中间。',2,4]
+ ['书塾的小姑娘','先生拿了方格纸，又叫我取一张给同窗。她爱花，名字要写在右边，纸头最左边空着呢。','她写名字总把末了一笔拖得老长，先生说那一捺快划到隔壁桌上去了。',0,0],
+ ['借宿的书生','我从青溪渡来。给信上留条回家的船，右边最下头，别压到字。','信是捎给我娘的。她一看船头朝哪边，就晓得我还回不回去过年。',2,8],
+ ['药铺学徒','我画了把伞，想请你在伞尖正上头添些落雨。','师父出门看病不肯打伞，说怕一手撑伞，一手拎药箱，腾不出手敲门。',1,1],
+ ['挑花担的姑娘','我想把花枝从左下角探进来，右半张我还要写价钱呢。','有位大娘专拣带花的价签要。有时花没卖出去，签子倒少了好几张。',0,6],
+ ['替人送行的客人','一叶舟，四面都是水。纸的四条边离它得一样远。','我在岸上站了半天，直到船上看不清人了，才想起忘了挥手。',2,4]
 ],[
- ['吴嫂','红花暂且收起来，给我先扎三枝白的，带点清香。','一束只用一种花，像月光那种。',1,1,1],
- ['新郎官','两边都得红，中间那朵要像小太阳。','两朵山茶夹着一朵黄的。',0,2,0],
- ['卖糕的奶奶','篮子从左往右，先摆白糖糕，再摆桂花糕，最后是红豆糕。花也照着排。','白、黄、红，各一枝，别颠倒喽。',1,2,0],
- ['看灯的小孩','姐姐要紫的，我也要紫的。给娘那枝白的，放我俩中间。','两边紫，中间是栀子。',3,1,3],
- ['布庄伙计','布面底色金灿灿的，两头一样，正中绣了一朵紫花。扎一束配它。','两枝黄花，紫的夹在中间。',2,3,2]
+ ['吴嫂','红花暂且收起来，给我先扎三枝白的，带点清香。','孩子刚睡下，他爹从门口一过，他就醒了。我猜是闻见花香了。',1,1,1],
+ ['新郎官','两边都得红，中间那朵要像小太阳。','她说洞房里那对红烛离得太远，中间得摆个喜庆东西。',0,2,0],
+ ['卖糕的奶奶','篮子从左往右，先摆白糖糕，再摆桂花糕，最后是红豆糕。花也照着排。','我那小孙儿光看花就能把糕名报出来。上回你猜他先吃的哪块？',1,2,0],
+ ['看灯的小孩','姐姐要紫的，我也要紫的。给娘那枝白的，放我俩中间。','娘一手牵我，一手牵姐姐，过桥的时候，谁也不许松手。',3,1,3],
+ ['布庄伙计','布面底色金灿灿的，两头一样，正中绣了一朵紫花。扎一束配它。','客人怕裁偏了，托我把布对折。你说巧不巧，折起来两头的纹样刚好对上。',2,3,2]
 ],[
- ['谢婶','给酒家试的头一坛，得有米香，桂花别喧宾夺主。梅子可别放。','总共三勺。花酒只占一勺，余下的用米酒。',0,0,1],
- ['米行掌柜','今儿尝果子，不想尝花。要有点米的回甜，别让它盖过果香。','青梅比米酒多一勺。',2,2,0],
- ['摆喜宴的厨子','一桌子人，爱酸的，爱甜的，爱米香的。你替我各匀一点儿。','三味一样多，谁也别抢谁的。',0,1,2],
- ['修船的老师傅','新糯米下来了，我就想尝尝它自己酿出来什么味儿。','别添花果，三勺都舀一样的。',0,0,0],
- ['河对岸的酒客','院里那树桂花开迟了，捎一壶香的去，添口酸就好。','不要米酒，留一勺给青梅。',1,1,2]
+ ['谢婶','给酒家试的头一坛，得有米香，桂花别喧宾夺主。梅子可别放。','上回客人还没下船，酒家的伙计就来问了三遍，生怕我把坛子磕着。',0,0,1],
+ ['米行掌柜','今儿尝果子，不想尝花。要有点米的回甜，别让它盖过果香。','我在米行待了一整天。晚上回去尝酒，想换点别的滋味。',2,2,0],
+ ['摆喜宴的厨子','一桌子人，爱酸的，爱甜的，爱米香的。你替我各匀一点儿。','我小舅子坐头桌，鼻子灵得很，少了哪味都要跑进厨房问一问。',0,1,2],
+ ['修船的老师傅','新糯米下来了，我就想尝尝它自己酿出来什么味儿。','新船下水要洒点酒。我爹以前舍不得，拿指头蘸一点儿就算洒过了。',0,0,0],
+ ['河对岸的酒客','院里那树桂花开迟了，捎一壶香的去，添口酸就好。','我家那棵树开花的时候，半条街都闻得到。偏赶上设宴那天，它一朵也没开。',1,1,2]
+]]
+// After the errand, it is the household's same request on a different day.
+const againAtShop=[
+ ['孙女又把白子推到我跟前，等着看我能不能拦住她。咱们执黑。','她把输赢划在棋盒盖上。昨儿拿袖子一擦，弄得我一手墨。'],
+ ['爹还要在船头钓。竿得收得进舱，水深三尺，钩子离泥一尺。','老爷子今早来得比我还早，连鱼篓都拿河水浸好了。'],
+ ['我姐想给闺女也扎一束，还是照那件喜服。红领子，白袖子。','母女俩站一块儿，手都往袖子里缩。到底是一家人。'],
+ ['给徒弟再备张笺。左半边画伞，右下角写字，天上要有雨。','小徒弟学会了收伞，逢人就演一遍。就差盼老天下雨了。'],
+ ['我娘的窗子还缺一张。河左边最高的地方，添朵花，好吗？','我娘说窗子都快叫我的信糊上了。我数过，还能贴三张！'],
+ ['还是给小徒弟捎。米得熬开，口轻点，那小子吃不得辣。','这回他先把筷子塞给我了。叫我坐这儿等，非说他去拿饭。'],
+ ['妹妹又来讨酒，青梅可少不得。她怕酸，米香得占大头，不掺花。','她这回倒爽快，坛子洗干净，亲自送过来了。'],
+ ['又有一局棋捎过来啦。执黑，眼看着就能赢，你给找找这一步。','那老头可算把姓名写在纸上了。这回就算他抵赖，我也找得到人。']]
+const familiarLines=[
+ '我孙女又来啦。还跟上回一样，帮我瞧瞧。','我爹托我来取竿。老样子啊！','我姐又捎话过来了。花还照上回那样扎。','老样子。我把伞搁门外了。','娘又给我空了块窗子！还印上次那样的。','徒弟的饭，老样子。','妹妹叫我来打酒，照旧。','替我瞧盘棋，还是上回那种！']
+// Follow-ups for the ordinary customers. Indexes follow jobList for that shop.
+const backAtCounter=[null,[
+ ['还跟上次一样。这回我哥不许碰！','我自己钓的那条鱼，这么长！哎，你别把我两只手往一块儿推呀。'],
+ ['又起泡了，给我配副老样子的。','有片荷叶老跟着我走。翻开一瞧，底下趴了只小乌龟。'],
+ ['还去那儿。家伙什儿照旧。','我补了一辈子网，昨儿让条小鱼从袖口钻进去了。'],
+ ['老样子。我把篓子腾好啦。','上回给鱼留了半边篓子，菱角都没处放了。你猜钓着几条？一条！'],
+ ['老地方，老样子！','那天岸上几个人跟我打赌。回去的脚钱，嘿，有人替我付了。']
+],[
+ ['小姑娘又摆了一盘。咱还照旧？','她今儿换了个棋盒。那颗缺口的子，倒是特意留给我了。'],
+ ['有劳，还是上回那种下法。','这回我带了个看炉子的。你听，外头拍巴掌那位就是，他比我还急。'],
+ ['又收了张学生的题，还是老规矩。','昨天全班就交了一张纸。问过才晓得，合起伙来，想一人少写一行。'],
+ ['跟上回一样，替我看一手。','那位客官把鞋拿走了，自己又搬了张凳子回来。原来他也会两下。']
+],[
+ ['小窗那份，老样子！','师父学精了，今儿派我来跑腿，自己先在窗根儿占了座。'],
+ ['还是我爱吃的那碗。勺子我带啦。','小孙子说，他的勺子借给我，那我的大碗就得归他。'],
+ ['老样子！我能坐一会儿。','掌柜总算添了条板凳，我去坐，才发现两条腿一高一低。'],
+ ['还要上回那份。替我捆结实喽。','我那回拿筒子点火，旁人还当山里谁家蒸饭呢，寻着味儿就过来了。'],
+ ['老样子。今儿可得离我的印泥远点。','徒弟这两日把饭桌挪到门外去了。他嫌我吃饭还要伸手试印。']
+],[
+ ['同窗托我又来取一张，照旧！','你瞧她那一捺！这回倒没蹭到我桌上，蹭到我袖子上了。'],
+ ['家里又催信了，笺照旧。','娘来信说她认得那条船，叫我回来时坐慢些。水上快慢哪儿由得我呀。'],
+ ['还是上回的样子，给我师父留的。','我跟师父出诊去了。他拎箱，我敲门。唉，还是没人腾得出手。'],
+ ['照上次的样子，再印一张吧。','上回买花那位大娘今早又来了。她摊开手，拿两只鸡蛋跟我换价签。'],
+ ['劳驾，印个老样子的。','上一封信到得倒快。那人回信问我，怎么连个手都舍不得挥。']
+],[
+ ['照旧扎一束。轻点儿，孩子睡着呢。','我家娃娃这两天倒乖，抱着他爹那件沾了花香的褂子就肯睡了。'],
+ ['她喜欢上回那束，再劳烦你一回。','喜烛都烧短了，她还舍不得撤那束花。拿根细绳挂房梁上了。'],
+ ['还照我糕篮里的老样子。','小孙儿说，花也要上秤。今早我多卖了二两风。'],
+ ['我娘说，还想要上次那束。','我跟姐姐商量好了。过桥的时候，我俩换个手牵，看娘认不认得出来。'],
+ ['就用原先的花样，配新布。','那位客官一口气扯了两丈。临出门，回头把花也讨去了。']
+],[
+ ['酒家又来要了。老样子，封严实啊。','上回伙计举着空坛追船，跑了半里地。你猜怎么着？他掌柜忘给我结钱了。'],
+ ['上回那一壶，照旧。','我学着在酒里闻米香。我家那位说得了吧，您连衣裳都是那味儿。'],
+ ['席上还用上次的酒。','我那小舅子倒真尝出来了，拦着我问了半天。我要有空尝，哪还用问你。'],
+ ['又有条船下水，照旧。','学我爹蘸酒，手刚伸过去，徒弟把我袖子按住了。他当我要偷喝呢。'],
+ ['还是上回的酒。今儿树倒是开花了。','客人散了满院子的花才开齐。只好又请了一回，哪成想人全来了。']
 ]]
 const personalJobs=[[1],[0,2],[1,0,1],[1,2],[0,0],[1,0],[0,0,2],[0]]
 const menuNames=[null,['短竿','中竿','长竿'],null,['蛋炒饭','白粥','面条','竹筒饭'],['花枝','雨滴','小舟'],['红山茶','白栀子','黄葵','紫堇'],['米酒','桂花酒','青梅酒']]
@@ -911,10 +1055,10 @@ function chessRiddle(n,block){
  }
  return {pieces,pos}
 }
-function jobSpec(k,n,id,person){
- const list=jobList[k],row=list[n%list.length]
- const [who,line,ask,...target]=id<0?row:[person.name,person.favor,person.ask,...personalJobs[id]]
- return {k,id,who,line,ask,target,choice:[],board:k===2?chessRiddle(n,target[0]):null}
+function jobSpec(k,n,id,person,returning=false){
+ const list=jobList[k],row=n%list.length
+ const [who,line,ask,...target]=id<0?list[row]:[person.name,...(returning?againAtShop[id]:[person.favor,person.ask]),...personalJobs[id]]
+ return {k,id,row,who,line,ask,target,returning,choice:[],board:k===2?chessRiddle(n,target[0]):null}
 }
 function checkJob(o){
  const {k,choice:c,target:t}=o
@@ -930,20 +1074,20 @@ function checkJob(o){
    tip=0
    for(const v of t){const i=rest.indexOf(v);if(i!==-1){rest.splice(i,1);tip+=2}}
   }
-  text=tip===6?(k===5?'扎好了，三枝的位置都对。':'这三勺兑得正好，封坛。'):(k===5?'客人想从左到右排成':'客人想兑的是')+t.map(i=>menuNames[k][i]).join('、')+'。'
+  text=tip===6?(k===5?'扎好了，三枝的位置都对。':'这三勺兑得正好，封坛。'):(k===5?'三枝里有'+tip/2+'枝摆对了地方。':'味道还差些，有'+tip/2+'勺合了客人的意。')
  }else{
   const a=c[0]===t[0],b=c[1]===t[1]
   tip=(a?3:0)+(b?3:0)
-  if(k===1)text=(a?'竿用着顺手':'换成'+menuNames[k][t[0]]+'才顺手')+'，'+(b?'钩子正好悬在鱼群里。':'钩子该放到水下'+t[1]+'尺。')
+  if(k===1)text=(a?'竿用着顺手':c[0]>t[0]?'竿伸出去太远了':'竿还够不着')+'，'+(b?'钩子正好悬在鱼群里。':c[1]>t[1]?'钩子沉得太深。':'钩子有些浅。')
   if(k===3){
    tip=(a?2:0)+(b?2:0)+(o.stirred?2:0)
-   text=(a?'主食挑对了':'客人更想吃'+menuNames[k][t[0]])+'，'+(b?'调味合口':'下次选「'+seasonings[t[1]]+'」')+'，'+(o.stirred?'整锅拌得匀。':'锅边还有几口没拌开。')
+   text=(a?'主食挑对了':'主食不对胃口')+'，'+(b?'调味合口':'调味不太合口')+'，'+(o.stirred?'整锅拌得匀。':'锅边还有几口没拌开。')
   }
-  if(k===4)text=(a?'印章挑对了':'想要的是'+menuNames[k][t[0]]+'印')+'，'+(b?'位置也合适。':'要盖在'+['左上','正上','右上','左边居中','正中','右边居中','左下','正下','右下'][t[1]]+'。')
+  if(k===4)text=(a?'印章挑对了':'印上的图案挑错了')+'，'+(b?'位置也合适。':'落印的位置不合适。')
  }
  return {tip,text}
 }
-if(typeof module!=='undefined')module.exports={jobList,personalJobs,jobSpec,checkJob,chessRiddle}
+if(typeof module!=='undefined')module.exports={againAtShop,backAtCounter,jobList,personalJobs,jobSpec,checkJob,chessRiddle}
 ;
 const $=id=>document.getElementById(id),esc=str=>String(str??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 let ownSnapshot=null
@@ -1033,7 +1177,7 @@ function update(){
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。没听明白可以多问一句。亲手招待的街坊会留个托付，等相应的铺子做完头一单就能接。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。点「聊两句」听听家常。熟人说「老样子」，翻街坊簿看他认过哪一回。合上簿子继续做，手上的活还在。</p><h4>记住街坊的喜好</h4><p>在「街坊簿」点熟人的名字，再见面、听过托付的下文，都有新话可聊。街铺的旧单按店分开记。亲手做对客人自己常点的那一份，他才会说下回照旧。临时换口味、替人捎带和拼桌都另记。照常接单和掌柜代办只记生意。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
@@ -1153,7 +1297,7 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>“老样子。”八位街坊各有三段闲话，初次见面、再来喝茶、听完托付的下文，慢慢聊熟。六间街铺的老客也会再来，讲讲上回的事。</p><p>点「翻街坊簿」看眼前这位客人亲口认过的做法和最近三笔。合上还能接着斟茶、翻锅。没做对、替人捎带、临时换口味都不会改掉老样子。点「街坊簿 → 街铺旧单」按店查。</p><p>改进 PTY-008，修复 PTY-005。旧档保留原来的茶名和赏钱，没记过的浓淡和分量，下回亲手招待再记。</p><h3>v0.6.0 · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })
 ;
@@ -1357,7 +1501,7 @@ function openTable(m,back){
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
  const action=tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
  const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
- dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}</div></div>
+ dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
  <div class="cue"><b id="phase"></b><span id="tip" aria-live="polite"></span></div>
  <div class="serve">${button('重来','redoHands')}${tea?button('回壶重斟','drain','',true):''}${goBtn(action,'deliver',true)}</div>
@@ -1483,7 +1627,7 @@ function handAction(action){
   if(m.personal){s.tea=teaName(m);return change('sip')}
   if(m.ticket){
    const o=m.ticket
-   return payTicket(o,teaTip(o.q,m.leaf,o.brew,...m.cups.map(c=>c.level)),blends[m.leaf][0]+' · '+strengthNames[o.brew]+' · '+m.cups.map(c=>Math.round(c.level*10)+'分').join('、')+'满')
+   return payTicket(o,teaTip(o.q,m.leaf,o.brew,...m.cups.map(c=>c.level)),[m.leaf,o.brew,...m.cups.map(c=>Math.round(c.level*10))])
   }
   let report=(m.leaf?'桂花':'嫩叶')+'茶，'+m.cups.map(c=>(inBand(c)?c.target*10:Math.round(c.level*10))+'分').join('、')+'满。'
   const good=teaGood(m)
@@ -1494,7 +1638,7 @@ function handAction(action){
  if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
  if(m.ticket){
   const o=m.ticket;o.stirred=mixed(m)===6
-  return payTicket(o,checkJob(o),m.name+' · '+seasonings[o.choice[1]])
+  return payTicket(o,checkJob(o),[...o.choice,Number(o.stirred)])
  }
  return finishOrder(3,mixed(m)===6,mixed(m)===6?'葱花、蛋和饭拌得正匀。':'还有几口白饭没拌开。')
 }
@@ -1978,7 +2122,7 @@ function guideSync(reset=false){
 
 // The mask is visual. Events still reach the actual highlighted controls.
 function guideAllows(e){
- if(!guiding||$('teacher').contains(e.target))return true
+ if(!guiding||$('openBook')?.open||$('teacher').contains(e.target))return true
  if(lesson&&guidePlan?.[0]==='learned')return false
  if(guideTargets.some(b=>b.contains(e.target)))return true
  if(!guideTargets.length&&e.target===$('table')){
@@ -1997,16 +2141,21 @@ function guideGuard(e){
 }
 function bindGuide(){
  // Some touch browsers suppress the first tap just after a circular drag.
- // Only recover a tap released over the same, still pending serving button.
+ // Recover taps on the serving button or notebook only if no click was dispatched.
  document.addEventListener('pointerup',e=>{
   if(e.pointerType!=='touch'||!hand||!e.isPrimary)return
-  const button=e.target.closest('button[data-do="deliver"]')
+  const button=e.target.closest('button[data-do="deliver"],button[data-do="peek"]')
   if(!button||button.disabled||document.elementFromPoint(e.clientX,e.clientY)!==button)return
-  const round=hand
-  setTimeout(()=>{if(hand===round&&(!guiding||guideTargets.includes(button))&&!button.disabled)button.click()},280)
+  const round=hand,guard=()=>clearTimeout(timer)
+  const timer=setTimeout(()=>{
+   button.removeEventListener('click',guard)
+   if(hand===round&&button.isConnected&&!$('openBook')?.open&&(!guiding||guideTargets.includes(button))&&!button.disabled)button.click()
+  },280)
+  button.addEventListener('click',guard,{once:true})
  })
 for(const type of ['pointerdown','click','contextmenu'])document.addEventListener(type,guideGuard,true)
 document.addEventListener('keydown',e=>{
+ if($('openBook')?.open)return
  if(!guiding)return
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();endGuide();return}
  if(e.key==='Tab'){
@@ -2566,6 +2715,106 @@ Object.assign(panels,{
  }
 })
 ;
+// The notebook is a separate sheet over the live workbench. Nothing on it selects an answer.
+const sentTo=['给孙女','给爹','给蒸糕大娘','给收伞的客人','给先生','给徒弟','给妹妹','给收信的婆婆']
+const regularSign=['','就这副竿，下回照着配。','往后我再来，咱还这么下。','合口！下回还吃这个。','这枚印落得好。下次照这张来。','就喜欢这束的样子。下回还这么扎。','这个味儿好。下次我还打这壶酒。']
+function madeText(k,a){
+ if(!k)return blends[a[0]][0]+' · '+strengthNames[a[1]]+' · '+(a.length===4?'左'+a[2]+'分，右'+a[3]+'分':a[2]+'分满')
+ if(k===1)return menuNames[1][a[0]]+' · 钩入水'+a[1]+'尺'
+ if(k===2)return (a[0]?'执黑拦白棋':'执黑抢先连五')+(a.length===1?'':' · 第'+(Math.floor(a[1]/7)+1)+'行第'+(a[1]%7+1)+'列')
+ if(k===3)return menuNames[3][a[0]]+' · '+seasonings[a[1]]+(a[2]?' · 翻匀了':' · 没拌匀')
+ if(k===4)return menuNames[4][a[0]]+'印 · '+['左上','正上','右上','左边居中','正中','右边居中','左下','正下','右下'][a[1]]
+ return a.map(i=>menuNames[k][i]).join(k===5?' → ':'、')
+}
+function visitorName(k,c){
+ if(c<8)return neighbors[c].name
+ return k?jobList[k][c-8][0]:sharedTables[c-8].title
+}
+function whereFor(k,c,kind){
+ if(k)return places[k][0]
+ if(kind===3)return '两人同桌'
+ if(kind===2)return sentTo[c]
+ if(kind===1)return ['等孙女','带上船','收了针线','等伞晾干','给娘','歇工时','尝桃脯','歇脚时'][c]
+ return '自己喝'
+}
+function pastOrders(p){
+ if(!p)return note('这页还空着。亲手把这单做完，才有东西可记。')
+ const {k,c,usual,recent}=p
+ const pin=usual?`<div class="kept"><b>客人认过的老样子</b><p>${madeText(k,usual)}</p></div>`:''
+ const entries=recent.map(({made,tip,kind},i)=>{
+  const good=tip===(kind===3?7:6)
+  return `<div class="pastOrder"><small>${['上回','上上回','再往前'][i]} · ${whereFor(k,c,kind)}</small><strong>${good?'正合心意':tip?'多给了 '+tip+' 文':'只付底钱'}</strong><p>${madeText(k,made)}</p></div>`
+ }).join('')
+ return pin+entries
+}
+function teaTalk(i,stage){
+ const f=neighbors[i]
+ return stage===2?f.memory:f.tea[stage][1]
+}
+function chatsHeard(i){
+ const r=recordOf(s,i)
+ return [0,1,2].filter(n=>r.chats&1<<n).map(n=>`<p class="oldWords"><small>${['初次见面','渐渐熟了','托付有了下文'][n]}</small>“${teaTalk(i,n)}”</p>`).join('')
+}
+function pageChat(i){
+ const r=recordOf(s,i)
+ if(!r.visits)return -1
+ return [0,1,2].find(n=>!(r.chats&1<<n)&&(n===0||n===1&&r.visits>=2||n===2&&r.job===2))??-1
+}
+function hearChat(i){
+ if(view!=='neighbor'||arg!==i)return
+ const stage=pageChat(i)
+ if(stage<0)return
+ const r=s.town[i]
+ r.chats=(r.chats||0)|(1<<stage)
+ sync()
+ const line=$('paper').querySelector('.oldWords:last-of-type')
+ if(line)line.scrollIntoView({block:'nearest'})
+}
+function previousTea(i){
+ const page=pageOf(s,0,i),r=recordOf(s,i)
+ if(page)return pastOrders(page)
+ if(r.visits)return note('旧簿上只写了'+blends[r.tea][0]+'，多给了 '+r.last+' 文。浓淡、分量还没记。')
+ return pastOrders()
+}
+function pagesFor(i,skip=-1){
+ const other=(s.book||[]).filter(p=>p.c===i&&p.k!==skip)
+ return other.map(p=>`<h4>${places[p.k][0]}</h4>${pastOrders(p)}`).join('')
+}
+function bookForOrder(o){
+ const k=o.k,c=guestKey(o)
+ const title=`<h3>${visitorName(k,c)} · ${places[k][0]}</h3>`
+ let html=title+(!k&&c<8?previousTea(c):pastOrders(pageOf(s,k,c)))
+ for(const id of o.pair?o.pair.ids:c<8?[c]:[]){
+  if(o.pair)html+='<h4>'+neighbors[id].name+'</h4>'+previousTea(id)
+  if(!o.pair)html+=pagesFor(id,k)
+  const r=recordOf(s,id)
+  html+=chatsHeard(id)
+  if(r.visits)html+=`<details><summary>${neighbors[id].title}</summary><p>${neighbors[id].tale}</p>${r.job===2?'<p>'+neighbors[id].done+'</p>':''}</details>`
+ }
+ return html
+}
+function shopPages(k){
+ const entries=(s.book||[]).filter(p=>p.k===k)
+ if(!entries.length)return note('还没有亲手做完的单子。')
+ return entries.map(p=>`<details class="shopSlip"><summary>${visitorName(k,p.c)} <small>· 来过 ${p.n} 回${p.usual?' · 记了老样子':''}</small></summary>${pastOrders(p)}</details>`).join('')
+}
+panels.slips=function(k){
+ dialog('街坊簿 · 街铺旧单',`<div class="shopTabs">${places.slice(1).map(([name],i)=>button(name,'slips:'+(i+1),k===i+1?'mini go':'mini')).join('')}</div>
+ <h4>${places[k][0]}</h4>${shopPages(k)}${acts(button('看茶摊街坊','town'))}`,'town')
+}
+function lookUp(){
+ if(!checkTicket()||hand?.hold||ticket.pressing||$('openBook'))return
+ const el=document.createElement('dialog')
+ el.id='openBook'
+ el.setAttribute('aria-label','街坊簿')
+ el.innerHTML=`<header><b>街坊簿</b><button type="button" autofocus>合上簿子</button></header><article>${bookForOrder(ticket)}</article>`
+ el.querySelector('button').onclick=()=>el.close()
+ el.addEventListener('close',()=>el.remove(),{once:true})
+ el.addEventListener('click',e=>{e.stopPropagation();if(e.target===el)el.close()})
+ $('paper').appendChild(el)
+ el.showModal()
+}
+;
 // Transient state. Closing a ticket never spends money or changes anyone's story.
 let ticket=null
 const strengthNames=['清淡','适中','浓酽']
@@ -2578,19 +2827,20 @@ function townStage(r){return !r.visits?'未相识':r.job===0?'有事相托':r.jo
 function invitationFor(k){
  if(!s.town||!s.stores[k].open||!s.stores[k].orders)return ''
  const i=nextGuest(s,k)
- return i<0?'':acts(button(neighborFace(i)+neighbors[i].name+' · '+neighbors[i].title,'neighbor:'+i,'mini'))
+ return i<0?'':acts(button(neighborFace(i)+neighbors[i].name+' · '+(recordOf(s,i).job===2?'又来光顾':neighbors[i].title),'neighbor:'+i,'mini'))
 }
 function invite(id,k){
  const r=recordOf(s,id),f=neighbors[id]
  if(s.paused)return go('tea')
- if(!r.visits||k&&(!s.stores[k].open||!s.stores[k].orders||k!==f.shop||r.job!==0))return
+ if(!r.visits||k&&(!s.stores[k].open||!s.stores[k].orders||k!==f.shop||r.job===1))return
  tmp.invitee=id
  click('order',k)
  delete tmp.invitee
 }
 Object.assign(panels,{
  town(){
-  dialog('街坊簿',note('亲手泡过的茶、答应过的事都记在这儿。点熟人的名字可以约来喝茶。掌柜照常做生意，街坊的事会留给你。')+
+  dialog('街坊簿',note('点熟人的名字，坐下聊聊，看看他喝过什么。亲手做的单子留最近三回，客人认过的老样子另外记。')+
+   acts(button('街铺旧单','slips:1'))+
    `<div class="townList">${neighbors.map((f,i)=>{
     const r=recordOf(s,i)
     return `<button class="row card" data-do="neighbor:${i}" ${!r.visits?'disabled':''}>${neighborFace(i)}<div class="grow"><b>${f.name}</b> · ${f.trade}<p>${r.visits?townStage(r)+' · '+f.title:'亲手招待，听听来意'}</p></div></button>`
@@ -2605,19 +2855,24 @@ Object.assign(panels,{
   const f=neighbors[i],r=recordOf(s,i),k=f.shop,p=s.stores[k]
   if(!r.visits)return go('town')
   const av=s.paused?goBtn('重新开张','pause'):goBtn('请来喝茶','visit:'+i+':0')
-  const jobButton=r.job?'':p.orders&&!s.paused?goBtn('去'+places[k][0]+'帮忙','visit:'+i+':'+k):button('去'+places[k][0]+'看看','shop:'+k)
-  dialog(f.name,`<div class="row">${neighborFace(i)}<div><h3>${f.trade} · 喝过 ${r.visits} 回茶</h3><p>${f.memory}</p></div></div>
-  ${note('上回喝的是'+blends[r.tea][0]+'，多给了 '+r.last+' 文。今天可能换口味，先听听再动手。')}
+  const jobButton=r.job===1?'':r.job===2&&!s.paused&&p.orders?goBtn('约到'+places[k][0]+'再做一单','visit:'+i+':'+k):r.job===2?'':p.orders&&!s.paused?goBtn('去'+places[k][0]+'帮忙','visit:'+i+':'+k):button('去'+places[k][0]+'看看','shop:'+k)
+  dialog(f.name,`<div class="row">${neighborFace(i)}<div><h3>${f.trade} · 喝过 ${r.visits} 回茶</h3><p>${townStage(r)}</p></div></div>
+  ${acts(av,jobButton,button('街坊簿','town'))}
+  ${note('亲自接单会收回这家店的自动接班。')}
+  <h4>坐下来聊聊</h4><section class="littleTalk">${chatsHeard(i)}${pageChat(i)>=0?button('和'+f.name+'聊两句','chat:'+i,'mini'):r.job===2?'':'<small>再见面，或等托付有了下文，还能听到新鲜事。</small>'}</section>
+  ${!r.job&&!p.orders?note('等'+places[k][0]+'接过第一单，再去帮忙。'):''}
+  <h4>青溪茶摊</h4>${previousTea(i)}${pagesFor(i,0)}
   <h4>${f.title} · ${townStage(r)}</h4><p>“${f.tale}”</p>`+
   (r.job?`<p>在${places[k][0]}帮过忙。${f.favor}</p>`:'')+
   (r.job===2?conversation([[f.name,f.done]]):note(r.job===1?'再亲手招待一杯茶，听听后来的事。':!p.open?'等'+places[k][0]+'开张、接完头一单，就能去帮忙。':!p.orders?'先把店里开张的头一单做完。':'照常接单不办托付，亲手办妥能听到下文。'))+
-  acts(av,jobButton,button('街坊簿','town'))+note('亲自接单会收回这家店的自动接班。'),'town')
+  acts(button('翻回街坊簿','town')),'town')
  }
 })
 function ticketResult(t){
  if(!t)return ''
  const {id,who,text,tip,chapter,what,pair}=t
  return `<div class="receipt">${id>=0?neighborFace(id):''}<div><b>${who} · ${tip===(pair?7:6)?'正合心意':tip?'多给了 '+tip+' 文':'照价付钱'}</b><p>${what}</p><p>${text}</p></div></div>`+
+ (t.approved?note('“'+t.approved+'”<br>街坊簿里记下了这一回。'):'')+
  (pair?note(tip===7?pair.end:'没关系，两位下回还来。到街坊簿里可以再约。')+acts(button('街坊簿','town')):'')+
  (chapter?conversation([t.retry?chapter:[who,chapter]]):'')+(id>=0?acts(button(neighbors[id].title+' ›','neighbor:'+id,'mini')):'')
 }
@@ -2625,14 +2880,19 @@ function openTicket(k){
  const id=nextGuest(s,k,tmp.invitee),f=neighbors[id]
  const pair=!k&&sharedTables[tmp.pair]
  if(pair){
-  ticket={k,id:-1,who:pair.title,pair,pairId:tmp.pair,line:pair.chat.join('　'),ask:pair.q[1],q:pair.q,leaf:-1,seconds:0}
+  ticket={k,id:-1,who:pair.title,pair,pairId:tmp.pair,line:pair.chat.map((line,i)=>(i?'右边':'左边')+neighbors[pair.ids[i]].name+'说，'+line).join('　'),ask:neighbors[pair.ids[tmp.pair<2?1:0]].name+'说，'+pair.q[1],q:pair.q,leaf:-1,seconds:0}
  }else if(!k){
-  const q=teaRequest(s,id)
-  ticket={k,id,who:f.name,line:q[0],ask:q[1],q,leaf:-1,seconds:0}
- }else ticket=jobSpec(k,s.stores[k].orders,id,f)
+  const q=teaRequest(s,id),kind=teaKind(s,id),stage=chatStage(recordOf(s,id))
+  ticket={k,id,who:f.name,kind,line:q[0],ask:kind===2?q[1]:teaTalk(id,stage),chatStage:kind===2?undefined:stage,q,leaf:-1,seconds:0}
+ }else ticket=jobSpec(k,s.stores[k].orders,id,f,id>=0&&recordOf(s,id).job===2)
  const o=ticket
+ if(oldOrder(s,o)){
+  if(!k)o.line=usualTeaLines[id]
+  else if(id>=0)o.line=familiarLines[id]
+  else [o.line,o.ask]=backAtCounter[k][o.row]
+ }
  dialog(k?places[k][0]:'青溪茶摊',`<section id="bench">
- <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><button data-do="query">多问一句</button></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
+ <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><span class="leafLinks"><button data-do="query">聊两句</button><button data-do="peek">翻街坊簿</button></span></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
  <div id="asked" hidden></div>
  <div id="craft"></div>
  </section>
@@ -2643,15 +2903,18 @@ function openTicket(k){
 function checkTicket(){
  return view==='order'&&ticket&&ticket.k===arg&&s.stores[arg].open&&!s.paused
 }
-function payTicket(o,report,what){
+function payTicket(o,report,made){
  if(!checkTicket()||ticket!==o)return
  const {id,who,k}=o,tip=report.tip
  const r=serve(s,k,false,tip)
  if(!r)return
  const chapter=remember(s,id,k,tip,o.leaf)
+ const agreed=jotDown(s,o,made,tip)
+ const approved=agreed?(k?regularSign[k]:teaNods[id]):''
+ const what=k===2?'黑棋落在第'+(Math.floor(o.choice[0]/7)+1)+'行、第'+(o.choice[0]%7+1)+'列。':madeText(k,made)
  if(o.pair&&tip===7)s.pairs=(s.pairs||0)|(1<<o.pairId)
  tmp.result={k,r,worker:s.stores[k].staff,name:places[k][0]+' · '+(tip?'含赏钱 '+tip+' 文':'已结账'),
-  ticket:{id,who,text:report.text,tip,chapter,what,pair:o.pair,retry:k&&tip<6}}
+  ticket:{id,who,text:report.text,tip,chapter,what,approved,pair:o.pair,retry:k&&tip<6}}
  change('result')
 }
 function chooseTea(i){
@@ -2771,8 +3034,8 @@ function deskAction(act,i,j){
  if(act==='query'){
   const asked=$('asked')
   asked.hidden=!asked.hidden
-  const r=recordOf(s,o.id)
-  asked.innerHTML='“'+o.ask+'”'+(!k&&r.visits?'<small>上回喝了'+blends[r.tea][0]+'。'+neighbors[o.id].memory+'</small>':'')
+  if(!asked.hidden)o.spoke=true
+  asked.textContent='“'+o.ask+'”'
   return
  }
  if(act==='tin')return chooseTea(i)
@@ -2791,12 +3054,12 @@ function deskAction(act,i,j){
     m.cups=(o.pair?[86,212]:[157]).map(x=>({x,target:0,level:0}))
     m.spout=o.pair?149:82;m.leaf=o.leaf
    }
-   m.line=(k?m.name+' · '+seasonings[c[1]]:blends[o.leaf][0]+' · '+strengthNames[o.brew])+'　'+o.who+'　“'+(!k&&(o.pair||!$('asked').hidden)?o.ask:o.line)+'”'
+   m.line=(k?m.name+' · '+seasonings[c[1]]:blends[o.leaf][0]+' · '+strengthNames[o.brew])+'　'+o.who+'　“'+o.line+'”'
    openTable(m,k?'shop:3':'tea')
    guideSync(true)
    return
   }
-  return payTicket(o,checkJob(o),k===2?'黑棋落在第'+(Math.floor(c[0]/7)+1)+'行、第'+(c[0]%7+1)+'列。':k===1?menuNames[1][c[0]]+' · 水下'+c[1]+'尺':k===4?menuNames[4][c[0]]+'印':c.map(v=>menuNames[k][v]).join(' · '))
+  return payTicket(o,checkJob(o),k===2?[o.target[0],c[0]]:c)
  }
  drawCraft()
 }
@@ -2818,6 +3081,8 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'peek':return lookUp()
+ case 'chat':return hearChat(i)
  case 'visit':return invite(i,j)
  case 'shareTable':if(view==='town'&&tableReady(s,i)&&!s.paused){
   tmp.pair=i;click('order',0);delete tmp.pair
@@ -2891,6 +3156,7 @@ document.addEventListener('click',e=>{
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
 document.addEventListener('keydown',e=>{
+ if($('openBook')?.open)return
  if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden','atTea')}
  if(e.key==='Tab'&&view){
  let list=$('paper').querySelectorAll('button:enabled,input')
@@ -2965,7 +3231,7 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor'].includes(view)){
+ if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)

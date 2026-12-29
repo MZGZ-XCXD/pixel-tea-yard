@@ -11,19 +11,20 @@ function townStage(r){return !r.visits?'未相识':r.job===0?'有事相托':r.jo
 function invitationFor(k){
  if(!s.town||!s.stores[k].open||!s.stores[k].orders)return ''
  const i=nextGuest(s,k)
- return i<0?'':acts(button(neighborFace(i)+neighbors[i].name+' · '+neighbors[i].title,'neighbor:'+i,'mini'))
+ return i<0?'':acts(button(neighborFace(i)+neighbors[i].name+' · '+(recordOf(s,i).job===2?'又来光顾':neighbors[i].title),'neighbor:'+i,'mini'))
 }
 function invite(id,k){
  const r=recordOf(s,id),f=neighbors[id]
  if(s.paused)return go('tea')
- if(!r.visits||k&&(!s.stores[k].open||!s.stores[k].orders||k!==f.shop||r.job!==0))return
+ if(!r.visits||k&&(!s.stores[k].open||!s.stores[k].orders||k!==f.shop||r.job===1))return
  tmp.invitee=id
  click('order',k)
  delete tmp.invitee
 }
 Object.assign(panels,{
  town(){
-  dialog('街坊簿',note('亲手泡过的茶、答应过的事都记在这儿。点熟人的名字可以约来喝茶。掌柜照常做生意，街坊的事会留给你。')+
+  dialog('街坊簿',note('点熟人的名字，坐下聊聊，看看他喝过什么。亲手做的单子留最近三回，客人认过的老样子另外记。')+
+   acts(button('街铺旧单','slips:1'))+
    `<div class="townList">${neighbors.map((f,i)=>{
     const r=recordOf(s,i)
     return `<button class="row card" data-do="neighbor:${i}" ${!r.visits?'disabled':''}>${neighborFace(i)}<div class="grow"><b>${f.name}</b> · ${f.trade}<p>${r.visits?townStage(r)+' · '+f.title:'亲手招待，听听来意'}</p></div></button>`
@@ -38,19 +39,24 @@ Object.assign(panels,{
   const f=neighbors[i],r=recordOf(s,i),k=f.shop,p=s.stores[k]
   if(!r.visits)return go('town')
   const av=s.paused?goBtn('重新开张','pause'):goBtn('请来喝茶','visit:'+i+':0')
-  const jobButton=r.job?'':p.orders&&!s.paused?goBtn('去'+places[k][0]+'帮忙','visit:'+i+':'+k):button('去'+places[k][0]+'看看','shop:'+k)
-  dialog(f.name,`<div class="row">${neighborFace(i)}<div><h3>${f.trade} · 喝过 ${r.visits} 回茶</h3><p>${f.memory}</p></div></div>
-  ${note('上回喝的是'+blends[r.tea][0]+'，多给了 '+r.last+' 文。今天可能换口味，先听听再动手。')}
+  const jobButton=r.job===1?'':r.job===2&&!s.paused&&p.orders?goBtn('约到'+places[k][0]+'再做一单','visit:'+i+':'+k):r.job===2?'':p.orders&&!s.paused?goBtn('去'+places[k][0]+'帮忙','visit:'+i+':'+k):button('去'+places[k][0]+'看看','shop:'+k)
+  dialog(f.name,`<div class="row">${neighborFace(i)}<div><h3>${f.trade} · 喝过 ${r.visits} 回茶</h3><p>${townStage(r)}</p></div></div>
+  ${acts(av,jobButton,button('街坊簿','town'))}
+  ${note('亲自接单会收回这家店的自动接班。')}
+  <h4>坐下来聊聊</h4><section class="littleTalk">${chatsHeard(i)}${pageChat(i)>=0?button('和'+f.name+'聊两句','chat:'+i,'mini'):r.job===2?'':'<small>再见面，或等托付有了下文，还能听到新鲜事。</small>'}</section>
+  ${!r.job&&!p.orders?note('等'+places[k][0]+'接过第一单，再去帮忙。'):''}
+  <h4>青溪茶摊</h4>${previousTea(i)}${pagesFor(i,0)}
   <h4>${f.title} · ${townStage(r)}</h4><p>“${f.tale}”</p>`+
   (r.job?`<p>在${places[k][0]}帮过忙。${f.favor}</p>`:'')+
   (r.job===2?conversation([[f.name,f.done]]):note(r.job===1?'再亲手招待一杯茶，听听后来的事。':!p.open?'等'+places[k][0]+'开张、接完头一单，就能去帮忙。':!p.orders?'先把店里开张的头一单做完。':'照常接单不办托付，亲手办妥能听到下文。'))+
-  acts(av,jobButton,button('街坊簿','town'))+note('亲自接单会收回这家店的自动接班。'),'town')
+  acts(button('翻回街坊簿','town')),'town')
  }
 })
 function ticketResult(t){
  if(!t)return ''
  const {id,who,text,tip,chapter,what,pair}=t
  return `<div class="receipt">${id>=0?neighborFace(id):''}<div><b>${who} · ${tip===(pair?7:6)?'正合心意':tip?'多给了 '+tip+' 文':'照价付钱'}</b><p>${what}</p><p>${text}</p></div></div>`+
+ (t.approved?note('“'+t.approved+'”<br>街坊簿里记下了这一回。'):'')+
  (pair?note(tip===7?pair.end:'没关系，两位下回还来。到街坊簿里可以再约。')+acts(button('街坊簿','town')):'')+
  (chapter?conversation([t.retry?chapter:[who,chapter]]):'')+(id>=0?acts(button(neighbors[id].title+' ›','neighbor:'+id,'mini')):'')
 }
@@ -58,14 +64,19 @@ function openTicket(k){
  const id=nextGuest(s,k,tmp.invitee),f=neighbors[id]
  const pair=!k&&sharedTables[tmp.pair]
  if(pair){
-  ticket={k,id:-1,who:pair.title,pair,pairId:tmp.pair,line:pair.chat.join('　'),ask:pair.q[1],q:pair.q,leaf:-1,seconds:0}
+  ticket={k,id:-1,who:pair.title,pair,pairId:tmp.pair,line:pair.chat.map((line,i)=>(i?'右边':'左边')+neighbors[pair.ids[i]].name+'说，'+line).join('　'),ask:neighbors[pair.ids[tmp.pair<2?1:0]].name+'说，'+pair.q[1],q:pair.q,leaf:-1,seconds:0}
  }else if(!k){
-  const q=teaRequest(s,id)
-  ticket={k,id,who:f.name,line:q[0],ask:q[1],q,leaf:-1,seconds:0}
- }else ticket=jobSpec(k,s.stores[k].orders,id,f)
+  const q=teaRequest(s,id),kind=teaKind(s,id),stage=chatStage(recordOf(s,id))
+  ticket={k,id,who:f.name,kind,line:q[0],ask:kind===2?q[1]:teaTalk(id,stage),chatStage:kind===2?undefined:stage,q,leaf:-1,seconds:0}
+ }else ticket=jobSpec(k,s.stores[k].orders,id,f,id>=0&&recordOf(s,id).job===2)
  const o=ticket
+ if(oldOrder(s,o)){
+  if(!k)o.line=usualTeaLines[id]
+  else if(id>=0)o.line=familiarLines[id]
+  else [o.line,o.ask]=backAtCounter[k][o.row]
+ }
  dialog(k?places[k][0]:'青溪茶摊',`<section id="bench">
- <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><button data-do="query">多问一句</button></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
+ <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><span class="leafLinks"><button data-do="query">聊两句</button><button data-do="peek">翻街坊簿</button></span></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
  <div id="asked" hidden></div>
  <div id="craft"></div>
  </section>
@@ -76,15 +87,18 @@ function openTicket(k){
 function checkTicket(){
  return view==='order'&&ticket&&ticket.k===arg&&s.stores[arg].open&&!s.paused
 }
-function payTicket(o,report,what){
+function payTicket(o,report,made){
  if(!checkTicket()||ticket!==o)return
  const {id,who,k}=o,tip=report.tip
  const r=serve(s,k,false,tip)
  if(!r)return
  const chapter=remember(s,id,k,tip,o.leaf)
+ const agreed=jotDown(s,o,made,tip)
+ const approved=agreed?(k?regularSign[k]:teaNods[id]):''
+ const what=k===2?'黑棋落在第'+(Math.floor(o.choice[0]/7)+1)+'行、第'+(o.choice[0]%7+1)+'列。':madeText(k,made)
  if(o.pair&&tip===7)s.pairs=(s.pairs||0)|(1<<o.pairId)
  tmp.result={k,r,worker:s.stores[k].staff,name:places[k][0]+' · '+(tip?'含赏钱 '+tip+' 文':'已结账'),
-  ticket:{id,who,text:report.text,tip,chapter,what,pair:o.pair,retry:k&&tip<6}}
+  ticket:{id,who,text:report.text,tip,chapter,what,approved,pair:o.pair,retry:k&&tip<6}}
  change('result')
 }
 function chooseTea(i){
@@ -204,8 +218,8 @@ function deskAction(act,i,j){
  if(act==='query'){
   const asked=$('asked')
   asked.hidden=!asked.hidden
-  const r=recordOf(s,o.id)
-  asked.innerHTML='“'+o.ask+'”'+(!k&&r.visits?'<small>上回喝了'+blends[r.tea][0]+'。'+neighbors[o.id].memory+'</small>':'')
+  if(!asked.hidden)o.spoke=true
+  asked.textContent='“'+o.ask+'”'
   return
  }
  if(act==='tin')return chooseTea(i)
@@ -224,12 +238,12 @@ function deskAction(act,i,j){
     m.cups=(o.pair?[86,212]:[157]).map(x=>({x,target:0,level:0}))
     m.spout=o.pair?149:82;m.leaf=o.leaf
    }
-   m.line=(k?m.name+' · '+seasonings[c[1]]:blends[o.leaf][0]+' · '+strengthNames[o.brew])+'　'+o.who+'　“'+(!k&&(o.pair||!$('asked').hidden)?o.ask:o.line)+'”'
+   m.line=(k?m.name+' · '+seasonings[c[1]]:blends[o.leaf][0]+' · '+strengthNames[o.brew])+'　'+o.who+'　“'+o.line+'”'
    openTable(m,k?'shop:3':'tea')
    guideSync(true)
    return
   }
-  return payTicket(o,checkJob(o),k===2?'黑棋落在第'+(Math.floor(c[0]/7)+1)+'行、第'+(c[0]%7+1)+'列。':k===1?menuNames[1][c[0]]+' · 水下'+c[1]+'尺':k===4?menuNames[4][c[0]]+'印':c.map(v=>menuNames[k][v]).join(' · '))
+  return payTicket(o,checkJob(o),k===2?[o.target[0],c[0]]:c)
  }
  drawCraft()
 }

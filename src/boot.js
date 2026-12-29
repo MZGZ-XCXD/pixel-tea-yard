@@ -16,6 +16,8 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'peek':return lookUp()
+ case 'chat':return hearChat(i)
  case 'visit':return invite(i,j)
  case 'shareTable':if(view==='town'&&tableReady(s,i)&&!s.paused){
   tmp.pair=i;click('order',0);delete tmp.pair
@@ -89,6 +91,7 @@ document.addEventListener('click',e=>{
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
 document.addEventListener('keydown',e=>{
+ if($('openBook')?.open)return
  if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden','atTea')}
  if(e.key==='Tab'&&view){
  let list=$('paper').querySelectorAll('button:enabled,input')
@@ -163,7 +166,7 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor'].includes(view)){
+ if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)
