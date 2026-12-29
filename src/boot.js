@@ -16,11 +16,18 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'resolve':return resolveChapter(i,j)
+ case 'visitStreet':s.street=true;return change()
+ case 'rainTea':if(voyage(s).length===8){
+  s.street=false;s.sky=1;s.options.sound=true;change();music()
+  document.body.classList.add('hidden','atTea')
+  alertMsg('阿禾递过来一盏热茶。点「显示界面」就能回来。')
+ }return
  case 'practice':return startGuide(true)
  case 'close':return go()
  case 'home':s.street=false;return change()
  case 'street':s.street=!s.street;return change()
- case 'hide':go();document.body.classList.toggle('hidden');return
+ case 'hide':go();document.body.classList.remove('atTea');document.body.classList.toggle('hidden');return
  case 'sky':s.sky=(s.sky+1)%3;return change()
  case 'motion':s.options.motion=!s.options.motion;return sync()
  case 'sound':s.options.sound=!s.options.sound;music();return sync()
@@ -57,7 +64,7 @@ function click(action,i,j,b){
  case 'sign':if(has(s,i)){s.sign=i;s.scatter=false;change('tea');alertMsg('已挂「'+builds[i][4]+'」，给熟客留桌。')}return
  case 'buildit':if(build(s,i)){if(guiding)return change();change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
  case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
- case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
+ case 'feast':if(!partyLock(s)){s.party=true;s.feastTea=i;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
  case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
  case 'export':{
  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
@@ -66,7 +73,7 @@ function click(action,i,j,b){
  case 'replace':if(!valid(deferred))return; s=deferred;deferred=null;saving=true;tmp={};change();restoreGuide();music();return alertMsg('存档已导入')
  case 'reset':if(view!=='clear')return
  s=fresh();tmp={};deferred=null;try{localStorage.removeItem(KEY);ownSnapshot=null;saving=true}catch{saving=false}
- go();startGuide();music();return
+ go('chapter',0);music();return
  default:if(Object.hasOwn(panels,action)||Object.hasOwn(rests,action))return go(action,i)
  hobby(action,i,j,b)
  }
@@ -77,7 +84,7 @@ document.addEventListener('click',e=>{
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden')}
+ if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden','atTea')}
  if(e.key==='Tab'&&view){
  let list=$('paper').querySelectorAll('button:enabled,input')
  if(!list.length)return
@@ -150,7 +157,7 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!lesson&&!['clear','load','ask','settings','classes'].includes(view)){
+ if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)

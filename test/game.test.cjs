@@ -1,12 +1,12 @@
 
 const test=require('node:test'),eq=require('node:assert/strict')
-const {fresh,nextStory,story,assign,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid}=require('../src/world.js')
+const {voyage,tasks,moveStory,fresh,nextStory,story,assign,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid}=require('../src/world.js')
 const run=(s,n,k=0)=>{for(let i=0;i<n;i++){eq.ok(serve(s,k));eq.ok(valid(JSON.parse(JSON.stringify(s))))}}
 function getYard(first=1){
  let s=fresh()
  eq.equal(nextStory(s,0),-1);run(s,1)
  eq.equal(s.coins,16);eq.ok(build(s,first));eq.ok(!build(s,1-first));run(s,2)
- eq.ok(build(s,1-first));run(s,2);eq.ok(story(s,0,0));eq.ok(story(s,1,1));eq.ok(story(s,2,0));eq.ok(story(s,3,1));return s
+ eq.ok(build(s,1-first));run(s,2);eq.ok(story(s,0,0));eq.ok(story(s,1,1));eq.ok(story(s,2,0));eq.ok(story(s,3,1));eq.ok(moveStory(s,1,0));return s
 }
 test('木台和茶棚都能先建，熟人都能在一档相遇',()=>{
  for(let f=0;f<2;f++){let s=getYard(f);eq.ok(s.members.every(m=>m.stage===1));eq.equal(s.seats,5);eq.equal(s.coins,96);eq.ok(!shopLock(s,1));eq.ok(openShop(s,1));eq.equal(s.coins,16);eq.ok(shopLock(s,2));run(s,3);eq.ok(openShop(s,2));eq.equal(s.seats,8)}
@@ -34,7 +34,14 @@ test('全部手艺分批学会，饭菜试味、售酒、原作问价与六店�
  let price=startPrice(s,0),cash=s.coins
  run(s,1);eq.ok(s.paintings[0].seen);eq.equal(s.dishes[0].num,1);run(s,2);eq.equal(s.coins,cash+price*3+20)
  s.dishes[0].on=true;run(s,1);s.garden={seat:0,type:1}
- for(let j=1;j<7;j++){run(s,3);eq.ok(openShop(s,j),String(j));eq.equal(openShop(s,j),false);run(s,1,j)}
+ for(let j=1;j<7;j++){
+  if(j===3)eq.ok(moveStory(s,2,0))
+  if(j===5){
+   eq.ok(moveStory(s,3,0))
+   for(let i=0;i<4;i++){assign(s,i,0);run(s,2);eq.ok(story(s,i,0))}
+   eq.ok(moveStory(s,4,0))
+  }
+  run(s,3);eq.ok(openShop(s,j),String(j));eq.equal(openShop(s,j),false);run(s,1,j)}
  eq.ok(valid(s))
 })
 test('拒绝损坏和重复派店存档',()=>{
@@ -160,11 +167,64 @@ test('茶棚、木台、灶房和书屋的解锁会报出对应课程，自动�
 test('街铺只有开张成功才登记课程，每间分开保存',()=>{
  const s=fresh()
  eq.equal(openShop(s,1),false);eq.equal(s.lessons,undefined)
+ s.ferry=[0,1,0,1,0];s.members.forEach(m=>{m.stage=1;m.history=[0]})
  s.seats=18;s.coins=2000;s.visited.fill(3);s.shopSales=1;s.party=true;s.soldDrink=true;s.garden={type:1,seat:1};s.paintings=[{seen:true}]
  for(let k=1;k<=6;k++){
   s.seats+=3;eq.ok(openShop(s,k))
   eq.equal(s.lessons[k+16],LESSON.NEW)
   markLesson(s,k+16,LESSON.DONE)
   eq.equal(openShop(s,k),false);eq.equal(s.lessons[k+16],LESSON.DONE)
+ }
+})
+
+const {chapters,errands,recollections,sceneLines}=require('../src/ferry.js')
+test('旧档从第二回续接，已开的铺子、做过的单子和人物选择都保留',()=>{
+ const s=getYard()
+ openShop(s,1);run(s,1,1)
+ delete s.ferry
+ const before=JSON.stringify(s.stores)
+ eq.ok(valid(s));eq.deepEqual(voyage(s),[0])
+ eq.ok(!moveStory(s,2,0));eq.ok(moveStory(s,1,1));eq.ok(moveStory(s,2,0))
+ eq.equal(JSON.stringify(s.stores),before)
+ eq.ok(!openShop(s,1));eq.ok(!moveStory(s,2,0))
+ for(const value of [null,'2',[1],[0,2],[0,1,1],Array(9).fill(0)])eq.ok(!valid({...s,ferry:value}))
+})
+test('两种开局都可走完八回，能回看自己选的答复，掌柜交钥匙后无须开启自动',()=>{
+ for(const f of [0,1]){
+  const s=fresh()
+  function forward(n){
+   const c=n===1||n===3?f:0
+   eq.deepEqual(tasks(s),[]);eq.ok(moveStory(s,n,c));eq.ok(!moveStory(s,n,c))
+   eq.deepEqual(voyage(JSON.parse(JSON.stringify(s))),s.ferry)
+   eq.ok(valid(s))
+  }
+  forward(0);eq.ok(!moveStory(s,1,f));run(s,1);eq.ok(story(s,0,f));assign(s,0,0)
+  eq.ok(build(s,f));run(s,2);eq.ok(story(s,2-f,f))
+  eq.ok(build(s,1-f));run(s,2);eq.ok(story(s,1+f,f));eq.ok(story(s,3,f))
+  eq.match(shopLock(s,1),/主线/);forward(1)
+  const both=(k)=>f?[k,k+1]:[k+1,k]
+  const trade=k=>{run(s,3);eq.ok(openShop(s,k));run(s,1,k)}
+  trade(both(1)[0]);forward(2);trade(both(1)[1])
+  for(const j of [3,4,5]){eq.ok(build(s,j));run(s,9)}
+  s.dishes=[{name:'竹筒饭',on:true,price:6,sign:5,num:1,sold:0}]
+  s.paintings=[{name:'书',pic:'data:image/png;base64,AA==',sign:5,hung:true}]
+  run(s,1)
+  trade(both(3)[0]);forward(3);trade(both(3)[1])
+  eq.ok(!partyLock(s));s.party=true;s.feastTea=f
+  eq.ok(!moveStory(s,4,0))
+  for(let i=0;i<4;i++){assign(s,i,0);run(s,2);eq.ok(story(s,i,f))}
+  forward(4)
+  s.garden={type:1,seat:s.seats}
+  s.dishes.push({name:'酒',drink:true,sign:5,num:1,sold:0,price:10,on:true})
+  run(s,1);trade(both(5)[0]);eq.ok(!moveStory(s,5,0));trade(both(5)[1]);forward(5)
+  eq.ok(!moveStory(s,6,0))
+  for(let i=0;i<4;i++){assign(s,i,0);run(s,3);eq.ok(story(s,i,0))}
+  forward(6);forward(7);eq.ok(!moveStory(s,8,0))
+  eq.ok(!s.stores.some(p=>p.auto))
+  const ending=sceneLines(6,s.ferry,s.members,f)
+  for(const pair of recollections)eq.ok(ending.includes(pair[f]))
+  eq.match(JSON.stringify(sceneLines(4,s.ferry,s.members,f)),f?/破壶/:/高凳/)
+  eq.equal(chapters.length,8);eq.equal(errands.length,7)
+  run(s,1);eq.ok(s.stores.every(p=>p.orders))
  }
 })

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#432e23"><title>闲来小院 · 青溪渡</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-:root{--yard:url(assets/yard.webp?v=0.4.0);--street:url(assets/street.webp?v=0.4.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+:root{--yard:url(assets/yard.webp?v=0.5.0);--street:url(assets/street.webp?v=0.5.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
 body{background:#25352d;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transition:filter .14s,translate .14s}button:focus-visible{outline:3px solid #20cfae;outline-offset:3px}button:disabled{cursor:default;filter:grayscale(.45);opacity:.64}
 button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enabled{translate:0 2px}button,small{font-weight:700}small{font-size:.8em} [hidden]{display:none!important}
@@ -9,8 +9,8 @@ button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enab
 #land:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 7vw #29140237;background:linear-gradient(180deg,#2e302c22,transparent 18%,transparent 77%,#141e1d4f);pointer-events:none}
 .sky1 #back{filter:brightness(.85) saturate(.7) hue-rotate(5deg)}.sky2 #back{filter:sepia(.55) saturate(1.48) brightness(.85)}.sky2 #land:after{background:linear-gradient(#bc402062,#b7411108,#3e193366)}
 #points,#decor,header{pointer-events:none}#points button,header button{pointer-events:auto}
-.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.4.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
-.face{background-image:url(assets/faces.webp?v=0.4.0);background-size:200% 200%;width:82px}
+.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.5.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
+.face{background-image:url(assets/faces.webp?v=0.5.0);background-size:200% 200%;width:82px}
 header{position:absolute;left:var(--pad);right:var(--pad);top:max(calc(var(--pad)*.74),env(safe-area-inset-top));display:flex;align-items:center;gap:22px}
 #brand{white-space:nowrap;font:900 clamp(31px,3.25vw,58px)/1.14 var(--serif);letter-spacing:.01em;color:#fff6d6;filter:drop-shadow(0 3px 0 #482411) drop-shadow(0 2px 6px #52230a8c);text-shadow:-2px -2px 0 #482411,2px -2px #482411,-2px 2px #482411,2px 2px #482411,0 3px #b67840}
 #brand small{display:inline-block;writing-mode:vertical-rl;vertical-align:middle;text-shadow:none;background:#ae3120;color:#fff9de;font:700 .28em/1.25 var(--serif);letter-spacing:.07em;border:1px solid #fff2ce;margin-left:7px;padding:3px 0}
@@ -92,7 +92,7 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
 }
 .reduce *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.hobby{background-image:url(assets/arts.webp?v=0.4.0);background-size:400% 400%}
+.hobby{background-image:url(assets/arts.webp?v=0.5.0);background-size:400% 400%}
 #toast{top:auto;bottom:8%;font-size:15px}
 #shade[hidden]~#toast{top:14%;bottom:auto}
 
@@ -292,7 +292,38 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
  .studying #paper #tai{max-height:104px}
  .studying #paper.hands .cue{display:none}
  .studying #paper.hands .serve{margin-top:8px}
-}</style></head>
+}
+
+/* The ferry log uses the same paper, portraits and four inks as the shop dialogues. */
+.riverHead{border:3px solid #673e29;border-radius:8px;overflow:hidden;box-shadow:0 3px #a4693b;margin-bottom:10px}
+.riverHead svg{width:100%;height:auto;stroke:none;display:block}
+.riverHead+h3,.riverPlace+h3{font:900 23px/1.5 var(--serif)}
+.riverHead~.script+.acts .btn{min-height:46px}
+.riverPlace{color:#87502e;font-size:14px;font-weight:700;margin:12px 0 4px}
+.returnBoat{animation:moored 3s steps(3) infinite alternate}
+.atTea #land::before,.atTea #decor::after,.atTea #decor::before{content:"";position:absolute;z-index:2;left:50%;bottom:0;pointer-events:none}
+.atTea #decor::before{width:240px;height:55px;margin-left:-120px;background:repeating-linear-gradient(#b96934 0 13px,#85401f 13px 16px);border:4px solid #542d1d;border-radius:8px 8px 0 0;box-shadow:inset 0 4px #eba458,inset 0 -12px #6f3922}
+.atTea #land::before{width:7px;height:6px;bottom:48px;margin-left:-19px;background:#ffdea0;z-index:3;
+ box-shadow:7px 0 #b86829,14px 0 #b86829,21px 0 #b86829,28px 0 #ffdea0,0 6px #417268,7px 6px #7cb3a0,14px 6px #438479,21px 6px #417268,28px 6px #334e49,7px 12px #386861,14px 12px #386861,21px 12px #334e49,7px 18px #ffdea0,14px 18px #ffdea0,21px 18px #cd9049,0 24px #74361b,7px 24px #74361b,14px 24px #74361b,21px 24px #74361b,28px 24px #74361b}
+.atTea #decor::after{width:4px;height:6px;background:#fff7d6;box-shadow:4px -6px #fff7d6,0 -12px #fff7d6,14px -3px #fff7d6,10px -9px #fff7d6,14px -15px #fff7d6;opacity:.8;transform:translate(-10px,-63px)}
+.atTea:not(.reduce) #decor::after{animation:steam 2.6s steps(7) infinite}
+@keyframes steam{to{transform:translate(-6px,-79px);opacity:0}}
+@keyframes moored{to{transform:translate(-3px,1px)}}
+.reduce .returnBoat{animation:none}
+.script{margin:12px 0 16px;line-height:1.7}
+.script>p{color:#704525;margin:12px 2px}
+.saying{display:flex;gap:10px;align-items:flex-start;border-left:4px solid #c7894c;border-radius:4px 9px 9px 4px;background:#fff2ca;padding:9px 13px;margin:9px 0;font-weight:500}
+.saying .face{width:58px;margin-left:-4px}
+.saying b{font-size:14px}
+.saying.mine{border-color:#448375;background:#e4ecca}
+.toDo{display:grid;gap:9px;margin:12px 0}
+.toDo .btn{text-align:left;justify-content:flex-start}
+.shopLights{display:flex;left:50%;top:14%;gap:clamp(8px,1.2vw,24px);border-top:4px solid #4d3023;padding:5px 9px}
+.shopLights span{font:900 16px/30px var(--serif);color:#ddbc83;background:#694636;border:2px solid #47221a;border-radius:10px;box-shadow:0 -5px #50291b,0 5px #50291b;width:28px;text-align:center}
+.shopLights span.lit{background:#cd3921;color:#fff6be;border-color:#8b2f1c;box-shadow:inset 0 0 7px #ffa348,0 -5px #713014,0 5px #713014,0 8px 25px #ffc04a}
+@media (max-width:920px){.shopLights{top:24%}}
+@media (max-height:530px){.shopLights{display:none}}
+@media (max-width:520px){.script{font-size:15px}.saying{padding:8px 9px;gap:7px}.saying .face{width:47px}}</style></head>
 <body>
 <main id="world">
 <div id="land"><div id="back"></div><canvas id="sky"></canvas><div id="decor"></div></div>
@@ -310,37 +341,37 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 <div id="guideLine" aria-live="polite"></div><button id="lessonOK" class="btn go mini" hidden>知道了</button><span id="guideMode"></span>
 </div></section></aside>
 <input id="file" type="file" hidden accept="application/json,.json">
-<audio id="pour" src="assets/pour.mp3?v=0.4.0" loop preload="none"></audio>
-<audio id="wok" src="assets/wok.mp3?v=0.4.0" loop preload="none"></audio>
-<audio id="water" src="assets/river.mp3?v=0.4.0" loop preload="none"></audio>
-<audio id="qin" src="assets/qin.mp3?v=0.4.0" preload="none"></audio>
+<audio id="pour" src="assets/pour.mp3?v=0.5.0" loop preload="none"></audio>
+<audio id="wok" src="assets/wok.mp3?v=0.5.0" loop preload="none"></audio>
+<audio id="water" src="assets/river.mp3?v=0.5.0" loop preload="none"></audio>
+<audio id="qin" src="assets/qin.mp3?v=0.5.0" preload="none"></audio>
 <script>"use strict";
 (()=>{
-const VERSION="0.4.0", KEY="pixel-tea-yard:save:1"
+const VERSION="0.5.0", KEY="pixel-tea-yard:save:1"
 const folks=[
- {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','两只茶盏','一页旧账'],
+ {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
- ['有人在门外把湿斗笠一顶顶挂好，又把靠窗的凳子挪进来半尺。','我叫阿禾，从前跟娘赶集摆摊。那位客官进门先揉了揉膝盖，给他留高一点的凳子吧。这里缺人搭手么？','把靠窗这一桌交给你','留下来，跟我学做生意'],
- ['阿禾从袖里摸出两张折得小小的纸。','我给熟客记了点习惯。白胡子老先生茶要淡，喝到第二杯才肯开口。这些事，记在账上合适吗？','另缝一本小册子','你亲自把它讲给新伙计听'],
- ['她摊开一页旧账，背面歪歪扭扭画着门前的长凳。','小时候我娘出门，把摊交给我。我数了五遍铜板，却忘了给客人搬凳子。如今我总算敢接这把钥匙了。','请阿禾当掌柜','过会儿再交钥匙']],
- replies:['我先给他垫块软布。','那我从认人开始学。','这本我自己收着，不叫旁人翻。','成。第一件，别急着往人家碗里添满。','您去坐会儿，靠窗那张我一直给您留着。'],idle:'壶里还有半盏。您要不要坐会儿？',master:'您要的那杯，温着呢。'},
- {name:'小满',color:'#365b8c',trait:'爱琢磨物件，记得个子矮的客人',talent:'巧手修整',shops:[1,2,5],where:'渡口',why:'修好木台，再接一席茶',title:['够不着的竹竿','两道刻痕','没挂签的那一根'],
+ ['有个姑娘常来茶摊搭手。她蹲在窗下，把高凳腿上缠的旧布紧了紧。','我叫阿禾。从前我娘在隔壁摆摊，您外婆常让我来灌水。开张那天揉膝盖的客人，坐了这张凳子才缓过来。您往后还开门吗？我想留下搭把手。','开。靠窗这桌交给你','留下来，跟我学做生意'],
+ ['阿禾从袖里摸出两张折得小小的纸。','您瞧，左边记着谁爱喝淡茶，右边记着谁腿脚不便，要坐高凳。我歇着的时候，换个人也好招呼。可管钱的人都能翻账本，把这些写进去，合适么？','另缝一本，你替我收好','别写进账里，你当面教新人'],
+ ['她摊开娘留给她的旧账。纸背上画着一张长凳。','头一回守摊，我数了五遍钱，客人还在门口站着。娘就给我画了这个。如今换我看店，您猜我头一个要请谁坐下？','请阿禾当掌柜','过会儿再交钥匙']],
+ replies:['那我再缝个软垫。您外婆回来也用得上。','那我从认人开始学。','这本我自己收着，不叫旁人翻。','成。第一件，别急着往人家碗里添满。','您去坐会儿，靠窗那张我一直给您留着。'],idle:'壶里还有半盏。您要不要坐会儿？',master:'您要的那杯，温着呢。'},
+ {name:'小满',color:'#365b8c',trait:'爱琢磨物件，记得个子矮的客人',talent:'巧手修整',shops:[1,2,5],where:'渡口',why:'修木台，挂渡口热茶留一桌',title:['够不着的竹竿','两道刻痕','没挂签的那一根'],
  lines:[
- ['一个束蓝头巾的少年在渡口补网。两个孩子踮脚够竹竿，他顺手把架子往下挪了挪。','小个子也能自己挑竿啦！东家，我叫小满。网眼我都补得齐，店里的细活也能试试吧？','帮孩子们挑一挑','先跟我学待客'],
- ['他在木架上比出两道深浅不一的刻痕。','东家，我把常用的物件搁低些，省得客人次次开口求我。可我舅说，铺子看着得齐整。','照你想的摆','高低各放一份'],
- ['小满把一串新削的木签递来，身后却藏着一根没挂签的竹竿。','那兄弟俩如今自己就够得着了。这根没挂签，是您的。我看铺子，您去钓一会儿？','把钥匙递给小满','过会儿再交钥匙']],
- replies:['那根沉的别给弟弟，手腕得酸。','好嘞！先问人家想做什么。','明儿我再磨一磨边角。','对啊，大人也省得弯腰了。','您放心，天黑前一根都不会少。'],idle:'这回试试短的？拿起来不累。',master:'东家，您的竿还在老地方。'},
- {name:'兰芷',color:'#88547d',trait:'话少，落笔前爱听完一段故事',talent:'识墨辨色',shops:[2,4,5],where:'茶棚',why:'搭好茶棚，再接一席茶',title:['借一方桌角','落款','留白的半扇门'],
+ ['一个束蓝头巾的少年在渡口补网。船夫家的兄弟俩踮脚够竹竿，他顺手把架子往下挪了挪。','小个子也能自己挑竿啦！东家，我叫小满。网眼我都补得齐，店里的细活也能试试吧？','帮孩子们挑一挑','先跟我学待客'],
+ ['小满喊你去看渡口的竿架。两道新刻痕，一高一矮，是照船夫家两个孩子的肩头量的。','架子降到这道，弟弟也够得着。可我舅刚来拿竿，差点儿闪了腰。东家，锯到哪儿？','照弟弟的个头锯，长竿靠墙','别锯了，高低各钉一层'],
+ ['小满替渡口的竹竿削了号签。你数了两回，总少一张。','没漏！这根是我新削的，给您的。您天天带我，自己有几回能坐下钓鱼？生意我看着，竿您拿走，成不成？','把钥匙递给小满','过会儿再交钥匙']],
+ replies:['那根沉的别给弟弟，手腕得酸。','好嘞！先问人家想做什么。','明儿我再磨一磨边角。','对啊，大人也省得弯腰了。','成！这根我搁门后，谁来借也不给。'],idle:'这回试试短的？拿起来不累。',master:'东家，您的竿还在老地方。'},
+ {name:'兰芷',color:'#88547d',trait:'话少，落笔前爱听完一段故事',talent:'识墨辨色',shops:[2,4,5],where:'茶棚',why:'搭茶棚，挂树下清谈留一桌',title:['借一方桌角','落款','留白的半扇门'],
  lines:[
  ['茶棚角落，姑娘把散落的棋子描在旧纸上。纸边露出半只偷棋的猫爪。','我替书局抄过六年书。难得今日能画只猫。掌柜的，若准我留下，我也想学着和人打交道。','拿张新纸给她','请她替客人记一盘棋'],
  ['兰芷在一张笺纸前停了许久。','有人订了张笺送给故友，说不出要什么花，只说从前一起避过雨。我想在纸边添一把伞。','伞下留两双鞋','只画雨滴，让他自己填'],
- ['门板只漆了一半。兰芷把笔横搁在另一半的空白上。','以往我只管抄旁人的字。如今有人记得我的名字，肯等我落笔。若我看店，这半扇门能留给我画吗？','连钥匙一起交给她','过会儿再交钥匙']],
+ ['兰芷在门上描了半幅花枝，另一半还空着。门外有人喊她的名字，她回了声“明早来取”。','抄了六年书，落款都是旁人的名字。头一回有人点名等我的画。掌柜的，这边的生意让我接吧。只求您把剩下半扇门留给我。','连钥匙一起交给她','过会儿再交钥匙']],
  replies:['那……我就不客气了。','这局我记得。第七手，他悔过一回。','一双向里，一双向外。刚好。','嗯。想说的话，得留给他。','等春天过去了，这里还会有一树花。'],idle:'那枝花，先别挪。影子正好。',master:'今儿有人问，那半扇门卖不卖。'},
  {name:'老陆',color:'#a1512e',trait:'爱说笑，掂得准火候和分量',talent:'掌火调味',shops:[0,3,6],where:'街口',why:'茶摊累计接待 5 席',title:['一只空饭篮','脆的那半边','灶头的旧勺'],
  lines:[
- ['收摊的汉子拿锅铲轻轻敲了敲空饭篮，篮底露出一只用荷叶包好的饭团。','跑船二十年，锅里给人留过上千顿饭。这最后一个饭团，是留给还没吃饭的东家的。尝尝？','掰开一人一半','请他留下吃顿热饭'],
- ['老陆端着两碗饭，一碗松软，一碗焦脆，笑眯眯地叫你猜哪碗先卖完。','赶早船的老两口，天天抢这口锅巴。你说我该怎么分？','小锅里再煎一片','分两碗，都藏在饭底'],
- ['灶边挂起一把弯了柄的木勺。','这是头一回上船时师父给的。船晃，舀满了就洒。做掌柜也得留点余地。我想带个徒弟，把这把勺传下去。','挂好木勺，交出钥匙','过会儿再交钥匙']],
+ ['来送饭的老船工天天打你门前过。今天他掀开空饭篮底下的荷叶，露出一个饭团。','大伙儿叫我老陆。跑了二十年船，谁没吃饭，一瞧就知道。东家，别拿茶顶着。您要管我一顿晚饭，往后灶上的活儿我包了，成吗？','成，先把饭团分了','留下吧，今晚我做顿热饭'],
+ ['老陆端着两碗饭，一碗松软，一碗焦脆，笑眯眯地叫你猜哪碗先卖完。','赶早船的老两口都爱吃锅巴。老头说让给老太太，老太太又推回来。昨儿推着推着，凉了。您给出个主意？','多煎一片，一人一碗','分两碗，都藏在饭底'],
+ ['老陆从行李里翻出一把弯了柄的木勺，递给你看。','我师父给的。头回上船，满勺热油全浇在鞋面上，打那儿起我就记住了，舀八分。老两口的小孙子想跟我学。东家，您交家店给我管，我也过回当师父的瘾？','挂好木勺，交出钥匙','过会儿再交钥匙']],
  replies:['这下好了，谁也别想独吞。','哈！这顿可轮着我坐下了。','有道理。好吃的哪能嫌多。','让他俩各自偷偷乐一回。','灶上有我守着，去吧！'],idle:'听，这响声。锅巴马上就好。',master:'今儿的饭，您爱吃的那口我留了。'}
 ]
 const places=[
@@ -360,15 +391,62 @@ const builds=[
  ['书屋',96,5,'练字，画眼前的风景，听一段琴。','书会茶']]
 const arts=['茶','棋','钓','拳','花','米','书','柴','油','盐','酱','醋','酒','画','诗','琴']
 const artNames=['品茶','五子棋','看漂钓鱼','太极云手','种花','煮饭','写字','拨柴','淋油','腌菜','调酱','点醋','酿酒','画景','题诗','抚琴']
-const quests=['茶摊开张','棚下棋友','渡口人家','七里春风','满院灯火']
+// Old yards keep their hires, shops and orders. Only the prologue is already behind them.
+function voyage(s){return s.ferry??(s.seats||s.tutorial?[0]:[])}
+const shopChapter=[0,2,2,3,3,5,5], sponsor=[0,1,2,3,2,2,3]
+function tasks(s,n=voyage(s).length){
+ const out=[], need=(text,link)=>out.push([text,link])
+ function meet(i,rank=1){
+  const m=s.members[i],f=folks[i]
+  if(m.stage>=rank)return
+  if(!enter(s)[i])return need(f.name+' · '+f.why,(i===1||i===2)&&!has(s,2-i)?'build':'tea')
+  if(nextStory(s,i)>=0)return need('找'+f.name+'聊「'+f.title[m.stage]+'」','story:'+i)
+  let k=job(s,i)
+  need(k<0?'给'+f.name+'安排一家店':'带'+f.name+'再做 '+Math.max(0,(m.stage===1?2:5)-m.xp)+' 单，再聊聊',k<0?'person:'+i:k?'shop:'+k:'tea')
+ }
+ function order(k){
+  const p=s.stores[k]
+  if(!p.orders)need(places[k][0]+(p.open?' · 接第一单':' · 开张，接一单'),'shop:'+k)
+ }
+ if(n===1){
+  if(!s.seats)need('在茶摊招呼第一桌','tea')
+  else meet(0)
+  if(!s.visited[0]&&!s.visited[1])need(has(s,0)||has(s,1)?'挂树下清谈或渡口热茶，留桌接一席':'先搭茶棚或修木台',has(s,0)||has(s,1)?'tea':'build')
+ }
+ if(n===2){
+  for(const b of [0,1]){
+   if(!has(s,b))need('修好'+builds[b][0],'build')
+   else if(s.visited[b]<2)need('挂「'+builds[b][4]+'」留桌 · '+s.visited[b]+'/2','tea')
+   if(s.visited[b])meet(2-b)
+  }
+  if(!s.stores[1].orders&&!s.stores[2].orders)need('竿铺或棋铺，任选一家开张并接一单','shops')
+ }
+ if(n===3){
+  meet(3);order(1);order(2)
+  if(!s.stores[3].orders&&!s.stores[4].orders)need('饭铺或笺画铺，任选一家开张并接一单','shops')
+ }
+ if(n===4){
+  order(3);order(4)
+  if(!s.party)need('在茶摊办一场开院小聚','party')
+  folks.forEach((f,i)=>meet(i,2))
+ }
+ if(n===5){order(5);order(6)}
+ if(n===6)folks.forEach((f,i)=>meet(i,3))
+ return out
+}
+function moveStory(s,n,c){
+ if(n!==voyage(s).length||n>=8||tasks(s,n).length||!(c===0||c===1&&(n===1||n===3)))return false
+ s.ferry=[...voyage(s),c]
+ return true
+}
 const requests=[
  null, // Tea orders are handled at the tea tray.
- [['小客人握不稳沉竿，想靠近岸边试试。','短竹竿','长海竿'],['船夫要够到远处那团水草。','长竹竿','短竹竿']],
- [['老人家说眼神不好，棋子得看得分明。','黑白大子','青绿小子'],['有人想边喝茶边复盘，怕打湿棋谱。','挪开茶壶','铺开纸谱']],
+ [['船夫家的小儿子把长竿往回递。“我举不动。就在岸边钓，有轻点儿的吗？”','短竹竿','长海竿'],['船夫要够到远处那团水草。','长竹竿','短竹竿']],
+ [['老先生把茶碗搁到新钉的板上。“这回棋桌够宽了。劳驾，棋子挑我看得清的。”','黑白大子','青绿小子'],['有人想边喝茶边复盘，怕打湿棋谱。','挪开茶壶','铺开纸谱']],
  null, // Rice orders use the wok.
- [['书塾要订一叠给孩子练字的纸。','方格笺','满花笺'],['有人想写信给远方的故人，捎去一枝春色。','桃花笺','素白笺']],
- [['姑娘想要一束带着清香的白花。','栀子花','海棠花'],['新人来订一束喜庆的桌花。','红芍药','白玉兰']],
- [['客人要把新酒带上船，怕洒。','系牢坛口','倒进浅盏'],['来客放下湿斗笠，想要一盏暖酒。','隔水温酒','冰镇新酒']]]
+ [['书塾的姑娘又趴到柜台上。“先生说先取练字那一叠，写信的下次再来。”','方格笺','满花笺'],['有人想写信给远方的故人，捎去一枝春色。','桃花笺','素白笺']],
+ [['吴嫂捎来一张花样。“给我扎一束白花试试，要闻得见香味的。”','栀子花','海棠花'],['新人来订一束喜庆的桌花。','红芍药','白玉兰']],
+ [['谢婶敲敲坛口。“酒家要的头一坛，可别叫我一路晃回去只剩半坛。”','系牢坛口','倒进浅盏'],['来客放下湿斗笠，想要一盏暖酒。','隔水温酒','冰镇新酒']]]
 
 function fresh(){
  return {format:1,coins:0,seats:0,base:0,built:[],visited:[0,0,0,0,0,0],sign:-1,scatter:false,party:false,partyName:'闲来小院',paused:false,datetime:0,sky:0,
@@ -433,10 +511,12 @@ function build(s,k){
 }
 function shopLock(s,k){
  if(!places[k]||s.stores[k].open)return '已开张'
+ if(voyage(s).length<shopChapter[k])return '先读完主线第'+['','一','二','三','四','五'][shopChapter[k]]+'回'
+ if(!s.members[sponsor[k]].stage)return '请'+folks[sponsor[k]].name+'入伙'
  if(s.seats<5)return '茶摊接满 5 席'
  if(s.seats<s.lastOpen+3)return `再接 ${s.lastOpen+3-s.seats} 席茶`
  return ['',s.visited[1]<2?'渡口热茶留桌两次':'',s.visited[0]<2?'树下清谈留桌两次':'',
- !s.shopSales?'卖出一份饭菜':'',!s.paintings.some(x=>x.seen)?'挂一幅有人问价的作品':'',
+ !s.shopSales?'卖出一份饭菜':'',!s.paintings.some(x=>x.seen)?'挂一幅作品，请熟客来看并问价':'',
  !(s.party&&s.garden)?'办过小聚并种花':'',!(s.party&&s.soldDrink)?'办过小聚并卖出自酿酒':''][k]
 }
 function openShop(s,k){
@@ -504,6 +584,8 @@ function advance(s,dt){
 function valid(s){
  const num=x=>Number.isSafeInteger(x)&&x>=0
  if(!s||s.format!==1||s.privateWine!==undefined&&!num(s.privateWine)||typeof s.tea!=="string"||!["","桂花茶","浓茶","嫩叶清茶"].includes(s.tea)||![s.coins,s.seats,s.moneyIn,s.fish,s.wins,s.shopSales].every(num))return false
+ if(s.ferry!==undefined&&(!Array.isArray(s.ferry)||s.ferry.length>8||s.ferry.some((c,n)=>c!==0&&!(c===1&&(n===1||n===3)))))return false
+ if(s.feastTea!==undefined&&s.feastTea!==0&&s.feastTea!==1)return false
  if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||s.lessons.length!==24||!s.lessons.every(v=>num(v)&&v<=5)))return false
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
@@ -515,7 +597,7 @@ function valid(s){
  if(!Array.isArray(s.chess)||s.chess.length>81||!s.chess.every(n=>num(n)&&n<81)||s.garden&&(!num(s.garden.type)||s.garden.type>2||!num(s.garden.seat))||s.brewing&&(!num(s.brewing.seat)||typeof s.brewing.name!=='string'))return false
  return true
 }
-if(typeof module!=='undefined')module.exports={folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}
+if(typeof module!=='undefined')module.exports={voyage,tasks,moveStory,sponsor,shopChapter,folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}
 ;
 const $=id=>document.getElementById(id),esc=str=>String(str??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
 let ownSnapshot=null
@@ -547,6 +629,7 @@ function dialog(title,body,back='',wide=false){
  $('paper').innerHTML=`<div class="bar">${back?`<button aria-label="返回" data-do="${back}">‹</button>`:''}<h2 id="ptitle">${title}</h2><span class="balance">${icon(6)} <span id="purse">${s.coins}</span> 文</span><button data-do="close" aria-label="关闭">×</button></div><div class="content">${body}</div>`
 }
 function go(v='',a=0,keep=false){
+ if(!v&&view==='chapter'&&!arg&&!voyage(s).length)return resolveChapter(0,0)
  hand?.sound?.pause()
  hand=null
  if(view==='draw'&&v!=='draw'){paintPen=null}
@@ -564,20 +647,6 @@ function go(v='',a=0,keep=false){
 function sync(){save();go(view,arg,true)}
 function change(v='',a=0){save();go(v,a)}
 function pending(){return folks.findIndex((_,i)=>nextStory(s,i)>=0)}
-function goal(){
- let n=pending(),ready=s.members.findIndex((m,i)=>m.stage>0&&job(s,i)===-1&&s.stores.some(p=>p.open&&p.staff===-1))
- if(!saving)return ['临时存档','记得导出备份','settings']
- if(!s.seats)return ['初到青溪渡','招呼第一桌客人','order:0']
- if(n>=0)return [folks[n].name+'在等你',folks[n].title[s.members[n].stage],`story:${n}`]
- if(ready>=0)return ['安顿伙计',`给${folks[ready].name}安排活儿`,`person:${ready}`]
- if(!s.built.length)return ['修整小院','给客人添个落脚处','build']
- if(s.paused)return ['今日歇业','点这里重新开张','pause']
- if(s.stores.some((p,k)=>p.open&&canAuto(s,k)&&!p.auto))return ['掌柜就位','可交给掌柜照看','team']
- if(s.seats<5)return ['小院开张',`茶摊接客 ${s.seats} / 5 席`,'tea']
- if(s.stores.filter(p=>p.open).length===1&&places.some((_,k)=>!shopLock(s,k)))return ['街坊来信','有人想和你开间小铺','shops']
- if(!s.party)return ['邀客小聚',partyLock(s)?`院内 ${s.built.length}/3 处 · 茶席 ${s.seats}/15`:'选两位老朋友','party']
- return ['满院春色','见见老朋友','team']
-}
 const paths={
  help:'M9 9a3 3 0 1 1 5 2c-1 1-2 1-2 3m0 3h.01M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0',
  sound:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14',
@@ -594,7 +663,7 @@ function update(){
  $('money').innerHTML=`${icon(6)}${s.coins} 文`
  $('time').innerHTML=`<b>${['☀','☂','◐'][s.sky]}</b> 春日 · ${['晴','雨','暮'][s.sky]}`
  $('tools').innerHTML=tool('sound',s.options.sound?'关闭环境声和操作声':'听流水和操作声',s.options.sound?'sound':'mute')+tool('hide','静静看景')+tool('settings','存档与设置')
- let [chapter,msg,link]=goal()
+ let [chapter,msg,link]=riverGoal()
  $('objective').innerHTML=`<button data-do="${link}"><strong>${chapter}</strong>${msg} ›</button>`
  let id=pending(),portrait=innerWidth<innerHeight,short=innerHeight<570
  let left=portrait?17:16,right=portrait?83:75
@@ -612,18 +681,18 @@ function update(){
   const hanging=s.paintings.find(a=>a.hung&&!a.sold)
   $('decor').innerHTML=(hanging?`<img class="hung" style="left:${portrait?72:62}%;top:52%" src="${hanging.pic}">`:'')+(s.garden?`<b style="font-size:clamp(26px,3vw,46px);left:27%;top:68%">${s.seats>=s.garden.seat+2?['🌸','🌻','🌷'][s.garden.type]:'🌱'}</b>`:'')
  }
- if(s.street)$('decor').innerHTML=''
+ if(s.street)$('decor').innerHTML='<div class="shopLights">'+s.stores.slice(1).map((p,i)=>'<span class="'+(p.open?'lit':'')+'">'+['竿','棋','饭','笺','花','酒'][i]+'</span>').join('')+'</div>'
  $('points').innerHTML=points
  if($('purse'))$('purse').textContent=s.coins
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
  dialog('青溪茶摊',`<div class="row">${icon(0)}<div class="grow"><h3>${s.sign<0?'歇脚茶':builds[s.sign][4]} · ${s.scatter?'摆散座':'留桌'}</h3><span class="muted">已接 ${s.seats} 席 · 每席净收 ${startPrice(s,0)} 文起</span></div>${tag(p.auto?'掌柜照看':'自己招呼',p.auto)}</div>
- ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'))}
+ ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'),button('渡口主线','crossing'))}
  <h4>挂哪块招牌</h4>${s.built.length?`<div class="acts">${s.built.map(n=>button(builds[n][4]+' '+s.visited[n]+'席','sign:'+n,n===s.sign?'go':'')).join('')}</div><p>留桌能等来${['棋友','船夫','晨练师傅','花贩','米铺掌柜','写字先生'][s.sign]||'熟客'}，散座每席多 4 文，熟客下次再来。</p>`:`<p>攒 16 文就能搭茶棚或修木台，添一块新招牌。</p>`}
  ${acts(button('修整小院','build'),s.built.length?button(s.scatter?'切回留桌':'摆散座 +4 文','scatter'):'',button('小菜牌','goods'))}
  <h4>院里的生意</h4>${autoBox(0)}${acts(button(s.paused?'全院开张':'今日留给自己','pause'),button('我想静静坐会儿','hide'))}`)
@@ -644,10 +713,11 @@ const panels={
  let {k,r,name,worker}=tmp.result
  const id=pending()
  dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
+  ${k&&s.stores[k].orders===1?note(errands[k].first):''}
  ${worker>=0?`<div class="card row">${avatar(worker)}<div><b>${folks[worker].name}</b> · 跟做了 ${s.members[worker].work[k]} 单<p>${progress(worker)}</p></div></div>`:''}
  ${r.freshArt?`<h4>新学会了 · ${r.freshArt}</h4>${r.learned>0?goBtn('跟'+folks[mentorFor(r.learned)].name+'学'+r.freshArt,hobbyPath[r.learned]):''}`:''}
  ${id>=0?`<div class="card row">${avatar(id)}<div class="grow"><b>${folks[id].name}在等你</b><p>${folks[id].title[s.members[id].stage]}</p></div>${goBtn('聊一聊','story:'+id)}</div>`:''}
- ${acts(!s.built.length?goBtn('花 16 文修小院','build'):'',sideWork(k),goBtn('再接一单','order:'+k),button('安排伙计','staff:'+k),button('先歇一会儿','close'))}`)
+ ${nextChapterLink()}${acts(!s.built.length?goBtn('花 16 文修小院','build'):'',sideWork(k),goBtn('再接一单','order:'+k),button('安排伙计','staff:'+k),button('先歇一会儿','close'))}`)
  },
  build(){
  dialog('营造 · 修整小院',note('修好后自动挂上新招牌。给熟客留一桌，散席时学一门闲趣。')+`<div class="cards">${builds.map(([name,cost,ic,desc,sign],i)=>{
@@ -656,18 +726,18 @@ const panels={
  }).join('')}</div>`+acts(button('去接客','tea'),button('看街边铺子','shops')),'',true)
  },
  shops(){
- dialog('青溪街 · 铺子',note('开铺先亲自做一单。每家铺子独立派人、结账，街铺的单子不算茶席。')+`<div class="cards">${places.map(([name,ic,desc,story,cost],i)=>{
+ dialog('青溪街 · 铺子',note('街铺的单子不算茶席。开第一家前，茶摊要接满五席。每新开一家，下家开张前再接三席茶。')+`<div class="cards">${places.map(([name,ic,desc,story,cost],i)=>{
  let p=s.stores[i]
- return `<button class="card" data-do="${i?'shop:'+i:'tea'}"><div class="row">${icon(ic)}<h3>${name}</h3></div><p>${p.open?staffName(i)+' · '+(p.auto?'掌柜照看':p.orders+' 单已结'):shopLock(s,i)||'有开店的消息了'}</p>${tag(p.open?'进店看看 ›':cost+' 文 · 听故事',p.open)}</button>`
- }).join('')}</div>`+acts(button('伙计分工','team'),button('回到院里','home')),'',true)
+ return `<button class="card" data-do="${i?'shop:'+i:'tea'}"><div class="row">${icon(ic)}<h3>${name}</h3></div><p>${p.open?staffName(i)+' · '+(p.auto?'掌柜照看':p.orders+' 单已结'):shopLock(s,i)||'有开店的消息了'}</p>${tag(p.open?'进店看看 ›':cost+' 文 · 看详情',p.open)}</button>`
+ }).join('')}</div>`+acts(button('渡口主线','crossing'),button('伙计分工','team'),button('回到院里','home')),'',true)
  },
  shop(k){
- const [name,ic,desc,storyText,cost]=places[k],p=s.stores[k],lock=shopLock(s,k)
- dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4><p>${storyText}</p>`+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${autoBox(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'))}`:`${note(lock||'街坊已经备好钥匙。花 '+cost+' 文，下一单就能开张。')}${acts(goBtn(lock?'还没到开店的时候':s.coins<cost?`还差 ${cost-s.coins} 文`:`花 ${cost} 文开张`,'buy:'+k,!!lock||s.coins<cost),button('回茶摊接客','tea'))}`),'shops')
+ const [name,ic,desc]=places[k],p=s.stores[k]
+ dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4>`+shopOffer(k)+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${autoBox(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'))}${nextChapterLink()}`:''),'shops')
  },
  party(){
  let lock=partyLock(s)
- dialog('小院第一场茶会',`<div class="banner">${icon(4)}</div><h4>${s.party?'宾朋满座':'留两张椅子给老朋友'}</h4><p>接过 ${s.seats} 席茶，修好 ${s.built.length} 处，有 ${s.visited.filter(x=>x>=2).length} 位来过两次的熟客。</p><p>${lock||'阿禾把桌子挪到了花树底下。你挑一壶茶给大伙儿吧。'}</p>${s.party?note('从此每席留桌多收 4 文。新铺子也有了消息。'):lock?'':acts(goBtn('带桂花茶赴约','feast:0'),button('给大家泡嫩叶','feast:1'))}${acts(button('看看茶摊','tea'),button('营造','build'))}`,'tea')
+ dialog('小院第一场茶会',`<div class="banner">${icon(4)}</div><h4>${s.party?'宾朋满座':'留两张椅子给老朋友'}</h4><p>接过 ${s.seats} 席茶，修好 ${s.built.length} 处，有 ${s.visited.filter(x=>x>=2).length} 位来过两次的熟客。</p><p>${s.party?'大伙儿合送了一块手写的匾。阿禾扶着梯子，你把「闲来小院」挂上了门。':lock||'阿禾把桌子挪到了花树底下。你挑一壶茶给大伙儿吧。'}</p>${s.party?note('从此每席留桌多收 4 文。新铺子也有了消息。'):lock?'':acts(goBtn('带桂花茶赴约','feast:0'),button('给大家泡嫩叶','feast:1'))}${nextChapterLink()}${acts(button('看看茶摊','tea'),button('营造','build'))}`,'tea')
  }
 }
 
@@ -705,7 +775,7 @@ Object.assign(panels,{
  <h4>去哪家店 · 选择后可确认换岗</h4>
  ${s.stores.map((p,j)=>!p.open?'':`<div class="card"><div class="row">${icon(places[j][1])}<div class="grow"><b>${places[j][0]}</b> ${best(i,j)?tag('拿手 +'+(m.stage===3?5:3)+' 文',true):''}<p>${staffName(j)} · 做过 ${m.work[j]} 单</p></div>${k===j?button('进店',j?'shop:'+j:'tea'):goBtn(p.staff>=0?'换岗':'派去','ask:'+i+':'+j)}</div>${k===j&&canAuto(s,k)?acts(goBtn(p.auto?'改为亲自照看':'交给掌柜','auto:'+k)):k===j&&m.stage===2?acts(sideWork(k)):''}</div>`).join('')}
  ${k>=0?acts(button('回院歇息','ask:'+i+':-1')):''}
- ${sharedMemories(i)}<h4>相识以来</h4>${m.history.map((c,n)=>`<div class="card"><b>${f.title[n]}</b><p>${f.lines[n][2+c]}</p><p>“${f.replies[n*2+c]}”</p></div>`).join('')}`,'team')
+ ${sharedMemories(i)}<h4>相识以来</h4>${m.history.map((c,n)=>`<div class="card"><b>${f.title[n]}</b><p>${f.lines[n][0]}</p><p>“${f.lines[n][1]}”</p><p>你选了「${f.lines[n][2+c]}」</p><p>“${f.replies[n*2+c]}”</p></div>`).join('')}`,'team')
  },
  staff(k){
  dialog('安排到'+places[k][0],note('同一时间每人只照看一家店。未入伙的朋友可以在「伙计」里认识。')+folks.map((f,i)=>{
@@ -724,7 +794,7 @@ Object.assign(panels,{
  },
  reply(i){
  let f=folks[i],m=s.members[i],j=job(s,i)
- dialog(['','新伙计入院','一起做事','掌柜上任'][m.stage],`<div class="talk">${face(i)}<div><h3>${f.name} · ${role(m)}</h3><div class="speech">“${f.replies[(m.stage-1)*2+m.history.at(-1)]}”</div></div></div>${note(progress(i))}${acts(goBtn('安排去处','person:'+i),j>=0?sideWork(j):'',j>=0&&canAuto(s,j)?button('交给掌柜','auto:'+j):'',j>=0?button('再带一单','order:'+j):'',button('回小院','home'))}`)
+ dialog(['','新伙计入院','一起做事','掌柜上任'][m.stage],`<div class="talk">${face(i)}<div><h3>${f.name} · ${role(m)}</h3><div class="speech">“${f.replies[(m.stage-1)*2+m.history.at(-1)]}”</div></div></div>${note(progress(i))}${nextChapterLink()}${acts(goBtn('安排去处','person:'+i),j>=0?sideWork(j):'',j>=0&&canAuto(s,j)?button('交给掌柜','auto:'+j):'',j>=0?button('再带一单','order:'+j):'',button('回小院','home'))}`)
  },
  ledger(){
  dialog('收支账簿',`<div class="row">${icon(6)}<div><h3>钱匣 · ${s.coins} 文</h3><p>共收 ${s.moneyIn} 文，已花 ${s.moneyIn-s.coins} 文</p></div></div>${s.stores.map((p,k)=>p.open?`<div class="log"><span>${places[k][0]}</span>${tag(p.orders+(k?' 单':' 席'))}<b>${p.net} 文</b></div>`:'').join('')}<h4>最近的流水</h4>${s.ledger.map(x=>`<div class="log"><small>${x.seat}席</small>${esc(x.text)}<b class="${x.money<0?'warn':'ok'}">${x.money?(x.money>0?'+':'')+x.money+' 文':'·'}</b></div>`).join('')||'还没开张，第一桌正在等茶。'}${acts(button('去接客','tea'),button('看看伙计','team'))}`)
@@ -743,7 +813,7 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })
 ;
@@ -1341,7 +1411,7 @@ function resumePoint(a){
  return ''
 }
 function openingLine(a){
- if(!a.seats)return ['welcome',0,'东家，我叫阿禾，跟娘在渡口摆过茶摊。那两位刚放下扁担，咱们招呼他们坐吧。','order:0']
+ if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您招呼那两位，我去舀水。','order:0']
  if(!a.built.length)return ['yard',3,'我去擦桌子。您瞧瞧底下的「营造」，这十六文正好够修一处。','build']
  return ['rest',4,`${a.sign===1?'木台修好啦，再接一桌就能见到船夫':'茶棚搭好啦，再接一桌就能见到棋友'}。忙了半天，您也歇歇。点开「闲趣」吧。`,'arts']
 }
@@ -1374,7 +1444,7 @@ function guideStep(){
  switch(view){
  case 'order':return teaLesson(hand)
  case 'result':return ['paid',2,'两位客官一共给了十六文，我数过了。东家，能不能借一步，跟您聊两句？','story:0']
- case 'story':return ['invite',2,'刚才那位进门就揉膝盖，我给他换了张高凳。往后要是缺人搭手，您看我成吗？','reply:0:0','reply:0:1']
+ case 'story':return ['invite',2,'刚才那位进门就揉膝盖，我给他换了张高凳。这凳子腿上的布，还是您外婆缠的。往后要是缺人搭手，您看我成吗？','reply:0:0','reply:0:1']
  case 'reply':return ['join',2,`${folks[0].replies[s.members[0].history[0]]}东家，点「安排去处」，让我知道该去哪儿帮忙。`,'person:0']
  case 'person':return ['dispatch',2,'我记茶客的口味最拿手。把我派到茶摊，每桌能多收三文。','ask:0:0']
  case 'ask':return ['confirm',2,'您确认了我就去茶摊。先带我接两桌，回头咱们再聊聊。','move:0']
@@ -1397,7 +1467,8 @@ function startGuide(practice=false){
  go(resumePoint(s)||'')
 }
 function restoreGuide(){
- if((saving&&ownSnapshot===null)||resumePoint(s)!==null)startGuide()
+ if(saving&&voyage(s).length===0)return go('chapter',0)
+ if(resumePoint(s)!==null)startGuide()
 }
 function endGuide(skip=true,brew=false){
  if(lesson)return closeLesson()
@@ -1593,7 +1664,7 @@ $('lessonOK').onclick=()=>{if(lesson)closeLesson()}
 ;
 // Each unlock has its own place in the save. The operating controls stay live under the spotlight.
 let lesson=null
-const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,1,3,2,2,3,0]
+const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0]
 const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙']
 function mentorFor(n){return mentors[n]}
 function lessonName(n){
@@ -1707,17 +1778,17 @@ function invitation(n){
  case 1:return past[0]===1?'您让我替客人记棋。那盘棋第七手，他悔过一次。要试试前两手吗？':'我在茶棚描了一盘棋。纸角那半只猫爪，看见没？趁它没把棋子拨乱，咱们下一盘。'
  case 2:return m.stage===3?'没挂签的竿我一直替您留着。今儿我看铺子，您来试竿！':m.stage>=2?`竿架${past[1]?'照您说的分了高低两层':'往下挪了两道刻痕'}。那兄弟俩一人挑了一根。您也来试试？`:'我叫小满，在渡口补网。那兄弟俩踮着脚够竿，我把架子挪低了。东家，借您一根？'
  case 3:return '靠窗那位客官把高凳让给了我，自己倒去石坪练起了云手。东家，咱们也试试？'
- case 4:return '上回画那只偷棋的猫，纸边还空着。窗前要是多一枝花，正好。您肯种一盆吗？'
+ case 4:return m.stage||s.lessons?.[1]===LESSON.DONE?'上回画那只偷棋的猫，纸边还空着。窗前要是多一枝花，正好。您肯种一盆吗？':'我叫兰芷，常来这儿画猫。纸上还空着一块，想添朵花。您肯在窗下种一盆吗？'
  case 5:return m.stage?past[0]?'上回您留我吃热饭，这顿该我掌勺了。来，揭盖瞧瞧！':'那个荷叶饭团，一人半个哪够？今儿咱俩来做一整锅。':'我姓陆，跑了二十年船。饭篮空了？我教您做点热乎的。'
  case 6:return m.stage?'您还留着那张画了猫爪的棋谱吗？今儿换您落笔，字写得大些也好。':'我叫兰芷，在书局抄了六年书。今儿不用对着样本，借张纸，写个想写的字吧。'
  case 7:return m.stage>=2?past[1]?'您说把锅巴分两碗，都藏在饭底。早船上那老两口，谁也没落下。来，看看火！':'您叫我多煎一片锅巴，那老两口总算不抢了。今儿这片您来煎？':'赶早船的两位都惦记着脆的那半边。拨开柴火，咱们给他们留一层。'
  case 8:return '师父递给我这把木勺时，船正打晃。葱油舀得满，先香的是我的鞋。您来试试？'
  case 9:return '跑船时，舱里藏着一坛脆萝卜。吃完饭谁都不走，都想捞最后一片。来拌一碟？'
- case 10:return '那只空饭篮，瞧着轻吧？我总往饭团正中藏一勺酱。掰开才闻得着。'
+ case 10:return '我从前跑船，往饭篮里装饭团，总爱在当中藏一勺酱。掰开才闻得着。'
  case 11:return '船还没靠岸，码头上就有人喊着要醋拌藕。醋装小碟里，临上桌才拌。来试一份？'
  case 12:return '我师父那把勺，舀酒也好使。头一勺留半勺空，船晃也洒不出去。咱们封一坛？'
  case 13:return m.stage===3?'那半扇门还留着呢。您先替我试试，门上画一场雨，还是一树花？':m.stage>=2?past[1]?'那张避雨的笺，您让我只画雨滴。收笺的人，自己添了把伞。今儿您来画？':'您说伞下该有两双鞋，一双向里，一双向外。纸铺好了，您来添两笔？':'抄书时，字字要齐。可画山水，我倒想把河面空出来。您愿意添一笔吗？'
- case 14:return '那位订笺的客人，说起和故人躲过的一场雨。要是只留一句话，您写什么？'
+ case 14:return '有人想托我捎封信给老友。他们当年一块儿躲过雨。要是只留一句话，您写什么？'
  case 15:return '抄书的夜里，隔墙常传来一声琴响。我等它散了，才往下写。您也拨一声听听。'
  }
 }
@@ -1739,7 +1810,7 @@ function planLesson(){
   if(g.length>=lesson.stones+3||win(g)||g.length>=80)return lastLine('横、竖、斜，先连成五子就赢。悔棋会撤回一轮。您接着下吧，我把猫抱走。','@#board')
   if(g.length===lesson.stones){
    const first=[40,31,39,41,49,...Array.from({length:81},(_,i)=>i)].find(i=>!g.includes(i))
-   return ['stoneOne',0,'那半只猫爪就印在棋谱上。您执黑，先点亮着的格子。白子由老先生落。','stone:'+first]
+   return ['stoneOne',0,'瞧，猫爪把棋谱蹭花了。您执黑，先点亮着的格子。白子由老先生落。','stone:'+first]
   }
   const x=g.at(-2),free=[1,-1,9,-9,10,-10,8,-8].map(d=>x+d).find(i=>i>=0&&i<81&&Math.abs(i%9-x%9)<=1&&!g.includes(i))
   return ['stoneTwo',1,'看，他应了一手。紧挨着自己的黑子再落一颗，先连成一对。','stone:'+(free??Array.from({length:81},(_,i)=>i).find(i=>!g.includes(i)))]
@@ -1758,7 +1829,7 @@ function planLesson(){
  }
  if(n===4){
   if(s.garden)return lastLine('过两席茶，窗边就开花了。花一直留着，哪天想起来再来画它。','@.banner')
-  return ['seeds',0,'我想给纸上那只小猫添个伴。您挑一包种子，种在窗下吧。','plant:0','plant:1','plant:2']
+  return ['seeds',0,'这张小猫图还缺枝花。您挑一包种子，种在窗下吧。','plant:0','plant:1','plant:2']
  }
  if([6,13,14,15].includes(n))return studioLesson(n,action)
  return kitchenLesson(n)
@@ -1776,7 +1847,7 @@ function studioLesson(n,action){
   return ['verse',0,filled?'写下您记得的那场雨，或换一句。点「落在纸上」，这张笺就归您了。':'纸还空着。写几个字，或点「换一句」借我的。','@#verse','randomVerse',...(filled?['write']:[])]
  }
  if(n===15){
-  if(action==='hush')return lastLine('余音收住了。那半扇门上，我想也留这么一小块空白。')
+  if(action==='hush')return lastLine('余音收住了。我手里这张纸，也想留一小块空白。')
   return action==='pluck'?['quiet',1,'这一声，像墨在纸上洇开。点「按弦止音」，让它停在这儿。','hush']:
    ['string',0,'在书局抄到深夜，我常听见墙外这一声。轻点琴弦，听它响一回。','pluck']
  }
@@ -1830,7 +1901,7 @@ function businessLesson(n,who){
   return ['keys',0,['靠窗那张凳子，我给您留着。','没挂签的竿，您尽管拿去。','画那半扇门的工夫，我也能替您看铺子。','弯柄勺我收好了，灶台交给我。'][who]+'点「交给掌柜」我就接班。想自己管就跳过。','auto:'+id]
  }
  if(view==='shop'){
-  const line=['','竿架挪低了，孩子还得挑得动。来，咱们接头一单。','棋盘放低一格，小个子也瞧得见。您来接一单，听听客人怎么说。','有人赶早船，咱们得把每口饭都炒匀。点亮处试一锅。','我替书局抄书时，头一件事是问清纸给谁用。接一单看看。','窗下那枝花有人认得。接一单，听听客人喜欢什么。','我跑船那会儿，最怕酒坛漏。接一单，瞧瞧这坛要送去哪儿。'][k]
+  const line=['','竿架挪低了，孩子还得挑得动。来，咱们接头一单。','老先生的茶碗总算挪开了。您接这一单，我替他摆棋。','有人赶早船，咱们得把每口饭都炒匀。点亮处试一锅。','我替书局抄书时，头一件事是问清纸给谁用。接一单看看。','窗下那枝花有人认得。接一单，听听客人喜欢什么。','我跑船那会儿，最怕酒坛漏。接一单，瞧瞧这坛要送去哪儿。'][k]
   return ['openShop',0,line,'order:'+k]
  }
  if(view==='result')return lastLine(`这单净收${tmp.result.r.amt}文。铺子单算账，不占茶席。往后也能派伙计来学。`,'@.content>.row')
@@ -1842,23 +1913,301 @@ function businessLesson(n,who){
 // A teacher can meet the player at the lesson before the hiring conversation.
 function firstMemory(i,line){
  const done=n=>s.lessons?.[n]===LESSON.DONE
- if(i===1&&done(2))return ['小满把刚用过的竿擦干，轻轻搁在架子下层。','东家，那尾小鲫鱼又露头了！瞧，兄弟俩也能自己够着竹竿了。网眼我都补得齐，店里的细活，也叫我试试吧？',...line.slice(2)]
- if(i===2&&[1,4,6,13,14,15].some(done))return ['兰芷从纸堆里抽出一张笺，纸角印着半只猫爪。','那天借您的桌角，本来只想坐一会儿。如今倒盼着天天来。掌柜的，您这儿能留我一张凳子吗？',...line.slice(2)]
- if(i===3&&[5,7,8,9,10,11,12].some(done))return ['老陆掀开空饭篮底下的荷叶，里面竟还藏了个饭团。','一块儿忙了半天，光顾着教您，倒忘了问东家自己吃过没有。瞧，我给您留着呢！',...line.slice(2)]
+ if(i===1&&done(2))return ['小满在渡口冲你招手，叫你看荷叶底下的动静。','东家，咱们放的那尾小鲫鱼又露头了！瞧，兄弟俩也能自己够着竹竿了。网眼我都补得齐，店里的细活，也叫我试试吧？',...line.slice(2)]
+ if(i===2&&[1,4,6,13,14,15].some(done))return ['兰芷从纸堆里抽出一张笺，纸角印着半只猫爪。','头回教您那天，我还怕多占您的地方。如今倒盼着天天来。掌柜的，您这儿能留我一张凳子吗？',...line.slice(2)]
+ if(i===3&&[5,7,8,9,10,11,12].some(done))return ['老陆掀开空饭篮底下的荷叶，里面竟还藏了个饭团。','上回光顾着教您了，没问东家吃了没有。今儿我多包了一个。往后让我管饭，成吗？',...line.slice(2)]
  return line
 }
 
 function sharedMemories(i){
  const pages=[
   [[0,'您头一回给自己泡茶，我才有空坐在窗边喝一口。'],[3,'跟着石坪上那位学云手，我又把靠窗的凳子挪开半尺。'],[16,'头回开院小聚，靠窗那张桌子坐得最满。']],
-  [[2,'咱俩放走的那尾小鲫鱼，刚才又在荷叶边冒了个泡。'],[17,'跟您接完第一单，两个孩子自己就挑好了竿。'],[18,'棋盘也有了矮架子，个子小的不用再踮脚看棋了。']],
-  [[1,'您走的那两手棋，我记在纸边。猫爪印在另一头。'],[6,'您肯在纸上落第一笔，我就舍得用那叠新纸了。'],[13,'您画的那张小景，我想拿来比一比那半扇门。'],[14,'雨停了。您写的那一句，还留在笺上。'],[15,'您按住弦的那一下，满屋子静得听得到翻书声。']],
+  [[2,'咱俩放走的那尾小鲫鱼，刚才又在荷叶边冒了个泡。'],[17,'跟您接完第一单，两个孩子自己就挑好了竿。']],
+  [[18,'老先生的茶碗有了去处，我那棋谱也保住了。'],[1,'您走的那两手棋，我记在纸边。猫爪印在另一头。'],[6,'您肯在纸上落第一笔，我就舍得用那叠新纸了。'],[13,'您画的那张小景，我想拿来比一比那半扇门。'],[14,'雨停了。您写的那一句，还留在笺上。'],[15,'您按住弦的那一下，满屋子静得听得到翻书声。']],
   [[5,'上回教您做饭，空饭篮又有了用场。'],[7,'您拨柴那会儿，我替早船上的老两口留了锅巴。'],[12,'您开坛那一回，我隔着门都闻见酒香了。'],[19,'饭铺头一锅葱花蛋炒饭，赶上了早船。']]
  ]
  const rows=pages[i].filter(([n])=>s.lessons?.[n]===LESSON.DONE)
  if(!rows.length)return ''
  return '<h4>一同做过的事</h4>'+rows.map(([n,line])=>`<div class="card"><b>${lessonName(n)}</b><p>“${line}”</p></div>`).join('')
 }
+;
+// Strings are stage directions. A numbered speaker is one of the four companions.
+const chapters=[
+ {title:'外婆的高凳',where:'青溪渡 · 旧茶摊',
+ lines:[
+ '镇上家里那张竹凳散了架。外婆叫你回青溪渡搬一张来。临出门，她还特意拿手比了比。',
+ ['外婆','高的那张。矮的坐下去，我可起不来。'],
+ '三年前，一场大水冲掉了渡口最底下两级石阶。小船还能靠，镇上那班赶集的大船却改停了上游。客人绕了道，沿街的铺子一家家关了。外婆也收了茶摊，搬去镇上跟你住。',
+ '你替镇上布庄记了三年账，前天刚结清工钱辞了活。刚卸下茶摊的门板，两个挑担的就凑过来。',
+ ['挑担的汉子','哟，开啦？打上游走过来，扁担都快磨进肉里了。劳驾，给烧壶水成不成？'],
+ '你把高凳从桌面上翻下来。灶边还有半捆干柴，包袱里正好有外婆托你带给街坊的茶叶。',
+ ['你','成。二位坐，我洗把壶。']],
+ actions:['搬出高凳，烧水迎客'],after:['茶摊的门板搁在墙根。两个客人卸了担子，坐下来等茶。']},
+ {title:'船怎么不停了',where:'茶摊 · 晌午',
+ lines:[
+ '一只小渡船靠了岸。掌舵的谢婶把缆绳往桩上一套，探头朝窗里看。',
+ ['谢婶','我还当你外婆回来了。她那腿，能从上游走到这儿了？'],
+ ['你','上回走了半截就肿了。这趟她托我把凳子搬回镇上。谢婶，石阶要是补齐了，您能把赶集的大船再开回来吗？'],
+ ['谢婶','平日我撑小船，哪儿都能停。逢集换了大船，得走外头那道深水，拢岸时船板正好搭在缺口上。石阶是得补。可你瞧瞧街上，还有几家开门？'],
+ [0,'今儿有人问能不能租竿，还有人想摆棋。两个都说，等有地方了，叫我捎个话。'],
+ ['谢婶','那就问问他们，肯不肯坐船来。等赶集那天，我在镇上揽客，总得说得出这儿有什么好逛的。'],
+ ['你','那张凳子我先不搬了。回头给外婆捎个信，往后我就在这儿卖茶。阿禾，想来的人，咱们怎么记？']],
+ actions:['我来记名字，你问他们在哪儿上船','墙上钉块板，请客人自己留名'],
+ after:['你翻过一张旧账纸。阿禾报了头一个名字，又追出去问那人住哪条巷子。','木板刚挂好，底下一行就多了两条歪歪扭扭的小鱼。两个孩子说，那就是他们哥俩。']},
+ {title:'还差两级',where:'老码头 · 低水时',
+ lines:[
+ '谢婶叫你趁落潮去看石阶。小满脱了鞋，正拿竹竿往水里戳。兰芷蹲在岸边，膝上摊着张纸。',
+ [1,'东家，踩这儿！底下硬邦邦的。我还当那两块石头叫水卷走了呢。'],
+ [2,'你脚底那块，左边缺个角？'],
+ [1,'咦，你在上头也看得见？'],
+ [2,'我小时候在这儿摔过一跤。磕掉半颗门牙，能不记得么。你别动，我把它画上。'],
+ '她给两块条石标了位置。你请来街尾的周石匠。他看过旧石槽，点了点头。',
+ ['周石匠','能用。下头的淤泥我带徒弟清。得有人借我两根粗绳，再喊几个人来拉。'],
+ [0,'绳子谢婶船上有。我去叫人。东家，您在这儿搭把手，别让小满一个人抬！']],
+ actions:['跟街坊一道，把石阶铺回去'],after:['周师傅把两块条石重新坐稳，补好了缺角。谢婶拿船板比过，板头稳稳搭上了第二级。']},
+ {title:'捎到镇上的信',where:'老街 · 午饭后',
+ lines:[
+ '两级石阶补好了。有人来租竿，有人来借棋桌。偏偏谢婶从镇上回来，带回的全是问话。',
+ ['谢婶','卖布的吴嫂问，带着孩子上岸，有没有热饭吃？还有个戴眼镜的，非叫我把从码头到棋铺的路给他画下来。你瞧我这手，像捏得住细笔的么？'],
+ [3,'问饭的那位，我认得。她儿子光吃锅巴，软的给他爹。捎个话，来前报个数，我好掐着饭点儿起锅。'],
+ [2,'您别画了。上回您画的路，我顺着走，走到了河里。'],
+ ['谢婶','那两道弯弯就是河！你怎么还当路走呢？'],
+ [2,'得，还是我来。先画条去棋铺的路。吃饭的地方也得标上。掌柜的，给您外婆的那张，怎么叫她一眼认出咱家？']],
+ actions:['画上门前那张高凳','画上壶嘴缺了一角的老茶壶'],
+ after:['兰芷在门前添了张高凳。你在背面写道，“凳子没搬。等我接您回来坐。”','兰芷把壶嘴那道豁口也描了出来。你在背面写道，“壶还在，凳子也在。等我来接您。”']},
+ {title:'回去坐哪班',where:'闲来小院 · 花树下',
+ lines:[
+ '客人在小聚时送的「闲来小院」那块匾，已经挂在门上。兰芷印的街图也捎到了镇上。谢婶用布包兜了一摞回信，找张干净桌子，哗啦一下全倒在上头。',
+ ['谢婶','吴嫂，布两匹，带个孩子。棋友三位，来找老何。还有你外婆，问得最仔细。你自己瞧。'],
+ ['外婆的回信','去时赶早我晓得。回呢？总不能叫我扛着凳子走回去吧？'],
+ ['你','倒叫她问住了。谢婶，午后您不回镇上么？'],
+ ['谢婶','上游有米行托我带货，回去有钱挣。改停这儿，午后有的搭小船走，有的住亲戚家，回程得空出大半条船。光靠几个人的船钱，两个摇橹的工钱都不够。'],
+ [3,'镇上的喜宴，酒都是从上游运的。咱这儿若能凑成一批，何苦叫他们绕路？'],
+ [2,'办喜事还得买花。花怕压，坛子又沉……小满，船舱里有地方挂花篮么？'],
+ [1,'我去量！谢婶，借您舱里那根横梁使使。']],
+ actions:['给镇上的客人捎信，问谁要花和酒'],after:['谢婶答应替你带回订货的消息。你给外婆另回了一句，“回程还在商量，凳子归我扛。”']},
+ {title:'半舱花，半舱酒',where:'船埠 · 试装',
+ lines:[
+ '花铺和酒坊都做成了生意。镇上办喜事的两家托谢婶带来口信，往后逢集，午后在镇上码头接花接酒。谢婶把大船撑来，先试装一趟。',
+ [1,'三只坛子并排正好！兰芷姐，你把花篮递下来。'],
+ [2,'等一下。你上去，坐那边。'],
+ '小满一坐下，后脑勺正顶进花篮里。老陆伸手从他头上摘了朵花。',
+ [3,'这位新郎官，劳驾把腿收收，我这坛酒过不去。'],
+ [1,'……得，篮子挂船尾。酒坛靠里捆，给人留条过道。谢婶，您再走一趟试试？'],
+ ['谢婶','成了。来时载赶集的人，回去带货，也留座。下一集，早上从镇上开，午后从青溪渡回。谁跟我去镇上认人？'],
+ ['你','我去。外婆耳背，站岸上喊她，她能一直坐到上游。']],
+ actions:['把往返的时辰写上街图'],after:['谢婶捎走了新街图。你去镇上得离开半日。茶摊谁来守，客人找谁带路，临时添一坛酒、少一篮花，谁拿主意？']},
+ {title:'谁来守这半天',where:'茶摊 · 出门前一晚',
+ lines:[
+ '你把四个人喊到茶摊。本来想挨个交代一遍，刚把账本摊开，阿禾就拿走了笔。',
+ [0,'您说，我记。'],
+ ['你','头一桩，坐船来的老人家……'],'a',['你','那下了船，总得有人接吧？'],'x',
+ [1,'我去码头接。您那根没挂签的竿，先借我挂面旗。下船的人跟着旗子走，省得拐错弯。'],
+ [2,'旗子上我画了那只偷棋子的猫。门上也有一只，半扇门，够它伸个懒腰了。'],
+ 'l','d',[3,'我带了个小徒弟，爱吃锅巴那家的小孙子。头一天就问我，能不能把锅底也铲给他。那把弯柄勺，今儿归他了。'],
+ '阿禾把笔又搁下了。纸上只写了一个字。',
+ ['你','说半天，你就记了个「坐」？'],
+ [0,'说给您听的。等把外婆接回来，您陪她坐一会儿。您俩的茶，归我。']],
+ actions:['搭谢婶的小船去镇上接外婆'],after:['赶集那天，天刚亮你就赶到了镇上。码头边，外婆正跟吴嫂争头一个上船。']},
+ {title:'凳子不用搬了',where:'青溪渡 · 赶集日',
+ lines:[
+ '大船挨上青溪渡。板子一落，外婆拿拐杖把两级石阶都敲了一遍。',
+ ['外婆','这儿原来缺个角的。'],
+ [2,'补上了。婆婆，您慢点儿。'],
+ ['外婆','我记得你。摔掉牙那个，躲在我灶后头，哭得连糖都咬不动。'],
+ '兰芷把迎客的旗子举高了些，正好挡住脸。一群人从旗子底下钻过去，往老街上跑。',
+ '棋铺有人喊着要悔棋，竿铺门口两个孩子抢着量身高。饭铺的小徒弟端着锅巴追出来，一直追到笺画铺。船尾的花篮底下，老陆蹲着给酒坛打结。',
+ ['你','外婆，午后那班船给您留了座。凳子我也给您扛上去。'],
+ ['外婆','谁说我今天要走？我问回船，是怕你为了接我，往后连家都回不成。'],
+ '你伸手去够茶壶。阿禾用壶嘴轻轻碰了碰你的手背。',
+ [0,'说好的，今儿我来。您往里坐坐，给我也腾个地方。']],
+ actions:['往里挪一挪，接过阿禾的茶'],after:['外婆坐了高凳。你跟阿禾挤在一条长凳上，慢慢喝完了阿禾斟的茶。午后的船走了，门板还靠在墙根。']}
+]
+
+const errands=[null,
+ {title:'两兄弟借一根竿',speaker:1,
+  lines:['第二回给渡口留桌，船夫又带着两个儿子来了。哥哥手里的长竿一抬，弟弟就跟着踮脚。',
+   ['船夫','他俩坐我的船来，非要一人钓一条才肯走。家里就这一根竿。哪儿能租根轻的？'],
+   [1,'我有短的！可您下回来，我兴许在河那边补网呢。东家，木台边那间空铺，能不能把竿都搁进去？租一回，记一回，谁来都能借。']],
+  first:'两个孩子从木台跑回来还竿。弟弟先问了下回几时开门，他爹在门槛上比了比，说下回再来量量他长高了没。'},
+ {title:'茶碗往哪儿搁',speaker:2,
+  lines:['老先生第二回来喝茶，把茶碗从左手挪到右手，又挪回左手。第三回，碗底压住了一颗黑子。',
+   ['老先生','怪不得我少一手！姑娘，你评评，这盘还算不算？'],
+   [2,'您先松手。我画的棋谱在碗底下。'],
+   '兰芷把纸揭起来，棋谱正中好大一个茶渍。',
+   [2,'掌柜的，树底下那间铺子借我摆几张棋桌吧。桌边另钉块搁板，茶碗归茶碗。下回他再悔棋，我可有凭据。']],
+  first:'老先生专程把茶碗搁到新钉的板上，袖子一拂，倒把对家的白子扫下去两颗。'},
+ {title:'饭钱搁窗台了',speaker:3,
+  lines:['头一份菜卖出去没多久，米铺掌柜又折回来。往窗台上放了一串钱，人却没进屋。',
+   ['米铺掌柜','替同行的订顿热饭。明儿卸完米就得走。能不能别叫我们坐下来等？'],
+   [3,'瞧见没？跟我当年跑船一个毛病。嘴里喊着不饿，眼珠子可没离过锅。'],
+   [3,'东家，灶房临街那扇窗能开吧？里边炒，外边拿。您要肯开饭铺，头一锅我来盯。']],
+  first:'米铺的伙计端着饭跑到船边，又掉头跑回来。老陆早把他忘拿的筷子从小窗里递了出去。'},
+ {title:'我买不起那幅',speaker:2,
+  lines:['院里的字画有人问过价，连书塾的小姑娘也听说了。她把一枚铜钱放在桌上。',
+   ['小姑娘','我买不起那幅。先生让我来问，一张纸上印个小小的花样，贵么？'],
+   [2,'一张不值当刻板。你们有几个人？'],
+   ['小姑娘','全班。先生也想要。他叫我别说。'],
+   [2,'那就多印一张，不收他的。掌柜的，咱们把廊下那间改成笺铺吧。练字的印方格，寄信的留一角给我画。']],
+  first:'纸送到书塾，写字先生当着孩子们的面数了三遍。他把多出来的那张悄悄夹进了自己的书里。'},
+ {title:'花可不能这么捆',speaker:2,
+  lines:['卖布的吴嫂托人带来一截红绳。镇上要办喜事，她想订几篮花，问能不能跟货一起捎回去。',
+   [2,'咱们窗下都种上花了，我干脆画张花样让她挑。'],
+   [1,'拿这绳捆上，往船上一搁，成不成？'],
+   [2,'你把手给我。紧了没有？你都嫌勒，花梗还不折？'],
+   [1,'懂了。底下垫湿布，篮子挂起来。东家，篱边那间开花铺吧，我给她编篮子。']],
+  first:'花束刚扎好，小满就来量篮口。兰芷把红绳松了两指，叫他照这个宽窄编。'},
+ {title:'空坛也得占地方',speaker:3,
+  lines:['头一个买你家酒的熟客，给镇上的酒家捎去半壶尝鲜。谢婶再来时，船上多了好些空坛。',
+   ['谢婶','那边尝过了，说往后赶集都要。丑话说在前头，我可不替你们洗坛子。'],
+   [3,'谁敢劳您大驾！可这些坛子往灶下一堆，炒个饭还得先迈两道坎。'],
+   [3,'东家，把街尾那间收拾出来做酒坊吧。坛子搁墙根，封好一只，门背后画一道。省得谢婶回回数完还疑心少了。']],
+  first:'老陆把第一道刻在门背后。谢婶探头看了一眼，转过身，照旧从头数了一遍。'}
+]
+
+const recollections=[
+ [[0,'您叫我另缝的那本册子，今儿派上用场了。腿脚不便的我都问过，船上给他们留靠过道的座。'],[0,'您说这些事当面教就好。我挨个叮嘱过了，腿脚不便的上船，先让他们坐靠过道的座。']],
+ [[1,'您叫我照弟弟的个头锯架子，我照办了。今儿船边那道矮扶手，也是这么量的。'],[1,'竿架分了高低两层，大人孩子都顺手。我照您这法子，给码头也安了两道扶手。']],
+ [[2,'还记得您叫我画在伞下的两双鞋吗？收到笺的那位认出来了。回信说，赶集那天，他俩一道来。'],[2,'您叫我只画雨滴的那张笺，又寄回来了。收笺的人添了把伞，约故人赶集那天来树下碰头。']],
+ [[3,'您让我另煎一片锅巴。嘿，那老两口各端一碗，还要比一比谁那片大。'],[3,'照您说的，两碗饭底各藏一片锅巴。老两口吃着吃着，都往对方碗里夹，还当只有自己有呢。']]
+]
+function sceneLines(n,path,members,tea){
+ const lines=chapters[n].lines.slice()
+ if(n===2)lines.unshift(path[1]?'墙上那两条小鱼下面，又多了一排名字。':'旧账纸记满了一面，阿禾叫你再翻一张给她。')
+ if(n===4){
+  lines.splice(1,0,tea===1?'谢婶端起小聚时喝过的嫩叶茶，先润了润嗓子。':tea===0?'谢婶一进门就认出了小聚那天的桂花茶。她喝了半盏才开口。':'谢婶先讨了半盏茶，润了润嗓子。')
+  lines.splice(4,0,path[3]?['外婆的回信','还有，那把破壶你怎么还用着？壶嘴冲外，别又浇一裤腿。']:['外婆的回信','图上那张高凳瞧着有点儿歪。看看左边那条腿，布松了就缠紧些。'])
+ }
+ if(n===6){
+  const choices={}
+  ;['a','x','l','d'].forEach((key,i)=>{choices[key]=recollections[i][members[i].history[1]||0]})
+  return lines.map(line=>typeof line==='string'&&Object.hasOwn(choices,line)?choices[line]:line)
+ }
+ if(n===7)lines.splice(5,0,path[3]?'外婆进门先找那把破壶，拎起来冲院里倒了一道水。“嗯，这回没漏。”':'外婆拿杖尖推了推高凳。左边那条腿缠着新布，纹丝没动。')
+ return lines
+}
+if(typeof module!=='undefined')module.exports={chapters,errands,recollections,sceneLines}
+;
+const chapterNumbers=['一','二','三','四','五','六','七','八']
+function riverGoal(){
+ const n=voyage(s).length
+ if(!saving)return ['未能存档','请导出备份','settings']
+ if(n===chapters.length)return ['青溪渡','陪外婆喝茶','crossing']
+ return ['主线 · '+chapterNumbers[n],(tasks(s).length?'':'新 · ')+chapters[n].title,'crossing']
+}
+function conversation(lines){
+ return '<div class="script">'+lines.map(line=>{
+  if(typeof line==='string')return '<p>'+esc(line)+'</p>'
+  const [speaker,words]=line,f=folks[speaker]
+  return `<div class="saying ${speaker==='你'?'mine':''}">${f?face(speaker):''}<div><b style="color:${f?.color||'#8b441f'}">${f?.name||speaker}</b><div>${esc(words)}</div></div></div>`
+ }).join('')+'</div>'
+}
+// A small woodcut of the landing. The steps, lamps and ferry follow the live yard.
+function landing(n){
+ const light=s.stores.slice(1).map((p,i)=>`<g transform="translate(${16+i*17} 13)"><path fill="#563634" d="M0 0h13v1H0zM6 0h1v8H6z"/><path fill="${p.open?'#fa763d':'#8d7060'}" d="M4 1h5v1h1v4H9v1H4V6H3V2h1Z"/><path fill="${p.open?'#ffdf82':'#ba9972'}" d="M5 2h3v4H5z"/></g>`).join('')
+ return `<div class="riverHead"><svg viewBox="0 0 168 42" shape-rendering="crispEdges" aria-hidden="true">
+ <rect width="168" height="42" fill="#efb77f"/><path fill="#ffedaa" d="M125 4h9v2h2v8h-2v2h-9v-2h-2V6h2z"/>
+ <path fill="#b98a67" d="M0 27V9h8V6h9v4h10v4h8v3h12v-5h9v3h32v2h23v-4h9v5h22v-7h8V8h6V5h12v22z"/>
+ <path fill="#446969" d="M0 27V16h18v4h43v-3h16v3h16v3h27v-3h19v-3h8v-3h9v-4h12v17z"/>
+ <path fill="#286465" d="M0 27h168v15H0z"/><path fill="#90b3a0" d="M89 27h79v1H89zm-1 6h25v1H88zm-34 6h34v1H54zm78-8h28v1h-28zm-24 6h53v1h-53z"/>
+ <path fill="#673e33" d="M0 9h12V6h2v19h65v-4h4v4h8v3H57v7H53v-7H14v6h-4v-6H0z"/>
+ <path fill="#d99859" d="M0 24h92v2H0z"/>
+ ${n>=3?'<path fill="#c69e72" d="M63 26h14v3h4v3h5v3H68v-3h-5z"/><path fill="#745148" d="M63 28h14v1H63zm4 3h14v1H67zm1 3h18v1H68z"/>':''}
+ ${light}
+ ${n>=6?'<g class="returnBoat"><path fill="#392932" d="M99 30h6v2h34v-2h9v2h-3v2h-4v2h-36v-2h-4v-2h-2zm14-11h2v13h-2zm20 0h2v13h-2z"/><path fill="#9b4630" d="M108 22h30v-2h-3v-2h-4v-1h-16v1h-4v2h-3z"/><path fill="#ffcd72" d="M112 20h23v1h-23zm5 3h4v7h-4zm9 0h4v7h-4zm-19 9h30v1h-30z"/></g>':''}
+ </svg></div>`
+}
+function wayHome(){
+ const n=voyage(s).length
+ return `<div class="acts">${goBtn(n<8?'回主线 · '+chapters[n].title:'回渡口坐坐','crossing')}${button('翻看往事','memories')}</div>`
+}
+function nextChapterLink(){
+ const n=voyage(s).length
+ return !guiding&&n>0&&n<8&&!tasks(s).length?acts(goBtn('主线 · '+chapters[n].title,'chapter:'+n)):''
+}
+function quay(){
+ const n=voyage(s).length
+ const hooks=[
+ '', '给头一桌上了茶，先问问阿禾。她认得河上跑船的人。','船得有客人才肯停。让两边的熟客都来坐坐，先做成一桩街上的生意。','石阶铺好了。赶集的人想知道，带孩子来能吃上什么，从码头怎么走到棋桌边。','备好热饭和街图，办场小聚，听听四个伙计各自发愁的事。','谢婶在等消息。花要怎么带，酒坛搁哪儿？各接一单，拿货到船边试试。','你去镇上接外婆，得有人撑得住这半天。带四人各做满五单，聊过心事，再把钥匙交给他们。想自己接单也行。',
+ '赶集船要开了。'
+ ]
+ const todo=tasks(s)
+ if(n<8&&!todo.length)return go('chapter',n)
+ const booths=s.stores.slice(1).filter(p=>p.open).length
+ const reach=n>=6?'赶集船有了往返的时辰':n>=3?'两级石阶已经铺好':'大船暂靠上游'
+ const errandsList=todo.map(([text,link])=>button(text+' ›',link)).join('')
+ const current=n===8?`<h3>今天谁来斟茶</h3>${conversation([['外婆','热水有，凳子也有。你还杵在那儿做什么？过来坐。'],[0,s.sky===1?'外头的雨一时停不了，您坐里头。我把窗推开一道缝，听得清。':'水刚开。我替您斟七分，剩下的您慢慢添。']])}${acts(goBtn('坐下看雨，听溪水','rainTea'),button('去街上走走','visitStreet'))}`:
+ `<h3>第${chapterNumbers[n]}回　${chapters[n].title}</h3><p>${hooks[n]}</p><div class="toDo">${errandsList}</div>`
+ dialog('青溪渡 · 主线',landing(n)+`<div class="riverPlace">${reach}　·　街铺 ${booths}/6</div>`+current+
+ acts(button('翻看往事','memories'),button('逛街铺','shops'),button('回茶摊','tea'))+(s.paused?acts(goBtn('全院重新开张','pause')):''),'')
+}
+function readChapter(n){
+ const path=voyage(s),now=path.length,review=n<now,c=chapters[n]
+ if(!c||n>now||!review&&tasks(s).length)return go('crossing')
+ clearTimeout(toastTimer);$('toast').className=''
+ const details=conversation(sceneLines(n,path,s.members,s.feastTea))
+ const choose=c.actions.map((label,i)=>button(label,'resolve:'+n+':'+i,i?'':'go'))
+ dialog(review?'往事 · 第'+chapterNumbers[n]+'回':'青溪渡 · 第'+chapterNumbers[n]+'回',landing(n)+`<div class="riverPlace">${c.where}　·　往下读 ↓</div><h3>${c.title}</h3>`+details+
+ (review?note('当时你选了「'+c.actions[path[n]]+'」')+`<p>${c.after[path[n]]}</p>`+wayHome():acts(...choose)+(n?acts(button('晚点再来','close'),button('翻看往事','memories')):'')),review?'memories':'')
+}
+function resolveChapter(n,c){
+ if(view!=='chapter'||n!==arg||!moveStory(s,n,c))return
+ if(n===0){s.tutorial='active';save();return startGuide()}
+ log(s,'青溪渡 · '+chapters[n].title,0)
+ if(n===7)s.sky=2
+ change('aftermath',n)
+}
+function shopClue(k){
+ const f=sponsor[k],fee=places[k][4],gap=Math.max(5,s.lastOpen+3)-s.seats
+ const hints=[]
+ if(voyage(s).length<shopChapter[k])hints.push(['主线读完第'+chapterNumbers[shopChapter[k]-1]+'回','crossing'])
+ if(!s.members[f].stage)hints.push(['请'+folks[f].name+'入伙',enter(s)[f]?'story:'+f:'team'])
+ if(gap>0)hints.push(['再接 '+gap+' 席茶','tea'])
+ if(k<=2&&s.visited[2-k]<2)hints.push(['挂「'+builds[2-k][4]+'」给熟客留两次桌',has(s,2-k)?'tea':'build'])
+ if(k===3&&!s.shopSales||k===6&&!s.soldDrink){
+  const wine=k===6
+  const d=s.dishes.find(d=>!d.tea&&!!d.drink===wine&&d.num>0)
+  if(d)hints.push([d.on||d.trial?'到小菜牌点「请他来」，再接一席'+(d.on?'卖出'+d.name:'试味，尝过再挂牌'):'在小菜牌请客试味，挂上菜牌，再留桌卖出'+d.name,'goods'])
+  else if(!has(s,4))hints.push(['先修灶房','build'])
+  else if(!skill(s,wine?12:5))hints.push(['挂早市茶留桌，'+(wine?'第八席学酿酒':'第一席学煮饭'),'tea'])
+  else hints.push(wine?['酿一坛酒，过两席开坛，试味后挂牌卖出一壶','wine']:['自己做份饭，试味后挂牌卖出一份','cook:5'])
+ }
+ if(k===4&&!s.paintings.some(a=>a.seen)){
+  if(s.paintings.length)hints.push(['挂一幅作品，请喜欢它的客人来问价，无需卖出','gallery'])
+  else if(!has(s,5))hints.push(['修书屋，挂书会茶留桌','build'])
+  else hints.push(skill(s,6)?['写一幅字，题签后挂在院里，请熟客来看','draw:6']:['挂书会茶留桌学写字','tea'])
+ }
+ if(k>=5&&!s.party)hints.push(['办一场开院小聚','party'])
+ if(k===5&&!s.garden)hints.push(!has(s,3)?['修花圃','build']:skill(s,4)?['在窗下种一盆花','flower']:['挂花市茶留桌','tea'])
+ if(s.coins<fee)hints.push(['开铺还差 '+(fee-s.coins)+' 文，去接客','tea'])
+ return hints
+}
+function shopOffer(k){
+ const p=s.stores[k],e=errands[k],fee=places[k][4]
+ if(p.open)return `<p>${p.orders?'开张那天，'+e.first:'街坊在等头一单。'}</p>`+button('开店缘由 · '+e.title,'petition:'+k,'mini')
+ const hints=shopClue(k)
+ if(hints.length)return note('开张要 '+fee+' 文，还有这几件事。')+`<div class="toDo">${hints.map(([t,l])=>button(t+' ›',l)).join('')}</div>`
+ return `<h3>${e.title}</h3>`+conversation(e.lines)+acts(goBtn('花 '+fee+' 文开张','buy:'+k),button('再想想','shops'))
+}
+Object.assign(panels,{
+ crossing:quay,chapter:readChapter,
+ aftermath(n){
+  const p=voyage(s)
+  dialog(n===7?'青溪渡 · 船回来了':'青溪渡 · '+chapterNumbers[n],landing(n+1)+`<h3>${chapters[n].title}</h3><p>${chapters[n].after[p[n]]}</p>`+
+  (n===7?note('主线已完。茶摊照旧开，店里的事照旧由你安排。想回来坐坐，点左上角的「青溪渡」。'):'')+wayHome()+acts(button('回小院','home')))
+ },
+ petition(k){
+  if(!s.stores[k]?.open||!k)return go('shops')
+  const e=errands[k]
+  dialog(places[k][0],`<h3>${e.title}</h3>`+conversation(e.lines)+(s.stores[k].orders?note(e.first):'')+acts(button('进店','shop:'+k),button('翻看往事','memories')),'memories')
+ },
+ memories(){
+  const path=voyage(s)
+  const list=path.map((c,i)=>button(chapterNumbers[i]+'　'+chapters[i].title,'chapter:'+i)).join('')
+  const shops=errands.map((e,k)=>k&&s.stores[k].open?button(places[k][0]+' · '+e.title,'petition:'+k):'').join('')
+  dialog('青溪渡 · 往事',note('翻看时不改当初的选择，也不会再付钱。')+`<h4>赶集船</h4><div class="toDo">${list}</div><h4>街坊的托付</h4><div class="toDo">${shops||'有铺子开张，就把来龙去脉记在这里。'}</div><h4>一起开店的人</h4>`+acts(...s.members.map((m,i)=>m.stage?button(folks[i].name,'person:'+i):''),button('回主线','crossing')),'crossing')
+ }
+})
 ;
 function music(){
  let w=$('water');w.volume=.6
@@ -1877,11 +2226,18 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'resolve':return resolveChapter(i,j)
+ case 'visitStreet':s.street=true;return change()
+ case 'rainTea':if(voyage(s).length===8){
+  s.street=false;s.sky=1;s.options.sound=true;change();music()
+  document.body.classList.add('hidden','atTea')
+  alertMsg('阿禾递过来一盏热茶。点「显示界面」就能回来。')
+ }return
  case 'practice':return startGuide(true)
  case 'close':return go()
  case 'home':s.street=false;return change()
  case 'street':s.street=!s.street;return change()
- case 'hide':go();document.body.classList.toggle('hidden');return
+ case 'hide':go();document.body.classList.remove('atTea');document.body.classList.toggle('hidden');return
  case 'sky':s.sky=(s.sky+1)%3;return change()
  case 'motion':s.options.motion=!s.options.motion;return sync()
  case 'sound':s.options.sound=!s.options.sound;music();return sync()
@@ -1918,7 +2274,7 @@ function click(action,i,j,b){
  case 'sign':if(has(s,i)){s.sign=i;s.scatter=false;change('tea');alertMsg('已挂「'+builds[i][4]+'」，给熟客留桌。')}return
  case 'buildit':if(build(s,i)){if(guiding)return change();change('tea');alertMsg('修好'+builds[i][0]+'，接一席就能见熟客。')}return
  case 'buy':if(openShop(s,i)){s.street=true;change('shop',i);alertMsg(places[i][0]+'开门了。')}return
- case 'feast':if(!partyLock(s)){s.party=true;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
+ case 'feast':if(!partyLock(s)){s.party=true;s.feastTea=i;log(s,'满院灯火，共饮'+(i?'嫩叶茶':'桂花茶'),0);s.sky=2;change('party');alertMsg('客人送来一块手写的匾，写着「闲来小院」。')}return
  case 'copy':navigator.clipboard?.writeText('1126911018').then(()=>alertMsg('已复制群号')).catch(()=>alertMsg('长按群号可以复制'));return
  case 'export':{
  const url=URL.createObjectURL(new Blob([JSON.stringify(s)],{type:'application/json'}))
@@ -1927,7 +2283,7 @@ function click(action,i,j,b){
  case 'replace':if(!valid(deferred))return; s=deferred;deferred=null;saving=true;tmp={};change();restoreGuide();music();return alertMsg('存档已导入')
  case 'reset':if(view!=='clear')return
  s=fresh();tmp={};deferred=null;try{localStorage.removeItem(KEY);ownSnapshot=null;saving=true}catch{saving=false}
- go();startGuide();music();return
+ go('chapter',0);music();return
  default:if(Object.hasOwn(panels,action)||Object.hasOwn(rests,action))return go(action,i)
  hobby(action,i,j,b)
  }
@@ -1938,7 +2294,7 @@ document.addEventListener('click',e=>{
  let [act,i,j]=button.dataset.do.split(':');click(act,Number(i)||0,Number(j)||0,button)
 })
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden')}
+ if(e.key==='Escape'){if(view)go();else document.body.classList.remove('hidden','atTea')}
  if(e.key==='Tab'&&view){
  let list=$('paper').querySelectorAll('button:enabled,input')
  if(!list.length)return
@@ -2011,7 +2367,7 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!lesson&&!['clear','load','ask','settings','classes'].includes(view)){
+ if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)

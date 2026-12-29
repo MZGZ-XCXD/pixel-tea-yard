@@ -11,7 +11,7 @@ function resumePoint(a){
  return ''
 }
 function openingLine(a){
- if(!a.seats)return ['welcome',0,'东家，我叫阿禾，跟娘在渡口摆过茶摊。那两位刚放下扁担，咱们招呼他们坐吧。','order:0']
+ if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您招呼那两位，我去舀水。','order:0']
  if(!a.built.length)return ['yard',3,'我去擦桌子。您瞧瞧底下的「营造」，这十六文正好够修一处。','build']
  return ['rest',4,`${a.sign===1?'木台修好啦，再接一桌就能见到船夫':'茶棚搭好啦，再接一桌就能见到棋友'}。忙了半天，您也歇歇。点开「闲趣」吧。`,'arts']
 }
@@ -44,7 +44,7 @@ function guideStep(){
  switch(view){
  case 'order':return teaLesson(hand)
  case 'result':return ['paid',2,'两位客官一共给了十六文，我数过了。东家，能不能借一步，跟您聊两句？','story:0']
- case 'story':return ['invite',2,'刚才那位进门就揉膝盖，我给他换了张高凳。往后要是缺人搭手，您看我成吗？','reply:0:0','reply:0:1']
+ case 'story':return ['invite',2,'刚才那位进门就揉膝盖，我给他换了张高凳。这凳子腿上的布，还是您外婆缠的。往后要是缺人搭手，您看我成吗？','reply:0:0','reply:0:1']
  case 'reply':return ['join',2,`${folks[0].replies[s.members[0].history[0]]}东家，点「安排去处」，让我知道该去哪儿帮忙。`,'person:0']
  case 'person':return ['dispatch',2,'我记茶客的口味最拿手。把我派到茶摊，每桌能多收三文。','ask:0:0']
  case 'ask':return ['confirm',2,'您确认了我就去茶摊。先带我接两桌，回头咱们再聊聊。','move:0']
@@ -67,7 +67,8 @@ function startGuide(practice=false){
  go(resumePoint(s)||'')
 }
 function restoreGuide(){
- if((saving&&ownSnapshot===null)||resumePoint(s)!==null)startGuide()
+ if(saving&&voyage(s).length===0)return go('chapter',0)
+ if(resumePoint(s)!==null)startGuide()
 }
 function endGuide(skip=true,brew=false){
  if(lesson)return closeLesson()
