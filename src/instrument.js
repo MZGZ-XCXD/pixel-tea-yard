@@ -1,9 +1,16 @@
 
 function stringAt(y){return Math.max(0,Math.min(6,Math.round((y-63)/17)))}
+function touchString(w,i){
+ w.keys??=new Set()
+ if(!w.keys.has(i)&&w.keys.size===3)rememberVisitor(1)
+ w.keys.add(i)
+ w.notes[i]=w.age
+}
 function strikeString(i,x=200){
  if(view!=='qin')return
  const w=tmp.scene
- w.lit=i;w.notes[i]=w.age;w.version++;w.hit=x
+ touchString(w,i)
+ w.lit=i;w.version++;w.hit=x
  const names=['一','二','三','四','五','六','七']
  $('resonance').textContent='第'+names[i]+'弦'
  const audio=$('qin')
@@ -20,6 +27,11 @@ function wireInstrument(){
   const b=area.getBoundingClientRect()
   const i=stringAt((e.clientY-b.top)*225/b.height)
   if(i!==drag){
+   // A fast swipe may span several strings between two pointer events.
+   if(drag!==null){
+    const direction=Math.sign(i-drag)
+    for(let j=drag+direction;j!==i;j+=direction)touchString(tmp.scene,j)
+   }
    drag=i;strikeString(i,Math.max(46,Math.min(351,(e.clientX-b.left)*400/b.width)))
   }
  }

@@ -58,9 +58,9 @@ function openTable(m,back){
  const effect=$(tea?'pour':'wok')
  if(s.options.sound&&!m.cold)effect.preload='auto'
  const title=m.personal?(tea?'檐下品茶':m.name):(tea?'青溪茶摊':'灶边饭铺')+' · '+(s.stores[k].orders+1)+(tea?'席':'单')
- const line=m.ticket?m.line:tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
+ const line=m.fishKind!=null?'按住勺子，沿鱼身四周划，把六处'+['姜丝拌进汤里','葱油淋匀','酱汁浇匀'][m.recipe]+'。装盘才用掉一尾鱼。':m.ticket?m.line:tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
- const action=tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
+ const action=m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
  const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
  dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
@@ -152,9 +152,9 @@ function showTable(m){
   else tip=m.personal?'拖壶对准杯口，松手停。斟过三分就能尝。':ready?'还差一点。添到金线就合适了，也可以先上茶。':`拖壶对准${m.cups.length>1?'各杯':'杯口'}，到金线松手。也能按住杯子斟。`
  }else{
   const n=mixed(m)
-  phase=(m.cold?'拌匀':'翻拌')+' '+n+'/6'
+  phase=(m.fishKind!=null?'浇汁':m.cold?'拌匀':'翻拌')+' '+n+'/6'
   ready=n>=(m.personal?6:4)
-  tip=n===6?(m.cold?'味道拌匀了。':'锅里的香气飘到门外了。'):(ready?'能上菜了。把锅边几处也拌匀，口感会更好。':'按住拖动铲子，沿亮圈来回划，把六处都拌匀。')
+  tip=m.fishKind!=null?(n===6?'好了！松手就能装盘。':'沿亮圈划，把没浇到的地方补齐。'):n===6?(m.cold?'味道拌匀了。':'锅里的香气飘到门外了。'):(ready?'能上菜了。把锅边几处也拌匀，口感会更好。':'按住拖动铲子，沿亮圈来回划，把六处都拌匀。')
  }
  if($('phase').textContent!==phase)$('phase').textContent=phase
  if($('tip').textContent!==tip)$('tip').textContent=tip
@@ -196,6 +196,12 @@ function handAction(action){
   return finishOrder(0,good,report)
  }
  if(mixed(m)<(m.personal?6:4))return
+ if(m.fishKind!=null){
+  const i=market.cook(s,m.fishKind,m.recipe)
+  if(i<0)return go('creel')
+  if(lesson)lesson.dish=i
+  change('goods');alertMsg(m.name+'装好盘了。');return
+ }
  if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
  if(m.ticket){
   const o=m.ticket;o.stirred=mixed(m)===6

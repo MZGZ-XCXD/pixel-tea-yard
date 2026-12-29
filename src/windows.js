@@ -5,6 +5,7 @@ function playScene(dt=0){
   if(tmp.still&&dt)return
   const before=tmp.phase
   tmp.phase+=dt
+  if(before<24&&tmp.phase>=24)rememberVisitor(0)
   if(!moving&&dt&&Math.floor(tmp.phase/4)===Math.floor(before/4))return
   return tai()
  }
@@ -16,7 +17,10 @@ function playScene(dt=0){
   const plant=s.garden,stage=plant?Math.max(0,Math.min(2,s.seats-plant.seat)):-1
   if(w.stage!==stage){
    w.version++;w.stage=stage;w.age=0;w.water=-5
-   $('sprout').textContent=plant?['桃花','葵花','郁金香'][plant.type]+['冒了芽。再接两席茶，就能见花。','结花苞了。再接一席茶就开。','开了。想看多久都行，改种会换掉这一盆。'][stage]:'挑一包种子，过两席再来看花。花不会枯。'
+   $('cutBox').hidden=stage!==2
+   $('cutBox').classList.toggle('ready',stage===2)
+   if(dt&&stage===2&&!guiding&&lessonDue(25)){detectLesson();guideSync(true)}
+   $('sprout').textContent=plant?['桃花','葵花','郁金香'][plant.type]+['冒了芽。再接两席茶，就能见花。','结花苞了。再接一席茶就开。','开了。剪一枝送去花铺，两席茶后还会开。改种会换掉这一盆。'][stage]:'挑一包种子，过两席再来看花。花不会枯。'
   }
  }
  if(!moving&&dt&&w.last===w.version)return

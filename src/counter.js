@@ -75,6 +75,7 @@ function openTicket(k){
  }
  dialog(k?places[k][0]:'青溪茶摊',`<section id="bench">
  <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><span class="leafLinks"><button data-do="query">聊两句</button><button data-do="peek">翻街坊簿</button></span></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
+ ${sideOrder(k)}
  <div id="asked" hidden></div>
  <div id="craft"></div>
  </section>

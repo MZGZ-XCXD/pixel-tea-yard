@@ -16,6 +16,7 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'keepFish':case 'letGo':case 'recipeFish':case 'cutStem':case 'keepBloom':case 'sendStock':case 'recall':return marketClick(action,i,j)
  case 'peek':return lookUp()
  case 'chat':return hearChat(i)
  case 'visit':return invite(i,j)
@@ -142,10 +143,12 @@ function tick(now){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='wine'&&s.brewing&&s.seats!==oldSeats&&oldSeats<s.brewing.seat+2)go('wine',0,true)
- if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)
- if(['tea','shop','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
+ if(view==='arts'&&events.some(e=>e.learned>=0||e.extra.money))go(view,arg,true)
+ if(['tea','shop','rack','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
+ const sold=events.find(e=>e.extra.sale)
+ if(sold)alertMsg('掌柜卖了'+sold.extra.sale.name+'，另收 '+sold.extra.sale.price+' 文。')
  const unlocked=events.find(e=>e.learned>=0)
- if(!view)alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
+ if(!view&&(!sold||unlocked))alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
  }
  s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
  }

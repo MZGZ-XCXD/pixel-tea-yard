@@ -209,8 +209,13 @@ function drawTable(m){
   oval(160,92,114,83,'#291c19');oval(160,90,112,80,cold?'#fffdcf':'#85888b')
   oval(160,91,109,78,cold?'#88b4a1':'#333340');oval(160,92,105,75,cold?'#deeace':'#262327')
   oval(160,95,96,68,cold?'#fef1c9':'#433638')
-  const foodColors=m.i===9||m.i===11?['#407e48','#d7eda0','#93c14d']:m.i===10?['#a54422','#d87724','#ffca75']:['#d7892c','#ffca50','#fff3b5']
-  for(let i=0;i<154;i++){
+  if(m.fishKind!=null){
+   oval(160,92,97,68,['#d4b070','#7b872d','#973c23'][m.recipe])
+   oval(160,92,90,62,['#f1d893','#a3ac39','#c95528'][m.recipe])
+   for(let i=0;i<52;i++)box(160+Math.sin(i*7)*84,92+Math.cos(i*5)*36,3,2,'#ffe7ab')
+  }
+  const foodColors=m.fishKind!=null?[['#dd963e','#ffdc7a','#fff0b0'],['#397539','#8dd642','#fff19b'],['#af4128','#f88a3e','#ffcd55']][m.recipe]:m.i===9||m.i===11?['#407e48','#d7eda0','#93c14d']:m.i===10?['#a54422','#d87724','#ffca75']:['#d7892c','#ffca50','#fff3b5']
+  if(m.fishKind==null)for(let i=0;i<154;i++){
    let a=i*2.4,r=Math.sqrt(i/154)
    box(160+Math.cos(a)*89*r,94+Math.sin(a)*62*r,3,2,foodColors[i%3])
   }
@@ -222,7 +227,19 @@ function drawTable(m){
      box(x+Math.cos(u)*26-1,y+Math.sin(u)*22-1,3,3,j<36*a.mix?'#71e399':'#ffdb69')
     }
    }
-   for(let i=0;i<60;i++){
+   if(m.fishKind!=null){
+    const count=Math.ceil(13*(1-a.mix))
+    for(let n=0;n<count;n++){
+     const u=n*2.4+k,r=3+n*.95
+     const sx=x+Math.sin(u)*r+a.dx*.6,sy=y+Math.cos(u)*r+a.dy*.6
+     if(m.recipe===2){oval(sx,sy,5,4,'#742412');oval(sx-1,sy-1,4,3,'#ad321b');box(sx-2,sy-3,3,1,'#ffbe56')}
+     else{
+      const ex=sx+Math.cos(n)*9,ey=sy+Math.sin(n)*6
+      stroke(sx,sy,ex,ey,4,m.recipe?'#305131':'#874521')
+      stroke(sx,sy-1,ex,ey-1,2,foodColors[1]);box(ex,ey-2,2,1,foodColors[2])
+     }
+    }
+   }else for(let i=0;i<60;i++){
     let r=Math.sqrt(1-i/60),v=i*2.4+a.mix*2
     const q=done?0:1-a.mix
     let dx=x+(r*19+8*a.mix)*Math.sin(v)+a.dx*q
@@ -239,6 +256,17 @@ function drawTable(m){
     stroke(x-4,y-1,x-1,y+2,2,white);stroke(x-1,y+2,x+4,y-4,2,white)
    }
   })
+  if(m.fishKind!=null){
+   const x=166+Math.sin(t*2)*1.7
+   oval(x,98,39,13,'#502e2073')
+   littleFish(inkTools(m.layer),m.fishKind,x,92,0,1.72,-.04,1)
+   for(let j=0;j<mixed(m);j++){
+    const u=x-17+j*5
+    stroke(u-1,101,u+5,83,3,foodColors[0])
+    stroke(u,99,u+5,83,1,foodColors[2])
+    box(u-1,82+j%3*5,6,3,'#46732c')
+   }
+  }
   if(!cold&&animated())for(let i=0;i<17;i++){
    const a=i*2.4+Math.sin(i+t)*.06,f=(i*.37+t*.98)%1
    const x=160+Math.cos(a)*96,y=89+Math.sin(a)*68

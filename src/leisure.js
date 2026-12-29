@@ -28,7 +28,7 @@ function replyMove(list){
 }
 const rests={
  arts(){
- dialog('忙里偷闲',note('修好场地，挂上招牌，给熟客留桌。灶房和书屋从第三次留桌起，每次再学一门。')+`<div class="choices">${s.known.slice().sort((a,b)=>a-b).map(i=>button(artIcon(i)+artNames[i]+(lessonDue(i)?`<small>${folks[mentorFor(i)].name}来教</small>`:''),hobbyPath[i])).join('')}</div>`+(s.known.length?'':'<p>檐下还有热水。招呼第一桌，留一杯茶给自己。</p>')+acts(goBtn('去接一桌','tea'),button('小菜牌','goods'),button('画匣','gallery'),button('师友传习','classes'),button('看风景','hide')),'',true)
+ dialog('忙里偷闲',note('修好场地，挂上招牌，给熟客留桌。灶房和书屋从第三次留桌起，每次再学一门。')+`<div class="choices">${s.known.slice().sort((a,b)=>a-b).map(i=>button(artIcon(i)+artNames[i]+(lessonDue(i)?`<small>${folks[mentorFor(i)].name}来教</small>`:''),hobbyPath[i])).join('')}</div>`+(s.known.length?'':'<p>檐下还有热水。招呼第一桌，留一杯茶给自己。</p>')+('<div class="extraTrip">'+acts(skill(s,2)?button('鱼篓 · '+basketCount()+' 尾','creel'):'',skill(s,4)?button('花架','rack:5'):'',...[3,4,6].filter(k=>s.stores[k].open).map(k=>button(shopWords[k]+'出品','rack:'+k)))+'</div>')+acts(goBtn('去接一桌','tea'),button('小菜牌','goods'),button('画匣','gallery'),button('师友传习','classes'),button('看风景','hide')),'',true)
  },
  brew(){openTable(teaRound(0,true),'arts')},
  cookGame(i){startDish(i,tmp.recipe)},
@@ -47,24 +47,24 @@ const rests={
  let rows=s.dishes.map((d,i)=>{
  const who=guests[d.sign],target=builds[d.sign][4]
  let buy=has(s,d.sign)?goBtn(d.on?'取下菜牌':d.trial?'请他来':d.tasted?'挂到'+target:'请'+who+'尝尝',d.trial?'sign:'+d.sign:'offer:'+i,d.num===0):button('修'+builds[d.sign][0],'build')
- return `<div class="card"><div class="row">${icon(d.tea?0:d.drink?1:8)}<div class="grow"><h3>${esc(d.name)} × ${d.num}</h3>${who}喜欢 · 每份 ${d.price} 文 · 卖过 ${d.sold} 份</div></div>
- <p>${d.on?'正在卖给'+who:d.trial?'下次留桌试味':d.tasted?'客人尝过，可以挂牌':'还没尝过'} · ${has(s,d.sign)?target:'先修'+builds[d.sign][0]}</p>${acts(buy,d.on?button('请他来','sign:'+d.sign):'')}</div>`
+ return `<div class="card" id="dish${i}"><div class="row">${d.recipe!=null?sprite(1):icon(d.tea?0:d.drink?1:8)}<div class="grow"><h3>${esc(d.name)} × ${d.num}</h3>${who}喜欢 · 每份 ${d.price} 文${d.stock?' · 店里 '+d.stock:''} · 卖过 ${d.sold} 份</div></div>
+ <p>${d.on?'正在卖给'+who:d.trial?'下次留桌试味':d.tasted?'客人尝过，可以挂牌':'还没尝过'} · ${has(s,d.sign)?target:'先修'+builds[d.sign][0]}</p>${acts(shelfButtons(market.atShop(d),i,d.num,d.stock),buy,d.on?button('请他来','sign:'+d.sign):'')}</div>`
  }).join('')
- dialog('小菜牌 · 卖给熟客',note('先请客人尝一口，下一回再挂牌。每家招牌同时只卖一样。没挂牌就留在手里。')+(rows||'<p>先自己泡一杯茶，或去灶房做一碗饭吧。</p>')+acts(button('去做一份','arts'),button('接客','tea')))
+ dialog('小菜牌 · 卖给熟客',note('在茶摊卖，先请客人尝，下一回再挂牌。每块招牌只卖一样。铺子开张后，也能直接把饭菜或酒送去卖。')+(rows||'<p>先自己泡一杯茶，或去灶房做一碗饭吧。</p>')+acts(button('去做一份','arts'),button('接客','tea')))
  },
  chess(){
  const game=s.chess,v=win(game)
- dialog('树下 · 五子棋',`<div id="board">${boardArt(game)}</div><p>${v===1?'你赢了！老先生伸手要再来一盘。':v===2?'老先生赢了，笑着把棋盘转向你。':game.length>=81?'这一盘和了。':'你执黑，横竖斜连成五子就赢。可以随时封盘。'}</p>${acts(button('悔棋','undo','',!game.length),button('重开一盘','newChess'),goBtn('封盘回院','close'))}`,'arts')
+ dialog('树下 · 五子棋',`<div id="board">${boardArt(game)}</div><p>${v===1?'你赢了！老先生伸手要再来一盘。':v===2?'老先生赢了，笑着把棋盘转向你。':game.length>=81?'这一盘和了。':'你执黑，横竖斜连成五子就赢。下完一局就能留棋谱，输赢都算。'}</p><p class="extraTrip">${guestsWaiting(2)||'棋谱能让棋铺下一单多收 8 文，一次留一张。'}</p>${acts(button('悔棋','undo','',!game.length),button('重开一盘','newChess'),goBtn('封盘回院','close'))}`,'arts')
  },
  fish:fishPanel,
  tai(){
  tmp.phase=0;tmp.still=false
- dialog('石坪 · 二十四秒云手',sceneBox('tai','terrace','跟着画面同侧的手走，慢慢换边')+`<div class="poseLine"><b id="pose"></b><span id="poseClock"></span></div><div class="poseBar"><i id="posture"></i></div><p>跟着画面同侧舒展。随时能停，不用开摄像头。</p>${acts(goBtn('停在这儿','still'),button('收势回院','close'))}`,'arts')
+ dialog('石坪 · 二十四秒云手',sceneBox('tai','terrace','跟着画面同侧的手走，慢慢换边')+`<div class="poseLine"><b id="pose"></b><span id="poseClock"></span></div><div class="poseBar"><i id="posture"></i></div><p>跟着画面同侧舒展。随时能停，不用开摄像头。练完一轮，晨练师傅会来喝茶，下一席多收 5 文。</p>${acts(goBtn('停在这儿','still'),button('收势回院','close'))}`,'arts')
  tai()
  },
  flower(){
  const g=s.garden
- dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):''), 'arts')
+ dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p><div id="cutBox" hidden>${acts(goBtn('剪一枝','cutStem'),button('留着赏花','keepBloom'))}</div>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):'')+`<div class="extraTrip">${button('查看花架','rack:5')}</div>`, 'arts')
  enterScene()
  }
 }
@@ -79,11 +79,11 @@ Object.assign(rests,{
  $('verse').oninput=versePreview;versePreview()
  },
  qin(){
- dialog('书屋 · 抚琴',`<button id="strings" class="vista studio" aria-label="在琴面滑过，或按数字键一到七拨弦" data-do="pluck"><canvas id="lute" width="400" height="225"></canvas></button><p>轻点一根弦，或用指尖从几根弦上拂过。<b id="resonance"></b></p>${acts(button('按弦止音','hush'))}`,'arts')
+ dialog('书屋 · 抚琴',`<button id="strings" class="vista studio" aria-label="在琴面滑过，或按数字键一到七拨弦" data-do="pluck"><canvas id="lute" width="400" height="225"></canvas></button><p>轻点一根弦，或用指尖从几根弦上拂过。<b id="resonance"></b></p><p class="extraTrip" id="musicGuests">拨过四根不同的弦，听琴的客人会续茶，下一席多收 5 文。</p>${acts(button('按弦止音','hush'))}`,'arts')
  enterScene();wireInstrument()
  },
  gallery(){
- dialog('画匣 · 廊下留影',note('挂一幅在院里。约喜欢它的客人来，对方会留下出价。原作只卖一次。')+s.paintings.map((a,i)=>`<div class="card"><div class="row"><img class="miniart" src="${a.pic}"><div><b>${esc(a.name)}</b><p>${a.sold?'原作已售，留影在此':a.seen?guests[a.sign]+' 愿出 24 文':a.hung?'挂在院里，等'+guests[a.sign]+'来':'收在画匣里'}</p></div></div>${a.sold?'':acts(button(a.hung?'摘下':'挂在院里','hang:'+i),a.seen?goBtn('看看出价','sale:'+i):a.hung?goBtn(has(s,a.sign)?'请'+guests[a.sign]+'来':'先修'+builds[a.sign][0],has(s,a.sign)?'sign:'+a.sign:'build'):'')}</div>`).join('')+(s.paintings.length?'':'<p>书屋开张后，可以把写好的字和小景挂在这里。</p>')+acts(button('回闲趣','arts')))
+ dialog('画匣 · 廊下留影',note('挂一幅在院里。约喜欢它的客人来，对方会留下出价。原作只卖一次。送去笺画铺会从院里摘下，卖出后只留画册。')+s.paintings.map((a,i)=>`<div class="card"><div class="row"><img class="miniart" src="${a.pic}"><div><b>${esc(a.name)}</b><p>${a.sold?'原作已售，留影在此':a.listed?'笺画铺在售 · 24 文':a.seen?guests[a.sign]+' 愿出 24 文':a.hung?'挂在院里，等'+guests[a.sign]+'来':'收在画匣里'}</p></div></div>${a.sold?'':a.listed?acts(shelfButtons(4,i,0,true)):acts(shelfButtons(4,i,1,false),button(a.hung?'摘下':'挂在院里','hang:'+i),a.seen?goBtn('看看出价','sale:'+i):a.hung?goBtn(has(s,a.sign)?'请'+guests[a.sign]+'来':'先修'+builds[a.sign][0],has(s,a.sign)?'sign:'+a.sign:'build'):'')}</div>`).join('')+(s.paintings.length?'':'<p>书屋开张后，可以把写好的字和小景挂在这里。</p>')+acts(button('回闲趣','arts')))
  },
  sale(i){
  let a=s.paintings[i]
@@ -105,9 +105,11 @@ function hobby(action,i,j,b){
  if(!d.tasted)d.trial=true;else d.on=true
  s.scatter=false;s.sign=d.sign;change('tea');alertMsg(d.trial?'下次留桌，先尝一口':'已经上牌，下次留桌就卖');return}
  case 'stone':{let g=s.chess;if(g.includes(i)||win(g)||g.length>=81)return
- const old=g.length;touchSound('stone');g.push(i);if(!win(g)&&g.length<81)g.push(replyMove(g));if(win(g)===1)s.wins++;tmp.stones=g.length-old;return sync()}
+ const old=g.length;touchSound('stone');g.push(i);if(!win(g)&&g.length<81)g.push(replyMove(g));if(win(g)===1)s.wins++
+ if((win(g)||g.length===81)&&!s.notedGame){s.notedGame=true;rememberVisitor(3)}
+ tmp.stones=g.length-old;return sync()}
  case 'undo':s.chess.splice(-((s.chess.length%2)||2));return sync()
- case 'newChess':s.chess=[];return sync()
+ case 'newChess':delete s.notedGame;s.chess=[];return sync()
  case 'cast':return castLine(i?spot(174,94):spot(280,149))
  case 'catch':return liftLine()
  case 'still':tmp.still=!tmp.still;b.textContent=tmp.still?'继续云手':'停在这儿';return
@@ -122,8 +124,8 @@ function hobby(action,i,j,b){
  case 'randomVerse':$('verse').value=['一壶春雨半溪云','桥头灯火等归人','满院落花茶未凉'][(tmp.verse=(tmp.verse||0)+1)%3];return versePreview()
  case 'write':{let t=$('verse').value.trim();if(!t)return
  versePreview();sealArt($('verseSheet'),t,5);return}
- case 'hang':{let a=s.paintings[i],hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
- case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
+ case 'hang':{let a=s.paintings[i];if(!a||a.listed||a.sold)return;let hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
+ case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold&&!a.listed){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
  case 'pluck':return strikeString(3)
  case 'hush':$('qin').pause();tmp.scene.notes.fill(-2);tmp.scene.lit=-1;tmp.scene.version++;$('resonance').textContent='';return playScene()
  }

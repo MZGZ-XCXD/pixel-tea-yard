@@ -1,0 +1,22 @@
+.goodsSprite{flex:0 0 auto;display:inline-block;width:112px;aspect-ratio:80/56;background:url(assets/harvest.png) 0 var(--track)/800% 600% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
+@keyframes stockFrame{to{background-position:114.285714% var(--track)}}
+.cargo{border:2px solid #ae7441;padding:12px 14px;border-radius:10px;margin:12px auto 5px;background:linear-gradient(115deg,#ffefbc,#fff7e5 65%);box-shadow:inset 0 -3px #d3934426,0 2px #c17b3433}
+.cargo~.card.row{display:flex;flex-wrap:wrap;margin-top:10px}
+.cargo .grow{min-width:0;overflow-wrap:anywhere}.cargo span{font-size:15px;line-height:1.45}.cargo .acts{margin-bottom:0}
+.sideOrder{margin:5px auto 7px;font-size:14px;color:#1c5f4d;font-weight:bold;overflow-wrap:anywhere}
+.studying .sideOrder{display:none}
+.tradeNote{background:#e2ecc5;border-left:4px solid #39815a;padding:8px 12px;font-weight:bold;color:#264e39}
+#castTools .acts .btn,#netTools .acts .btn{flex:1;padding-inline:5px}
+#castTools[hidden],#netTools[hidden],#cutBox[hidden]{display:none!important}
+#fishBox{white-space:nowrap}
+.haulLinks{display:flex;align-items:center;gap:12px;margin-top:14px;font-size:14px;color:#7c4b28}
+.haulLinks .btn{flex-shrink:0}
+.studying :is(.haulLinks,.extraTrip,#cutBox:not(.ready),.growingTips){display:none}
+.studying #paper:has(#netTools:not([hidden])) .riverInfo{display:none}
+.studying #paper:has(#cutBox.ready) #garden~.acts{display:none}
+#cutBox{background:#e6eac3;border-radius:8px;padding:1px 9px;margin:8px auto}
+@media(max-width:540px){
+ .cargo{padding:9px}.goodsSprite{width:82px}.cargo .row{gap:7px}.cargo span{font-size:14px}
+ #castTools .acts{gap:5px}#castTools .acts .btn{font-size:14px}
+ .riverInfo{flex-wrap:wrap;gap:4px;margin-top:10px}.riverInfo small{margin:0}.haulLinks{gap:8px;font-size:13px;margin-top:10px}
+}

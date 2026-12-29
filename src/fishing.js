@@ -34,7 +34,8 @@ function drawRiver(w,moving){
  ctx.clearRect(0,0,400,225)
  const t=moving?w.clock:0,age=w.age,phase=age%12.5
  const cast=tmp.cast,aim=w.aim,hook=tmp.bite
- const pull=moving?w.pull:-1,jumping=pull>=0&&pull<2.4
+ const held=s.harvest?.net>=0
+ const pull=moving?w.pull:held?1.05:-1,jumping=held||pull>=0&&pull<2.4
  const spotX=aim?.x??w.x,spotY=aim?.y??w.y
  const cream='#fffed5',foam='#c5ffe7',shadow='#083f42',edge='#492319'
  const blend=ctx.createLinearGradient(0,45,0,225)
@@ -186,6 +187,15 @@ function drawRiver(w,moving){
    if(f<.28)thread(px,py-jump,5)
    littleFish(g,w.kind,px,py-jump,pull*2,1.58+.46*sin(f*PI),dir*(f-.5)*2.45,dir)
    for(let j=0;j<6;j++)box(px-24*dir+sin(4*j)*19,py-jump*.83+12*cos(j*3.4+t*5),2,3,foam)
+  }else if(held){
+   const cy=py+2*sin(t*2)
+   line(px+32,cy+12,px+102,cy+83,9,edge);line(px+32,cy+12,px+102,cy+83,5,'#e59836')
+   oval(px,cy+3,52,22,edge);oval(px,cy,51,21,'#ffc963');oval(px,cy,47,18,'#1f6868')
+   ctx.save();ctx.beginPath();ctx.ellipse(px,cy,46,17,0,0,Math.PI*2);ctx.clip()
+   for(let j=-60;j<=60;j+=8)for(const dir of [-1,1])line(px+j,cy-20,px+j+dir*28,cy+20,1,'#bde8bf99')
+   ctx.restore()
+   littleFish(g,w.kind,px+dir*6,cy-7,t,1.78,.12*sin(t*5),dir)
+   if(moving)spray(px,py,(pull-1.05)*1.8,19)
   }else{
    ctx.globalAlpha=.54*(1-(pull-1.05)/1.35)
    littleFish(g,w.kind,px+dir*(pull-1.05)*70,py-(pull-1.05)*24,t,1.23,-dir*.35,dir,true)

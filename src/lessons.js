@@ -1,18 +1,22 @@
 
 // Each unlock has its own place in the save. The operating controls stay live under the spotlight.
 let lesson=null
-const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0]
-const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙']
+const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0,3,2]
+const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙','灶上有鱼','留着根']
 function mentorFor(n){return mentors[n]}
 function lessonName(n){
+ if(n>=24)return n===24?'烹鱼':'剪花'
  return n<16?artNames[n]:n===16?'开院小聚':n===23?'掌柜接班':places[n-16][0]
 }
 function lessonDue(n){
  const status=s.lessons?.[n]
+ if(n>=24&&!status)return true
  return status===LESSON.NEW||status===LESSON.LATER||
   (status===LESSON.AGING&&s.brewing&&s.brewing.seat+2<=s.seats)
 }
 function canStudy(n){
+ if(n===24)return skill(s,2)&&skill(s,5)
+ if(n===25)return skill(s,4)
  if(n<16)return skill(s,n)
  if(n===16)return s.party||!partyLock(s)
  if(n===23)return s.members.some(m=>m.stage===3)
@@ -29,6 +33,8 @@ function detectLesson(){
  else if(view==='party'&&!s.party&&!partyLock(s))n=16
  else if(view==='reply'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg)))n=23
  else if(view==='person'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg))&&!s.stores[job(s,arg)].auto)n=23
+ if(view==='fishPrep')n=24
+ if(view==='flower'&&s.garden&&s.seats-s.garden.seat>=2&&!lessonDue(4))n=25
  if(n>=0&&lessonDue(n)&&canStudy(n))beginLesson(n,false)
 }
 function beginLesson(n,practice){
@@ -83,7 +89,10 @@ function rehearseLesson(n){
  s.paused=false
  for(const p of s.stores)p.auto=false
  let target=hobbyPath[n]
+ if(n===2)market.bag(s).net=-1
  if(n===1)s.chess=[]
+ if(n===24){market.bag(s).fish[0]++;s.harvest.kept++;tmp.fishRecipe=0;target='fishPrep:0'}
+ if(n===25){s.garden={type:0,seat:0};s.seats=Math.max(2,s.seats);target='flower'}
  if(n===4)s.garden=null
  if(n===12)s.brewing=null
  if(n===16){s.party=false;target='party'}
@@ -98,7 +107,7 @@ function rehearseLesson(n){
  go(v,+i||0)
 }
 panels.classes=function(){
- const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23].filter(canStudy))
+ const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23,24,25].filter(canStudy))
  const rows=all.map(n=>{
   const teacher=n===23?s.members.findIndex(m=>m.stage===3):mentorFor(n)
   const line=lessonDue(n)?'待学':s.lessons?.[n]===LESSON.DONE?'已学':s.lessons?.[n]===LESSON.AGING?'等开坛':'练习'
@@ -131,6 +140,16 @@ function lastLine(text,...focus){return ['learned',2,text,...focus]}
 function planLesson(){
  const {n,action,who}=lesson
  if(view==='result'&&n<16)return ['invitation',0,invitation(n),hobbyPath[n]]
+ if(n===24){
+  if(view==='goods')return lastLine(s.stores[3].open?'饭铺的窗子开着呢。往那边递一份，下一单就能捎上。想留给茶客尝，也成。':'铺子还没开？先请米铺掌柜尝一口，回来挂牌，再给他留桌。卖出一份菜，咱就能去张罗开铺的事了。','@#dish'+lesson.dish)
+  if(hand.hold||mixed(hand)<6)return ['fishSpoon',1,'我跑船时，鱼刚离水就进锅了。拿勺绕着鱼划，把六个亮圈都浇到。没装盘就走，鱼给您留着。','@#table']
+  return ['fishPlate',1,'闻见香了吧？点「装盘」，这一尾就从篓里拿出来了。','deliver']
+ }
+ if(n===25){
+  if(lesson.watch)return lastLine('那我把窗开着。等风一过，花影就落在我纸上了。','@#garden')
+  if(view==='rack')return lastLine(s.stores[5].open?'剪下的花放在这儿。送一枝去花铺，客人下回就能捎走了。':'花铺没开，先养在水里。过两席茶，窗下那盆又能开。')
+  return ['cutFlower',1,'我想拿一枝去配花束。剪下来，留着根，过两席茶还能开。您要留着看，我就画一枝。','@#garden','cutStem','keepBloom']
+ }
  if(n>16)return businessLesson(n,who)
  if(n===16)return s.party?lastLine('桌子拼好了。往后给熟客留桌，每席多收四文。您也坐，今儿不用您跑堂。'):
   ['gather',0,'靠窗那张高凳还在。今儿把几桌熟客凑到一块吧。您挑壶茶，点了就开席。','feast:0','feast:1']
@@ -142,7 +161,7 @@ function planLesson(){
  }
  if(n===1){
   const g=s.chess
-  if(g.length>=lesson.stones+3||win(g)||g.length>=80)return lastLine('横、竖、斜，先连成五子就赢。悔棋会撤回一轮。您接着下吧，我把猫抱走。','@#board')
+  if(g.length>=lesson.stones+3||win(g)||g.length>=80)return lastLine('横、竖、斜，先连成五子就赢。悔棋会撤回一轮。下完了我替您抄张棋谱，拿到棋铺去。','@#board')
   if(g.length===lesson.stones){
    const first=[40,31,39,41,49,...Array.from({length:81},(_,i)=>i)].find(i=>!g.includes(i))
    return ['stoneOne',0,'瞧，猫爪把棋谱蹭花了。您执黑，先点亮着的格子。白子由老先生落。','stone:'+first]
@@ -151,6 +170,8 @@ function planLesson(){
   return ['stoneTwo',1,'看，他应了一手。紧挨着自己的黑子再落一颗，先连成一对。','stone:'+(free??Array.from({length:81},(_,i)=>i).find(i=>!g.includes(i)))]
  }
  if(n===2){
+  if(s.harvest?.net>=0)return ['netChoice',1,'稳住，我拿网兜着呢！要做菜就装篓，不带走就放回去。两样都成。','@#pond','letGo','keepFish']
+  if(lesson.keep===true)return lastLine('我给篓里添了水。想吃鱼了，点「查看鱼篓」，等学会煮饭就能下锅。','@#pond')
   if(s.fish>lesson.fish)return lastLine(s.members[1].stage===3?'这根没挂签的竿就搁老地方。鱼放回去了，您慢慢钓，铺子有我。':'小鲫鱼一甩尾巴，又钻回荷叶底下啦。竿放低一格，待会儿那兄弟俩自己就够得着。','@#pond')
   if(!tmp.cast)return ['casting',0,s.members[1].stage===3?'这根没挂签的就是您的。近处有荷叶，远处水深，您挑个落点。':'短竿搁在架子下层，孩子也够得着。您抛向荷叶，或试试远处？','cast:0','cast:1']
   const {stage,clock,miss}=tmp.water
@@ -158,12 +179,12 @@ function planLesson(){
   return [tmp.bite?'bite':'watch',1,line,'@#pond']
  }
  if(n===3){
-  if(action==='still'&&!tmp.still)return lastLine('就这样，照着画面慢慢换边。想歇时收势就好，我给您留着靠窗的凳子。','@#tai')
+  if(action==='still'&&!tmp.still)return lastLine('就这样，照着画面慢慢换边。练完一轮，我给晨练的客人添壶茶。','@#tai')
   return tmp.still?['resumeTai',1,'看清手往哪边走了吧？点「继续云手」，咱们再跟一回。','@#tai','still']:
    ['pauseTai',0,'我把凳子挪远半尺。您照着画面舒展，想看清哪一招，就点「停在这儿」。','@#tai','still']
  }
  if(n===4){
-  if(s.garden)return lastLine('过两席茶，窗边就开花了。花一直留着，哪天想起来再来画它。','@#garden')
+  if(s.garden)return lastLine('过两席茶，窗边就开花了。到时候能剪一枝送去花铺，也能留着画。','@#garden')
   return ['seeds',0,'这张小猫图还缺枝花。您挑一包种子，种在窗下吧。','plant:0','plant:1','plant:2']
  }
  if([6,13,14,15].includes(n))return studioLesson(n,action)
@@ -182,7 +203,7 @@ function studioLesson(n,action){
   return ['verse',0,filled?'写下您记得的那场雨，或换一句。点「落在纸上」，这张笺就归您了。':'纸还空着。写几个字，或点「换一句」借我的。','@#verse','randomVerse',...(filled?['write']:[])]
  }
  if(n===15){
-  if(action==='hush')return lastLine('余音收住了。我手里这张纸，也想留一小块空白。')
+  if(action==='hush')return lastLine('窗下那位听得入了神。试试拨四根不同的弦，他准要坐下续杯茶。')
   return action==='pluck'?['quiet',1,'这一声，像墨在纸上洇开。点「按弦止音」，让它停在这儿。','hush']:
    ['string',0,'在书局抄到深夜，我常听见墙外这一声。轻点琴弦，听它响一回。','pluck']
  }
@@ -247,7 +268,7 @@ function businessLesson(n,who){
 // A teacher can meet the player at the lesson before the hiring conversation.
 function firstMemory(i,line){
  const done=n=>s.lessons?.[n]===LESSON.DONE
- if(i===1&&done(2))return ['小满在渡口冲你招手，叫你看荷叶底下的动静。','东家，咱们放的那尾小鲫鱼又露头了！瞧，兄弟俩也能自己够着竹竿了。网眼我都补得齐，店里的细活，也叫我试试吧？',...line.slice(2)]
+ if(i===1&&done(2))return ['小满在渡口冲你招手，叫你看荷叶底下的动静。','东家，上回您提竿那一下，兄弟俩还在学呢！瞧，他俩自己就够得着竹竿了。网眼我都补得齐，店里的细活，也叫我试试吧？',...line.slice(2)]
  if(i===2&&[1,4,6,13,14,15].some(done))return ['兰芷从纸堆里抽出一张笺，纸角印着半只猫爪。','头回教您那天，我还怕多占您的地方。如今倒盼着天天来。掌柜的，您这儿能留我一张凳子吗？',...line.slice(2)]
  if(i===3&&[5,7,8,9,10,11,12].some(done))return ['老陆掀开空饭篮底下的荷叶，里面竟还藏了个饭团。','上回光顾着教您了，没问东家吃了没有。今儿我多包了一个。往后让我管饭，成吗？',...line.slice(2)]
  return line
@@ -256,7 +277,7 @@ function firstMemory(i,line){
 function sharedMemories(i){
  const pages=[
   [[0,'您头一回给自己泡茶，我才有空坐在窗边喝一口。'],[3,'跟着石坪上那位学云手，我又把靠窗的凳子挪开半尺。'],[16,'头回开院小聚，靠窗那张桌子坐得最满。']],
-  [[2,'咱俩放走的那尾小鲫鱼，刚才又在荷叶边冒了个泡。'],[17,'跟您接完第一单，两个孩子自己就挑好了竿。']],
+  [[2,'上回那尾鱼刚出水，兄弟俩一人抢着递了一张抄网。'],[17,'跟您接完第一单，两个孩子自己就挑好了竿。']],
   [[18,'老先生的茶碗有了去处，我那棋谱也保住了。'],[1,'您走的那两手棋，我记在纸边。猫爪印在另一头。'],[6,'您肯在纸上落第一笔，我就舍得用那叠新纸了。'],[13,'您画的那张小景，我想拿来比一比那半扇门。'],[14,'雨停了。您写的那一句，还留在笺上。'],[15,'您按住弦的那一下，满屋子静得听得到翻书声。']],
   [[5,'上回教您做饭，空饭篮又有了用场。'],[7,'您拨柴那会儿，我替早船上的老两口留了锅巴。'],[12,'您开坛那一回，我隔着门都闻见酒香了。'],[19,'饭铺头一锅葱花蛋炒饭，赶上了早船。']]
  ]
