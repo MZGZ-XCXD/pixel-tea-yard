@@ -1,0 +1,80 @@
+
+.printGrid svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;width:100%;height:100%}
+.printGrid b{aspect-ratio:1;display:block;margin:auto;transform:rotate(-6deg);animation:stampIn .34s ease-out both}
+.printGrid{background:repeating-linear-gradient(98deg,#fff4d2 0 5px,#fef0c8 6px 7px);box-shadow:0 3px #af723d,inset 0 0 0 3px #e4bf87}
+#board,.puzzle{background:repeating-linear-gradient(174deg,#ffd4913b 0 2px,#dd983306 4px 8px),linear-gradient(110deg,#f8c572,#e3a14d 80%,#ecad52);border:5px solid #7b3f1b;box-shadow:0 3px 0 #452115,0 5px 6px #42230f66,inset 0 0 0 2px #ffc77c;border-radius:6px}
+#board button,#craft .puzzle button{translate:0;position:relative;background:linear-gradient(transparent calc(50% - .65px),#75441e calc(50% - .65px) calc(50% + .65px),transparent calc(50% + .65px)),linear-gradient(90deg,transparent calc(50% - .65px),#75441e calc(50% - .65px) calc(50% + .65px),transparent calc(50% + .65px))}
+#board .star:not(.white,.black)::after{content:'';width:18%;aspect-ratio:1;background:#673921;border-radius:100%;position:absolute}
+#board .black:before,.puzzle .stone1{background:radial-gradient(ellipse at 30% 24%,#a7aaa6 0 3%,#515257 9%,#24252d 40%,#1b1521 71%,#41414b);box-shadow:1px 3px 1px #3b2119a6}
+#board .white:before,.puzzle .stone2{background:radial-gradient(ellipse at 27% 23%,white 10%,#fffae6 41%,#e6d3b4 69%,#a17759 84%);box-shadow:1px 3px 1px #3b2119ad}
+#board .falling:before,.puzzle .marked{animation:stoneDrop .23s ease-out both}
+#board .falling.white:before{animation-delay:.24s}
+#board .aligned:before{outline:3px solid #efbd3f;box-shadow:0 0 0 5px #895129,0 0 13px 4px #fff672}
+#board .last:not(.aligned):before{outline:0}
+#board .last:after{content:"";position:absolute;inset:43%;border-radius:50%;background:#df3628;box-shadow:0 0 0 1px #fab757;animation:tipOn .25s .28s both}
+#board button:not(.white,.black):hover:before{background:#291c1a3d}
+@keyframes tipOn{0%{opacity:0}100%{opacity:1}}
+@keyframes stoneDrop{0%{opacity:0;transform:translateY(-12px) scale(1.32)}72%{opacity:1;transform:translateY(1px) scale(.95)}100%{transform:none}}
+@keyframes stampIn{0%{transform:translateY(-10px) scale(1.4) rotate(-14deg);opacity:0}55%{transform:scale(.95) rotate(-6deg);opacity:.93}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes brushIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.inkIn{animation:brushIn .43s ease-out}
+#verseSheet{width:min(100%,400px);pointer-events:none}
+.studying #verseSheet{width:auto;max-height:min(28dvh,176px)}
+@media(max-height:515px){.studying #verseSheet{display:none}}
+.pickedInk{background:#266653;color:#fff7db}
+#paint{cursor:crosshair}body:not(.studying) #paint{width:min(100%,475px)}
+.paint{border:5px double #8b4725;box-shadow:1px 4px 6px #682e174f}
+.bouquet{background:linear-gradient(#15442aca,#153634af),var(--scenes) 0 100%/201% 201%;image-rendering:pixelated}
+.bouquet.flask{background:linear-gradient(#321911a1,#602b1575),var(--scenes) 100% 100%/201% 201%}
+.bouquet button{border-radius:6px;background:#15241978;gap:1px;text-shadow:0 1px 1px #26180d;min-width:0}
+.bouquet .placeNew canvas{transform-origin:bottom;animation:bundle .4s ease-out both}
+@keyframes bundle{0%{transform:translateY(-18px) rotate(-11deg);opacity:.35}65%{transform:rotate(5deg)}100%{transform:none}}
+.fishDepth{background:linear-gradient(to bottom,#a8e1ce 12%,#e0ffff 13%,#50bbaaad 14%,#225775 81%,#254932 82%,#443c2f 83%,#443327),var(--scenes) 0 0/201% 201%}
+.fishDepth:before{content:"";position:absolute;height:3px;width:100%;left:0;top:13%;background:repeating-linear-gradient(90deg,#fffdcf00 18px,#f0f9dd 23px 33px,#effacc00 38px 72px);animation:current 3s linear infinite}
+.fishDepth:after{content:"";position:absolute;inset:14% 45% 8% 20%;background:repeating-linear-gradient(117deg,transparent 0 16px,#fffffa14 22px 26px,transparent 32px 51px);pointer-events:none}
+.fishDepth span.fLine{box-shadow:1px 0 #19241880;transition:height .14s;animation:castIn .3s ease-out}
+.fishDepth span.fLine:before{animation:twitch 1.7s ease-in-out infinite}
+.fishDepth span.depthSchool{position:absolute;left:56%;top:48%;width:38px;height:18px;background:#0728358c;clip-path:polygon(0% 50%,25% 13%,47% 13%,59% 0%,67% 18%,80% 42%,99% 12%,94% 45%,100% 94%,77% 68%,57% 90%,29% 85%);animation:crossWater 8s linear infinite}
+.fishDepth .riverbed{z-index:2}
+@keyframes crossWater{0%{transform:translate(46vw,-10px)}100%{transform:translate(-47vw,21px)}}
+@keyframes castIn{from{transform:translateY(-8px)}}
+@keyframes twitch{50%{transform:translateY(3px) rotate(5deg)}}
+@keyframes current{to{background-position:72px 0}}
+.brewTime{background:linear-gradient(#2c1b1599,#26190448 57%,#f8dea1 62%),var(--scenes) 100% 100%/201% 201%;padding-top:33px}
+#teaBowl{margin-top:15px}
+#teaBowl i{overflow:hidden}
+#teaBowl i:after{content:"";position:absolute;inset:1px 4px;border:2px solid #ffecb1aa;border-radius:50%;animation:teaRing 1.6s infinite}
+#teaBowl u{position:absolute;left:24px;top:-8px;width:12px;height:6px;background:#593718;border-radius:90% 0;box-shadow:67px 1px #8f6b19,33px -4px #6e5412;animation:teaLeaves 2.4s ease-in-out infinite}
+#teaBowl.hot u{animation-duration:.87s}
+#teaBowl em{position:absolute;width:12px;height:32px;border-left:4px solid #fffad9;border-radius:60%;bottom:100%;left:28px;animation:vapor 2.1s infinite}
+#teaBowl em:nth-of-type(2){left:62px;animation-delay:-.8s}
+#teaBowl em:nth-of-type(3){left:93px;animation-delay:-1.6s}
+.reduce #teaBowl em{display:none}
+.reduce *::before,.reduce *::after{animation:none!important}
+@media(prefers-reduced-motion:reduce){*::before,*::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#teaBowl em{display:none}}
+@keyframes teaLeaves{50%{transform:translate(4px,3px) rotate(-4deg)}}
+@keyframes vapor{0%{opacity:0;transform:translate(0,0)}20%{opacity:.64}55%{transform:translate(6px,-10px)}100%{opacity:0;transform:translate(-5px,-22px) scale(1.3)}}
+@keyframes teaRing{0%{opacity:.85;transform:scale(.3)}100%{opacity:0;transform:scale(1.08)}}
+:root{--scenes:url(assets/outings.webp)}
+.vista{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;height:auto;margin:0 auto;image-rendering:pixelated;background-image:var(--scenes);background-size:201% 201%;border-radius:11px;border:3px solid #64351b;box-shadow:0 2px #e6ab60}
+.shore{background-position:0 0}.terrace{background-position:100% 0}.sill{background-position:0 100%}.studio{background-position:100% 100%}
+.poseLine,.poseBar{margin:12px auto 0;display:flex;justify-content:space-between;align-items:center}
+.poseLine b{color:#1e584d;font:700 20px var(--serif)}.poseLine span{font-size:14px;font-weight:bold}
+.poseBar{background:#e6bf85;height:6px;border-radius:6px;position:relative;overflow:hidden}
+.poseBar i{height:100%;background:#277362;border-radius:6px}
+#resonance{float:right;font-size:14px;color:#20735e}
+#garden~.acts{gap:7px}#garden~.acts .btn{flex:1;padding-inline:6px}
+.studying :is(#garden,#jar,#strings){width:auto;height:auto;max-width:min(100%,54dvh)}
+.studying #tai~p{display:none}
+#pond,#strings{touch-action:none;translate:0;filter:none}
+#pond canvas,#strings canvas{display:block;width:100%;height:100%;pointer-events:none}
+#pond span{position:absolute;left:50%;transform:translateX(-50%);bottom:4%;white-space:nowrap;color:#fff8d0;background:#0c332be8;border:1px solid #fff2a580;box-shadow:0 2px #0c302688;font-size:clamp(13px,2.1vw,16px);padding:4px 13px;border-radius:7px;line-height:1.3;pointer-events:none}
+#pond.bite span{background:#a72f16;border-color:#ffed95;color:#fff9d3}
+.riverInfo{display:flex;gap:10px;align-items:center;margin:14px 0 8px}
+.riverInfo small{margin-left:auto;flex-shrink:0;padding:5px 9px;border-radius:6px;background:#f3d799}
+.riverInfo b{font-size:18px;color:#246254}
+#pond~.acts .btn{flex:1;padding-inline:4px}
+.studying #pond,.studying #tai.vista{max-height:32dvh;max-width:57dvh;margin:auto;height:auto;width:100%}
+@media(max-width:540px){.riverInfo{font-size:14px}.riverInfo small{padding:4px}.riverInfo b{font-size:15px}#pond~.acts .btn{font-size:14px}#pond~.acts{gap:5px}}
+@media(max-height:550px){.vista{width:auto;height:min(53dvh,240px);max-width:100%}.studying #pond{max-height:45dvh;max-width:80dvh}.studying .riverInfo,.studying #tai~.poseLine,.studying #tai~.poseBar{display:none}.studying :is(#garden,#jar,#strings){width:auto;height:33dvh;max-width:95%}.studying #tai.vista{width:auto;height:28dvh;max-height:28dvh}}

@@ -109,37 +109,13 @@ $('file').addEventListener('change',async e=>{
  deferred=data;go('load')
  }catch{alertMsg('没读出这份存档。原进度还在，请选择本作导出的 JSON 文件。')}
 })
-function tai(){
- let t=tmp.phase%24,amp=Math.min(1,t/4,(24-t)/4)
- let r=-Math.sin((t-4)*Math.PI/8)*amp
- let a=$('tai').getContext('2d')
- a.clearRect(0,0,240,118)
- const box=(x,y,w,h,c)=>{a.fillStyle=c;a.fillRect(Math.round(x),Math.round(y),w,h)}
- const stroke=(x,y,u,v,n,c)=>{let l=Math.hypot(u-x,v-y)
- for(let k=0;k<=l;k++)box(x+(u-x)*k/l-n/2,y+(v-y)*k/l-n/2,n,n,c)}
- const x=120+r*10,y=38+amp*5,blue='#233c49',cloth='#2b796c',light='#fae2b1',hair='#432e2b'
- box(84,103,72,4,'#3b2a2455')
- for(let i of [-1,1]){
- let foot=120+i*(10+amp*13),knee=foot+r*5
- stroke(x+i*6,y+30,knee,85,12,blue);stroke(knee,85,foot,99,10,blue);box(foot-7,100,15,5,hair)
- }
- box(x-13,y,26,31,cloth);box(x-13,y+22,26,5,'#6e3921');box(x-16,y+27,32,7,cloth)
- stroke(x-7,y,x+5,y+18,3,light);stroke(x+7,y,x-6,y+22,3,light)
- box(x-11,y-21,22,19,hair);box(x-9,y-15,18,14,'#ffcb92');box(x-5,y-27,10,7,hair);box(x-7,y-22,14,2,'#d78b44')
- box(x-6+r*2,y-10,2,3,hair);box(x+4+r*2,y-10,2,3,hair)
- for(let i of [-1,1]){
- let h=(i*r+1)/2,ex=x+i*(14+amp*12),ey=y+18-amp*(h*12),px=x+14*i+amp*(19*r-8*i),py=y+31-amp*(14+30*h)
- stroke(x+10*i,y+6,ex,ey,10,cloth);stroke(ex,ey,px,py,9,'#163f42');stroke(ex,ey,px,py,7,'#4e9a83');box(px-4,py-4,8,7,light)
- }
- $('pose').textContent=t<4?'松肩，抬手':t<12?'向画面左边云手':t<20?'慢慢换到右边':'下按，收势'
-}
 let lastFrame=0,prev=performance.now(),lastSave=0
 const canvas=$('sky'),g=canvas.getContext('2d')
 function resize(){canvas.width=Math.ceil(innerWidth/2);canvas.height=Math.ceil(innerHeight/2);update()}
 function environment(t){
  let W=canvas.width,H=canvas.height
  g.clearRect(0,0,W,H)
- if(!s.options.motion)return
+ if(!animated())return
  for(let i=1;i<32;i++){
  const y=(i*137+t*(7+(i%5)))%(H+10),x=(i*333+Math.sin(i+t*.65)*19+t*6)%W
  g.fillStyle=i%3?'#ffc8bd':'#fff1c8'
@@ -159,16 +135,13 @@ function tick(now){
  if(hand)handTick(dt)
  else if(ticket?.pressing)steepTick(dt)
  if(guiding)guideSync()
- if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
- if(view==='fish'&&tmp.cast){
- let phase=(now-tmp.cast)%12500
- tmp.bite=phase>=4500&&phase<10500
- let p=$('pond');p.classList.toggle('bite',tmp.bite)
- p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
- }
+ playScene(dt)
+ if(view==='fish')advanceRiver(dt)
  if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
+ const oldSeats=s.seats
  let events=advance(s,dt)
  if(events.length){save();update()
+ if(view==='wine'&&s.brewing&&s.seats!==oldSeats&&oldSeats<s.brewing.seat+2)go('wine',0,true)
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)
  if(['tea','shop','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
  const unlocked=events.find(e=>e.learned>=0)

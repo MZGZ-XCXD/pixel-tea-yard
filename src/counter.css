@@ -78,10 +78,9 @@
 .printGrid button{height:53px;color:#d0ad71;border:1px dotted #cfad73}
 .printGrid b{display:inline-block;font:900 28px/36px var(--serif);width:40px;border:2px solid #b12e22;color:#fff9de;background:#ba372e;box-shadow:inset 0 0 0 2px #fff1d8;transform:rotate(-5deg)}
 .bouquet{display:flex;justify-content:center;gap:5%;background:#365f50;border:3px solid #603115;border-radius:10px;padding:14px 4px 6px}
-.bouquet button{width:27%;display:flex;align-items:center;justify-content:center;flex-direction:column;height:127px;gap:16px;color:#fff7cd}
+.bouquet button{width:29%;display:flex;align-items:center;justify-content:center;flex-direction:column;height:127px;gap:4px;color:#fff7cd}
 .bouquet b{font-size:14px}
-.bouquet i{width:26px;height:26px;background:#f9bd47;box-shadow:0 15px var(--petal),0 -15px var(--petal),15px 0 var(--petal),-15px 0 var(--petal),11px 11px var(--petal),-11px -11px var(--petal),-11px 11px var(--petal),11px -11px var(--petal),0 28px 0 -8px #8dba58;transform:rotate(14deg);border-radius:50%;margin-bottom:13px;border:3px solid #c57937}
-.flask i{width:50px;height:43px;transform:none;margin:0;background:var(--petal);box-shadow:inset 0 6px #fff3d866,0 3px #1a3938;border:4px solid #ebebc8;border-radius:5px 5px 21px 21px}
+.bouquet canvas{height:auto;max-height:calc(100% - 26px);max-width:100%;aspect-ratio:92/80;image-rendering:pixelated}
 #paper.counter .content{overflow:auto}
 @media(max-width:600px){
  .townList{grid-template-columns:1fr}

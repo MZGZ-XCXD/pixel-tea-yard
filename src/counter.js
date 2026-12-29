@@ -2,8 +2,6 @@
 // Transient state. Closing a ticket never spends money or changes anyone's story.
 let ticket=null
 const strengthNames=['清淡','适中','浓酽']
-const petalColors=['#d84b40','#fff9dd','#ffc13a','#a976c8']
-const liquorColors=['#edd59b','#e69836','#96b74a']
 function neighborFace(id){
  return `<span class="neighbor" aria-hidden="true" style="background-position:${id%4*100/3}% ${id>=4?100:0}%"></span>`
 }
@@ -113,13 +111,14 @@ function teaChooser(o){
  <div class="caddy">${blends.slice(0,count).map(([name,desc,a,b],i)=>`<button type="button" data-do="tin:${i}" style="--leaf:${a};--tin:${b}"><i></i><b>${name}</b><small>${desc}</small></button>`).join('')}</div>
  <div id="kettle" class="dropTea">${icon(0)} 拖一罐到这里，也可以直接点茶罐</div>`
  return `<div class="craftLabel">${blends[o.leaf][0]} <small>${blends[o.leaf][1]}</small></div>
- <div class="brewTime"><div id="teaBowl" style="--tint:${blends[o.leaf][3]}"><i></i></div>
+ <div class="brewTime"><div id="teaBowl" style="--tint:${blends[o.leaf][3]}"><i></i><em></em><em></em><em></em><u></u></div>
  <div class="steepBar"><i id="liquor"></i><b>清淡</b><b>适中</b><b>浓酽</b></div>
  <div class="brewHold"><button type="button" id="soak" class="btn">按住浸茶</button><span id="brewRead">松手出汤，轻点也能续泡</span></div></div>
  ${acts(button('换茶叶','unpick'),button('重新泡','tin:'+o.leaf),goBtn('提壶斟茶','plate',!o.seconds))}`
 }
 function steepPaint(o){
  if(ticket!==o||!$('liquor'))return
+ $('teaBowl').classList.toggle('hot',!!o.pressing)
  o.brew=Math.min(2,Math.floor(o.seconds/1.1))
  $('liquor').style.width=o.seconds/3.3*100+'%'
  $('teaBowl').style.setProperty('--steep',.14+o.seconds*.25)
@@ -177,19 +176,19 @@ function optionRow(titles,row,o){
 function rodWork(o){
  const [rod,depth]=o.choice
  return optionRow(menuNames[1],0,o)+`<div class="fishDepth" style="--reach:${[20,48,82][rod]||20}%;--depth:${(depth||1)*12}%">
- <span class="fLine"></span><span class="waterline">水面</span><span class="riverbed">河底</span>
+ <span class="depthSchool" aria-hidden="true"></span><span class="fLine"></span><span class="waterline">水面</span><span class="riverbed">河底</span>
  ${[1,2,3,4,5].map(d=>`<small style="top:${12+d*12}%">${d}尺</small>`).join('')}
  </div><label class="castDepth">调深浅 <input aria-label="鱼钩深度" id="setDepth" type="range" min="1" max="5" value="${depth||1}"><b id="depthRead">${depth||1} 尺</b></label>`
 }
 function sealWork(o){
  return optionRow(menuNames[4],0,o)+`<div class="printGrid" aria-label="选择印章位置">${Array.from({length:9},(_,i)=>
- `<button aria-label="${Math.floor(i/3)+1}行${i%3+1}列" data-do="pick:1:${i}">${o.choice[1]===i?'<b>'+['花','雨','舟'][o.choice[0]]+'</b>':'＋'}</button>`).join('')}</div>`
+ `<button aria-label="${Math.floor(i/3)+1}行${i%3+1}列" data-do="pick:1:${i}">${o.choice[1]===i?sealMark(o.choice[0]):'＋'}</button>`).join('')}</div>`
 }
 function arrangeWork(o){
- const wine=o.k===6,pal=wine?liquorColors:petalColors
+ const wine=o.k===6
  return `<div class="bouquet ${wine?'flask':''}">${Array.from({length:3},(_,i)=>{
   const v=o.choice[i]
-  return `<button data-do="take:${i}" ${v===undefined?'disabled':''} style="--petal:${pal[v]||'#a39273'}"><i></i><b>${v===undefined?'空位':menuNames[o.k][v]}</b></button>`
+  return `<button data-do="take:${i}" ${v===undefined?'disabled':''} class="${i===o.lastPlaced?'placeNew':''}"><canvas data-slot="${i}" width="92" height="80"></canvas><b>${v===undefined?'空位':menuNames[o.k][v]}</b></button>`
  }).join('')}</div><div class="pickRow">${menuNames[o.k].map((v,i)=>button(v,'add:'+i,'',o.choice.length===3)).join('')}</div>`
 }
 function chessWork(o){
@@ -206,6 +205,7 @@ function drawCraft(){
  const incomplete=k===2?o.choice[0]===undefined:k>=5?o.choice.length!==3:o.choice[0]===undefined||o.choice[1]===undefined
  zone.innerHTML=`<div class="craftLabel">${toolsByShop[k]} <small>${guide}</small></div>`+content+
   acts(button('重来','wipe'),goBtn(['','交竿','落子','下锅','交笺','扎好','封坛'][k],'plate',incomplete))
+ if(k>=5){craftFlowers(o);delete o.lastPlaced}
  if(k===1)$('setDepth').oninput=e=>{
   const depth=o.choice[1]=Number(e.target.value)
   zone.querySelector('.fishDepth').style.setProperty('--depth',depth*12+'%')
@@ -225,9 +225,9 @@ function deskAction(act,i,j){
  if(act==='tin')return chooseTea(i)
  if(act==='unpick'){o.leaf=-1;o.pressing=false}
  if(act==='wipe')o.choice=[]
- if(act==='pick')c[i]=j
- if(act==='mark'&&!o.board.pieces[i])c[0]=i
- if(act==='add'&&c.length<3)c.push(i)
+ if(act==='pick'){c[i]=j;if(k===4&&i===1)touchSound('seal')}
+ if(act==='mark'&&!o.board.pieces[i]){c[0]=i;touchSound('stone')}
+ if(act==='add'&&c.length<3){o.lastPlaced=c.length;c.push(i);touchSound(k===6?'drop':'leaf')}
  if(act==='take')c.splice(i,1)
  if(act==='plate'){
   if($('craft').querySelector('[data-do=plate]').disabled)return

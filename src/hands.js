@@ -164,7 +164,7 @@ function showTable(m){
 function handTick(dt){
  if(!hand)return
  if(hand.kind==='tea'&&hand.hold&&hand.leaf>=0){pour(hand,dt);showTable(hand)}
- else if(s.options.motion)drawTable(hand)
+ else if(animated())drawTable(hand)
 }
 function handAction(action){
  let m=hand

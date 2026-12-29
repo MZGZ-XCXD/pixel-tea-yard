@@ -53,7 +53,6 @@ function styleLesson(step,chapter){
  $('lessonOK').hidden=!finish
  $('lessonOK').textContent=rehearsal?'回原小院':'知道了'
  if(finish&&!lesson.recorded){
-  if(lesson.n===2)$('pond').querySelector('span').textContent='小鲫鱼游回去了'
   lesson.recorded=true
   markLesson(s,lesson.n,lesson.waiting?LESSON.AGING:LESSON.DONE)
   save()
@@ -74,7 +73,6 @@ function closeLesson(){
   s=back.yard;tmp=back.scratch
   return go('classes',0)
  }
- if(view==='fish'&&recorded)$('pond').querySelector('span').textContent='挑个落点吧'
  if(hand)releaseHand(hand)
  if(!recorded)alertMsg(view==='result'?'想学时，打开「闲趣」就行。':'想再学一次，去「闲趣」找「师友传习」。')
 }
@@ -155,8 +153,8 @@ function planLesson(){
  if(n===2){
   if(s.fish>lesson.fish)return lastLine(s.members[1].stage===3?'这根没挂签的竿就搁老地方。鱼放回去了，您慢慢钓，铺子有我。':'小鲫鱼一甩尾巴，又钻回荷叶底下啦。竿放低一格，待会儿那兄弟俩自己就够得着。','@#pond')
   if(!tmp.cast)return ['casting',0,s.members[1].stage===3?'这根没挂签的就是您的。近处有荷叶，远处水深，您挑个落点。':'短竿搁在架子下层，孩子也够得着。您抛向荷叶，或试试远处？','cast:0','cast:1']
-  const phase=(performance.now()-tmp.cast)%12500
-  const line=tmp.bite?'沉了！点水面提竿。':phase>=10500||action==='catch'?'没事，它还会回来。等漂沉下去再点水面。':phase>3000?'那一下是蹭线。再等等，漂整个沉下去才提。':'盯住水面那截红尖儿。只晃一晃先别提，等它沉。'
+  const {stage,clock,miss}=tmp.water
+  const line=tmp.bite?'沉了！点水面提竿。':stage==='left'?'它游开啦。饵还在，别急着换地方。':clock-miss<.9?'还早了点儿。竿放低些，再等等。':stage==='nibble'?'刚才那一下是蹭线。等红尖儿也沉下去再提。':'盯住水面那截红尖儿。只晃一晃先别提，等它沉。'
   return [tmp.bite?'bite':'watch',1,line,'@#pond']
  }
  if(n===3){
@@ -165,7 +163,7 @@ function planLesson(){
    ['pauseTai',0,'我把凳子挪远半尺。您照着画面舒展，想看清哪一招，就点「停在这儿」。','@#tai','still']
  }
  if(n===4){
-  if(s.garden)return lastLine('过两席茶，窗边就开花了。花一直留着，哪天想起来再来画它。','@.banner')
+  if(s.garden)return lastLine('过两席茶，窗边就开花了。花一直留着，哪天想起来再来画它。','@#garden')
   return ['seeds',0,'这张小猫图还缺枝花。您挑一包种子，种在窗下吧。','plant:0','plant:1','plant:2']
  }
  if([6,13,14,15].includes(n))return studioLesson(n,action)

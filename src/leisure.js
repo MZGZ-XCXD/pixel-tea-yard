@@ -40,7 +40,8 @@ const rests={
  },
  wine(){
  let d=s.brewing,wait=d?d.seat+2-s.seats:0
- dialog('灶房 · 酿一坛酒',`<div class="banner streetArt">${artIcon(12)}</div>`+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>挑一种酒封坛，过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
+ dialog('灶房 · 酿一坛酒',sceneBox('jar','studio','窗边的酒坛、糯米和桂花')+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>挑一种酒封坛，过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
+ enterScene()
  },
  goods(){
  let rows=s.dishes.map((d,i)=>{
@@ -53,19 +54,18 @@ const rests={
  },
  chess(){
  const game=s.chess,v=win(game)
- dialog('树下 · 五子棋',`<div id="board">${Array.from({length:81},(_,n)=>`<button aria-label="落子 ${n+1}" data-do="stone:${n}" class="${!game.includes(n)?'':(game.indexOf(n)%2?'white':'black')+(game.at(-1)===n?' last':'')}"></button>`).join('')}</div><p>${v===1?'你赢了！老先生伸手要再来一盘。':v===2?'老先生赢了，笑着把棋盘转向你。':game.length>=81?'这一盘和了。':'你执黑，横竖斜连成五子就赢。可以随时封盘。'}</p>${acts(button('悔棋','undo','',!game.length),button('重开一盘','newChess'),goBtn('封盘回院','close'))}`,'arts')
+ dialog('树下 · 五子棋',`<div id="board">${boardArt(game)}</div><p>${v===1?'你赢了！老先生伸手要再来一盘。':v===2?'老先生赢了，笑着把棋盘转向你。':game.length>=81?'这一盘和了。':'你执黑，横竖斜连成五子就赢。可以随时封盘。'}</p>${acts(button('悔棋','undo','',!game.length),button('重开一盘','newChess'),goBtn('封盘回院','close'))}`,'arts')
  },
- fish(){
- tmp.cast=0
- dialog('木台 · 看漂',`<button id="pond" data-do="catch"><i hidden></i><span>挑个落点吧</span></button><p>漂沉下去、水纹散开时，点水面提竿。错过了鱼还会来。已放归 <b id="count">${s.fish}</b> 尾。</p>${acts(button('抛向荷叶','cast:0'),button('抛到远处','cast:1'),goBtn('提竿','catch'))}`,'arts')
- },
+ fish:fishPanel,
  tai(){
  tmp.phase=0;tmp.still=false
- dialog('石坪 · 二十四秒云手',`<canvas width="240" height="118" id="tai"></canvas><h4 id="pose">起势</h4><p>可以放下手机，跟着画面同侧舒展。随时停，无需摄像头。</p>${acts(goBtn('停在这儿','still'),button('收势回院','close'))}`,'arts')
+ dialog('石坪 · 二十四秒云手',sceneBox('tai','terrace','跟着画面同侧的手走，慢慢换边')+`<div class="poseLine"><b id="pose"></b><span id="poseClock"></span></div><div class="poseBar"><i id="posture"></i></div><p>跟着画面同侧舒展。随时能停，不用开摄像头。</p>${acts(goBtn('停在这儿','still'),button('收势回院','close'))}`,'arts')
+ tai()
  },
  flower(){
- let g=s.garden,ripe=g&&s.seats>=g.seat+2
- dialog('花圃 · 窗下花盆',`<div class="banner" style="font-size:74px">${g?ripe?['🌸','🌻','🌷'][g.type]:'🌱':icon(4)}</div><p>${g?ripe?'开花了。花会留在院里，也可以重新播种。':'还差 '+(g.seat+2-s.seats)+' 席就开花了。':'选一包种子，过两席再来。花不会枯。'}</p>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i))), 'arts')
+ const g=s.garden
+ dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):''), 'arts')
+ enterScene()
  }
 }
 
@@ -75,10 +75,12 @@ Object.assign(rests,{
  initPaint(i)
  },
  poem(){
- dialog('诗笺 · 留一句话',`<p>檐下滴着水，你想写点什么？</p><input id="verse" style="width:100%" maxlength="24" value="雨停还欠一颗白">${acts(button('换一句','randomVerse'),goBtn('落在纸上','write'))}`,'arts')
+ dialog('诗笺 · 留一句话',`<canvas id="verseSheet" width="360" height="225" class="paint"></canvas><p>今天想留哪句话？</p><input aria-label="诗句" id="verse" style="width:100%" maxlength="24" value="雨停还欠一颗白">${acts(button('换一句','randomVerse'),goBtn('落在纸上','write'))}`,'arts')
+ $('verse').oninput=versePreview;versePreview()
  },
  qin(){
- dialog('书屋 · 抚琴',`<p>指尖轻触，听一声余韵。再点一次可再拨一声。</p><button aria-label="轻拨琴弦" data-do="pluck" style="display:block;width:100%;padding:18px;border:5px double #d6924f;border-radius:28%;background:#50291d">${'<hr style="border:1px solid #f4ce9a;margin:10px 0">'.repeat(7)}</button>${acts(button('按弦止音','hush'))}`,'arts')
+ dialog('书屋 · 抚琴',`<button id="strings" class="vista studio" aria-label="在琴面滑过，或按数字键一到七拨弦" data-do="pluck"><canvas id="lute" width="400" height="225"></canvas></button><p>轻点一根弦，或用指尖从几根弦上拂过。<b id="resonance"></b></p>${acts(button('按弦止音','hush'))}`,'arts')
+ enterScene();wireInstrument()
  },
  gallery(){
  dialog('画匣 · 廊下留影',note('挂一幅在院里。约喜欢它的客人来，对方会留下出价。原作只卖一次。')+s.paintings.map((a,i)=>`<div class="card"><div class="row"><img class="miniart" src="${a.pic}"><div><b>${esc(a.name)}</b><p>${a.sold?'原作已售，留影在此':a.seen?guests[a.sign]+' 愿出 24 文':a.hung?'挂在院里，等'+guests[a.sign]+'来':'收在画匣里'}</p></div></div>${a.sold?'':acts(button(a.hung?'摘下':'挂在院里','hang:'+i),a.seen?goBtn('看看出价','sale:'+i):a.hung?goBtn(has(s,a.sign)?'请'+guests[a.sign]+'来':'先修'+builds[a.sign][0],has(s,a.sign)?'sign:'+a.sign:'build'):'')}</div>`).join('')+(s.paintings.length?'':'<p>书屋开张后，可以把写好的字和小景挂在这里。</p>')+acts(button('回闲趣','arts')))
@@ -88,19 +90,6 @@ Object.assign(rests,{
  dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),button('卖出原作，收 24 文','sell:'+i))}`,'gallery')
  }
 })
-function initPaint(i){
- const c=$('paint'),ctx=c.getContext('2d')
- ctx.fillStyle='#f8e8bb';ctx.fillRect(0,0,360,225)
- if(i===13){
-  ctx.fillStyle='#7d9980';ctx.beginPath();ctx.moveTo(0,115);ctx.lineTo(75,50);ctx.lineTo(160,123);ctx.lineTo(231,65);ctx.lineTo(360,130);ctx.lineTo(360,140);ctx.lineTo(0,140);ctx.fill()
-  ctx.fillStyle='#a3beb0';ctx.fillRect(0,140,360,85)
- }
- tmp.ink='#382418';tmp.inked=false
- function pos(e){let b=c.getBoundingClientRect();return [(e.clientX-b.x)*c.width/b.width,(e.clientY-b.y)*c.height/b.height]}
- c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);paintPen=pos(e);tmp.inked=true;ctx.fillStyle=tmp.ink;ctx.fillRect(...paintPen,4,4)}
- c.onpointermove=e=>{if(!paintPen)return;ctx.beginPath();ctx.moveTo(...paintPen);paintPen=pos(e);ctx.lineTo(...paintPen);ctx.lineWidth=i===6?7:3;ctx.lineCap='round';ctx.strokeStyle=tmp.ink;ctx.stroke()}
- c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>paintPen=null
-}
 function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),hung:false,sold:false,seen:false});change('gallery')}
 function hobby(action,i,j,b){
  switch(action){
@@ -116,22 +105,26 @@ function hobby(action,i,j,b){
  if(!d.tasted)d.trial=true;else d.on=true
  s.scatter=false;s.sign=d.sign;change('tea');alertMsg(d.trial?'下次留桌，先尝一口':'已经上牌，下次留桌就卖');return}
  case 'stone':{let g=s.chess;if(g.includes(i)||win(g)||g.length>=81)return
- g.push(i);if(!win(g)&&g.length<81)g.push(replyMove(g));if(win(g)===1)s.wins++;return sync()}
+ const old=g.length;touchSound('stone');g.push(i);if(!win(g)&&g.length<81)g.push(replyMove(g));if(win(g)===1)s.wins++;tmp.stones=g.length-old;return sync()}
  case 'undo':s.chess.splice(-((s.chess.length%2)||2));return sync()
  case 'newChess':s.chess=[];return sync()
- case 'cast':tmp.cast=performance.now();tmp.bite=false;tmp.near=i;$('pond').querySelector('i').hidden=false;$('pond').querySelector('i').style.left=i?'30%':'65%';return
- case 'catch':if(tmp.bite&&tmp.cast){s.fish++;save();go('fish');alertMsg('掌心里一尾小鲫鱼，翻了个身又游走了。')}else alertMsg(tmp.cast?'只带起几滴水。再等等。':'先选个落点。');return
+ case 'cast':return castLine(i?spot(174,94):spot(280,149))
+ case 'catch':return liftLine()
  case 'still':tmp.still=!tmp.still;b.textContent=tmp.still?'继续云手':'停在这儿';return
+ case 'waterPot':if(view==='flower'&&s.garden){
+  tmp.scene.water=tmp.scene.age;tmp.scene.version++;touchSound('drop')
+  alertMsg('水渗进土里了。'+(s.seats-s.garden.seat>=2?'花开得正好。':'花还得按自己的日子开。'))
+ }return
  case 'plant':s.garden={seat:s.seats,type:i};return sync()
- case 'color':tmp.ink=['#382418','#bd4329','#206552'][i];alertMsg('已换墨色');return
- case 'blank':return initPaint(6)
+ case 'color':$('paper').querySelectorAll('[data-do^="color:"]').forEach((el,n)=>el.classList.toggle('pickedInk',i===n));tmp.ink=['#382418','#bd4329','#206552'][i];alertMsg('已换墨色');return
+ case 'blank':$('paper').querySelectorAll('.pickedInk').forEach(el=>el.classList.remove('pickedInk'));return initPaint(6)
  case 'frame':if(!tmp.inked)return alertMsg('先在纸上落一笔。');return sealArt($('paint'),['棋趣','渡口','','花信','','无题'][i],i)
- case 'randomVerse':$('verse').value=['一壶春雨半溪云','桥头灯火等归人','满院落花茶未凉'][(tmp.verse=(tmp.verse||0)+1)%3];return
+ case 'randomVerse':$('verse').value=['一壶春雨半溪云','桥头灯火等归人','满院落花茶未凉'][(tmp.verse=(tmp.verse||0)+1)%3];return versePreview()
  case 'write':{let t=$('verse').value.trim();if(!t)return
- let c=document.createElement('canvas');c.width=360;c.height=225;let x=c.getContext('2d');x.fillStyle='#faeaba';x.fillRect(0,0,360,225);x.fillStyle='#372515';x.textAlign='center';x.font='bold 24px KaiTi,serif';x.fillText(t.slice(0,12),180,100,320);x.fillText(t.slice(12),180,145,320);sealArt(c,t,5);return}
+ versePreview();sealArt($('verseSheet'),t,5);return}
  case 'hang':{let a=s.paintings[i],hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
  case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
- case 'pluck':$('qin').currentTime=0;$('qin').play().catch(()=>alertMsg('声音没能播放。'));return
- case 'hush':$('qin').pause();return
+ case 'pluck':return strikeString(3)
+ case 'hush':$('qin').pause();tmp.scene.notes.fill(-2);tmp.scene.lit=-1;tmp.scene.version++;$('resonance').textContent='';return playScene()
  }
 }

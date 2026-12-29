@@ -7,7 +7,7 @@ function drawTable(m){
   m.layer=document.createElement('canvas');m.layer.width=320;m.layer.height=180
  }
  const p=m.layer.getContext('2d'),labels=[]
- const t=s.options.motion?performance.now()/1000:0
+ const t=animated()?performance.now()/1000:0
  p.clearRect(0,0,320,180)
  const dark='#41251a',gold='#ffdb77',white='#fff6d3',edge='#193c37'
  function box(x,y,w,h,color){p.fillStyle=color;p.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
@@ -159,6 +159,10 @@ function drawTable(m){
    const a=30-Math.round((water-89)**2/165)
    oval(x,water,a,3,m.ticket?blends[m.leaf][2]:m.leaf?'#ffca48':'#c9db69')
    box(x-a+5,water-1,9,1,white)
+   if(m.hold&&c===underSpout(m)){
+    const ripple=animated()?(t*3)%1:.5
+    for(let j=0;j<24;j++)box(x+Math.cos(j*.26)*a*ripple,water+Math.sin(j*.26)*3*ripple,2,1,'#fffad6cc')
+   }
    leaf(x+6+Math.cos(t*2)*3,water,m.leaf,0)
    steam(x,84)
   }
@@ -182,8 +186,8 @@ function drawTable(m){
    let end=c?Math.max(91,137-c.level*46):139
    if(!c){oval(x,140,10,3,'#703b2388');oval(x,139,8,2,'#ffd96e')}
    const w=m.lift>.5?5:m.lift<-.5?3:4
-   box(x-w/2,y,w,end-y+1,'#cd7921')
-   box(x-w/2+1,y,w-1,end-y+1,m.leaf?'#ffcf4a':'#d8de68')
+   box(x-w/2,y,w,end-y+1,m.ticket?blends[m.leaf][3]:'#cd7921')
+   box(x-w/2+1,y,w-1,end-y+1,m.ticket?blends[m.leaf][2]:m.leaf?'#ffcf4a':'#d8de68')
    for(let i=0;i<5;i++){
     box(x,y+((t*120+i*15)%(end-y)),1,4,white)
     const f=(t*3+i*.2)%1
@@ -223,6 +227,10 @@ function drawTable(m){
     const q=done?0:1-a.mix
     let dx=x+(r*19+8*a.mix)*Math.sin(v)+a.dx*q
     let dy=y+(r*14+4*a.mix)*Math.cos(v)+a.dy*q
+    if(i%3===0&&animated()&&m.hold&&Math.hypot(x-m.spoon[0],y-m.spoon[1])<50){
+     const air=(t*3+i*.17)%1
+     dy-=4*air*(1-air)*(9+i%14);dx+=(air-.5)*(i%2?21:-21)
+    }
     let b=i%7===1?['#37632e','#76c13c']:i%9===1?['#a63313','#f67530']:i/60<a.mix?foodColors:['#d1aa72','#fff2ca']
     box(dx-2,dy+1,6,4,b[0]);box(dx-2,dy,5,3,b[1]);box(dx,dy,2,1,'#fff4db')
    }
@@ -231,6 +239,12 @@ function drawTable(m){
     stroke(x-4,y-1,x-1,y+2,2,white);stroke(x-1,y+2,x+4,y-4,2,white)
    }
   })
+  if(!cold&&animated())for(let i=0;i<17;i++){
+   const a=i*2.4+Math.sin(i+t)*.06,f=(i*.37+t*.98)%1
+   const x=160+Math.cos(a)*96,y=89+Math.sin(a)*68
+   oval(x,y,1+f*2,1,'#fee589b0')
+   box(x,y-1,2,1,white)
+  }
   if(!cold){steam(93,60);steam(197,42);steam(130,145)}
   const [x,y]=m.spoon
   p.save();p.translate(Math.round(x),Math.round(y));p.rotate(.72)
