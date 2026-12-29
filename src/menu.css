@@ -1,0 +1,46 @@
+
+.shopPixel{display:inline-block;width:78px;aspect-ratio:80/56;flex:none;background:url(assets/storefront.png) 0 var(--track)/800% 1700% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
+.banner .shopPixel{width:156px;filter:drop-shadow(0 4px 1px #44271866)}
+.walkIn .shopPixel{width:67px}.yardCat{left:36%;top:72%;pointer-events:none}.yardCat .shopPixel{width:clamp(64px,7vw,112px);animation-duration:1.75s}
+.streetCat{left:65%;top:72%}#decor .goodsSprite{width:clamp(54px,7vw,110px)}
+.shopLights .lit{transform-origin:center -5px;animation:lanternBreeze 4.5s steps(6,end) infinite}.shopLights .lit:nth-child(even){animation-delay:-1.2s}
+@keyframes lanternBreeze{0%,100%{transform:rotate(-5deg)}45%{transform:rotate(6deg)}}
+.rackLink,.rackTop,.stockTitle,.supplyHelp,.supplyHelp>div,.stockCard header,.paid,.passBar{display:flex;gap:10px;align-items:center}
+.rackLink,.rackTop,.paid{border:2px solid #a46737;box-shadow:inset 0 0 0 2px #fff5ce,0 2px #a36731;border-radius:9px;background:linear-gradient(105deg,#f6cf84,#fff3c9 43%,#ffe7ad);padding:7px 14px}
+.rackLink{margin:14px 0 9px;text-align:left;width:100%;font-size:17px}.rackLink span,.rackTop>div,.paid>div,.stockCard header>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.rackLink strong{font-size:28px}.rackLink small{display:block;color:#795236;margin-top:2px}
+.rackTop{background:linear-gradient(115deg,#e0e9be,#f7edbe);border-color:#7c7744}.rackTop b{font-size:19px;color:#28533c}.rackTop p,.supplyHelp p,.paid p,.trayHint{margin:3px 0 0;font-size:14px;line-height:1.45}
+.rackTop .shopPixel{width:112px}.supplyHelp{justify-content:space-between;padding:9px 0;border-bottom:1px dashed #c7996c}.supplyHelp>div>.shopPixel{width:63px}
+.supplyHelp>.btn{flex:none}.btn.onDuty{background:#d8eac2;color:#305d48;border-color:#4d7857}
+.stockTitle{justify-content:space-between;margin:13px 0 5px}.stockTitle h4{margin:0}.stockGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:9px}
+.stockCard{padding:10px;border:2px solid #d8ab6b;border-radius:10px;background:#fff9df;box-shadow:0 2px #e6bb87}
+.stockCard header{position:static;pointer-events:auto;flex-wrap:nowrap}.stockCard h3{font-size:17px;margin-bottom:1px}.stockCard small{font-size:13px;color:#88532a}.stockCard .miniart,.stockCard .goodsSprite,.stockCard .shopPixel{width:65px;height:46px;object-fit:contain}
+.stockCard header span{min-width:42px;color:#20614a;font-weight:bold;text-align:center;font-size:13px}
+.stockCard header strong{font-size:21px;display:block;line-height:1.2;font-variant-numeric:tabular-nums}
+.labelDot{display:grid;place-items:center;color:#fffbe5;width:38px;height:39px;background:var(--ink);box-shadow:inset 0 -4px #0002,0 2px #5d3728;border:2px solid #633b27;border-radius:4px 4px 10px 10px;font:900 20px var(--serif);text-shadow:1px 1px #522d21}
+.stockCard footer{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}.stockCard footer .btn{padding:6px 9px;flex:1 0 auto;min-height:37px}
+.stockCard.empty header span{color:#a33722}.stockCard.empty{background:#ffedcd}
+.stockCard.off{background:#efe3c9;border-color:#cdb795}.stockCard.off header{filter:grayscale(.65)}
+.stockCard.packed strong{animation:packed .38s steps(5)}
+@keyframes packed{0%{transform:translateY(-9px);color:#c4451c}70%{transform:translateY(3px)}}
+.ordersLog{padding:12px 10px;margin-top:14px;font-size:14px;display:flex;gap:11px;flex-wrap:wrap;overflow-wrap:anywhere;border-top:2px dotted #bb8051}
+.paid{margin:8px 0;padding:4px 9px}.paid .goodsSprite{width:76px}.paid p{margin:0}
+.passBar{justify-content:space-evenly;text-align:center;background:linear-gradient(#fff0c2,#ffd692);border:2px solid #cd9354;padding:18px 8px;margin:18px auto;border-radius:9px;overflow-wrap:anywhere}
+.passBar>div{min-width:0}.passBar>span{display:grid}.passBar>b{white-space:nowrap;color:#925937;font-size:24px;animation:passDish 1s steps(6) infinite}.passBar :is(.shopPixel,.goodsSprite,.miniart){width:110px;max-width:28vw}.pickup .acts{justify-content:center}
+@keyframes passDish{0%{transform:translateX(-5px)}100%{transform:translateX(6px);opacity:.5}}
+@media(max-width:680px){
+ .stockGrid{grid-template-columns:1fr}.stockCard{padding:9px 11px}.rackLink,.rackTop,.supplyHelp,.paid{gap:6px}.rackTop,.rackLink{padding:7px}.rackTop .shopPixel,.paid .goodsSprite{width:60px}.rackTop b{font-size:16px}
+ .rackTop .btn,.supplyHelp>.btn{padding:6px;font-size:14px}.supplyHelp>div>.shopPixel{display:none}
+ .rackTop p,.supplyHelp p,.paid p,.trayHint{font-size:13px}.walkIn .shopPixel{width:47px}.card .shopPixel{width:50px}
+ .yardCat{left:17%;top:76%}.yardPlant{left:85%!important;top:73%!important}.streetCat{left:79%;top:66%}.passBar h3{font-size:16px}
+}
+@media(max-height:530px){.banner .shopPixel{width:94px}.rackTop .shopPixel{width:70px}.passBar{margin:6px auto;padding:5px}.passBar :is(.shopPixel,.goodsSprite,.miniart){width:68px}}
+.yardPlant .shopPixel{width:clamp(54px,7vw,110px)}
+.yardPlant .goodsSprite::after{content:"";position:absolute;bottom:7%;left:33%;width:33%;height:25%;background:linear-gradient(90deg,#326969,#85d5bf 40%,#499495 80%,#295770);border:2px solid #352637;box-shadow:0 -3px #c58939,0 2px #422b20;border-radius:2px 2px 10px 10px}
+.supplyHelp .face{width:48px;flex:none}
+@media(max-width:450px){.supplyHelp .face{display:none}}
+.stockJump{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.stockJump span{font-weight:bold;font-size:14px;color:#28533c}
+.stockJump .btn{min-height:34px;padding:4px 10px}
+@media(max-height:530px){.studying .counter .walkIn .shopPixel{display:none}}
+@media(prefers-reduced-motion:reduce){.shopPixel,.goodsSprite,.shopLights .lit,.stockCard.packed strong,.passBar>b{animation:none}}

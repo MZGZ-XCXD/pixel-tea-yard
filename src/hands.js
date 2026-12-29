@@ -62,7 +62,7 @@ function openTable(m,back){
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
  const action=m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
  const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
- dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
+ dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket&&!m.ticket.plan.walk?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
  <div class="cue"><b id="phase"></b><span id="tip" aria-live="polite"></span></div>
  <div class="serve">${button('重来','redoHands')}${tea?button('回壶重斟','drain','',true):''}${goBtn(action,'deliver',true)}</div>
@@ -171,7 +171,7 @@ function handAction(action){
  if(!m||m.hold)return
  if(action==='redoHands'){
   if(m.ticket){
-   tmp.invitee=m.ticket.id;tmp.pair=m.ticket.pairId
+   if(m.ticket.id>=0)tmp.invitee=m.ticket.id;tmp.pair=m.ticket.pairId
    go(view,arg)
    delete tmp.invitee;delete tmp.pair
    return

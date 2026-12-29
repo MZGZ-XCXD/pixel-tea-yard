@@ -3,6 +3,8 @@ const test=require('node:test'),eq=require('node:assert/strict')
 const {fresh,valid,markLesson,serve,advance,startPrice,shopLock}=require('../src/world')
 const market=require('../src/market')
 const {riverFish}=require('../src/river')
+const menu=require('../src/menu')
+function onlyCrafts(s,k){for(const x of menu.list(s,k))if(x.basic)menu.alter(s,k,x.key,'off')}
 function yard(){
  const s=fresh()
  s.seats=30;s.ferry=[0,0,0,0,0];s.built=[0,1,2,3,4,5];s.known=Array.from({length:16},(_,i)=>i)
@@ -55,12 +57,13 @@ test('送去饭铺的鱼不再挂在茶摊，取回、暂停与卖出都只动�
  eq.equal(d.on,false);eq.equal(d.num,0);serve(s,0);eq.equal(d.sold,0)
  eq.ok(market.stock(s,3,0,false));eq.equal(d.num,1)
  market.stock(s,3,0,true);s.paused=true;eq.equal(serve(s,3),null);eq.equal(d.stock,1)
- s.paused=false;const before=s.coins,r=serve(s,3,false,6)
- eq.equal(r.amt,6+6+16);eq.equal(s.coins,before+28);eq.equal(s.stores[3].net,28)
- eq.equal(s.ledger[0].money,28);eq.match(s.ledger[0].text,/酱烧红鲤/)
- eq.equal(serve(s,3).amt,6);eq.equal(d.sold,1);eq.equal(d.stock,0);eq.ok(valid(s))
+ s.paused=false;onlyCrafts(s,3)
+ const before=s.coins,r=serve(s,3,false,6)
+ eq.equal(r.amt,16);eq.equal(s.coins,before+16);eq.equal(s.stores[3].net,16)
+ eq.equal(s.ledger[0].money,16);eq.match(s.ledger[0].text,/酱烧红鲤/)
+ eq.equal(serve(s,3),null);eq.equal(d.sold,1);eq.equal(d.stock,0);eq.ok(valid(s))
 })
-test('剪花保留根，两席后再开，花铺每笔代卖一枝',()=>{
+test('剪花保留根，两席后再开，花铺只挂单枝时掌柜卖光停单',()=>{
  for(let type=0;type<3;type++){
   const s=yard();s.garden={type,seat:s.seats}
   for(let n=0;n<2;n++){
@@ -68,13 +71,13 @@ test('剪花保留根，两席后再开，花铺每笔代卖一枝',()=>{
    eq.ok(market.cut(s));eq.ok(!market.cut(s));eq.equal(s.garden.type,type)
    eq.ok(market.stock(s,5,type,true))
   }
-  eq.equal(s.harvest.shop[type],2)
+  eq.equal(s.harvest.shop[type],2);onlyCrafts(s,5)
   Object.assign(s.members[1],{stage:3,history:[1,0,0]});s.members[1].work[5]=1
   Object.assign(s.stores[5],{staff:1,auto:true})
   eq.equal(advance(s,17).length,0)
-  eq.equal(advance(s,1)[0].amt,startPrice(s,5)+9)
-  eq.equal(s.harvest.shop[type],1);eq.equal(advance(s,18)[0].extra.money,9)
-  eq.equal(advance(s,18)[0].extra.money,0);eq.ok(valid(s))
+  eq.equal(advance(s,1)[0].amt,9+5)
+  eq.equal(s.harvest.shop[type],1);eq.equal(advance(s,18)[0].sale.price,9)
+  eq.equal(advance(s,18).length,0);eq.ok(valid(s))
  }
 })
 test('饭、酒、装裱原作分店卖，原作不能同时挂院里或卖两次',()=>{
@@ -86,10 +89,10 @@ test('饭、酒、装裱原作分店卖，原作不能同时挂院里或卖两�
  eq.ok(market.stock(s,3,0,true));eq.ok(market.stock(s,6,1,true))
  eq.ok(market.stock(s,4,0,true));eq.ok(!a.hung);eq.ok(valid(s))
  eq.ok(market.stock(s,4,0,false));eq.equal(serve(s,4).extra.money,0)
- market.stock(s,4,0,true);eq.equal(serve(s,4).extra.money,24);eq.ok(a.sold)
- eq.ok(!market.stock(s,4,0,true));eq.equal(serve(s,4).extra.money,0)
- eq.equal(serve(s,6).extra.money,10);eq.ok(s.soldDrink);eq.equal(s.shopSales,0)
- eq.equal(serve(s,3).extra.money,6);eq.equal(food.num,1);eq.equal(s.shopSales,1);eq.ok(valid(s))
+ market.stock(s,4,0,true);[3,4,6].forEach(k=>onlyCrafts(s,k));eq.equal(serve(s,4).amt,24);eq.ok(a.sold)
+ eq.ok(!market.stock(s,4,0,true));eq.equal(serve(s,4),null)
+ eq.equal(serve(s,6).amt,10);eq.ok(s.soldDrink);eq.equal(s.shopSales,0)
+ eq.equal(serve(s,3).amt,6);eq.equal(food.num,1);eq.equal(s.shopSales,1);eq.ok(valid(s))
 })
 test('留座、钓点与棋谱只在对应店铺结账，重复玩不重复叠加',()=>{
  const s=yard()

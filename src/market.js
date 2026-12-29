@@ -67,39 +67,14 @@ const market=(()=>{
   }
   return true
  }
- function next(s,k){
-  if(k===5){
-   const i=s.harvest?.shop.findIndex(n=>n>0)
-   if(i>=0)return {i,name:flowers[i]+'一枝',price:9,icon:i+2}
-  }else if(k===4){
-   const i=s.paintings.findIndex(a=>a.listed&&!a.sold)
-   if(i>=0)return {i,name:'《'+s.paintings[i].name+'》',price:24,icon:5}
-  }else if(k===3||k===6){
-   const i=s.dishes.findIndex(d=>d.stock&&atShop(d)===k)
-   if(i>=0)return {i,name:s.dishes[i].name,price:s.dishes[i].price,icon:s.dishes[i].recipe!=null?1:5}
-  }
-  return null
- }
  function settle(s,k){
   let money=0,text=''
-  const sale=next(s,k)
-  if(sale){
-   const i=sale.i
-   if(k===5)s.harvest.shop[i]--
-   if(k===4)Object.assign(s.paintings[i],{listed:false,sold:true,hung:false})
-   if(k===3||k===6){
-    const d=s.dishes[i];d.stock--;d.sold++
-    if(k===3)s.shopSales++
-    else s.soldDrink=true
-   }
-   money+=sale.price;text+=' · 卖出'+sale.name+' +'+sale.price+' 文'
-  }
   leads.forEach(([shop,label,fee],i)=>{
    if(k!==shop||!s.harvest?.leads[i])return
    s.harvest.leads[i]=0
    money+=fee;text+=' · '+label+' +'+fee+' 文'
   })
-  return {money,text,sale}
+  return {money,text}
  }
  function validStock(s){
   const num=n=>Number.isSafeInteger(n)&&n>=0
@@ -116,6 +91,6 @@ const market=(()=>{
    return num(d.recipe)&&prices[d.recipe]===d.price&&!d.tea&&!d.drink&&d.sign===4&&fish.some((_,i)=>d.name===dishName(i,d.recipe))
   })
  }
- return {fish,flowers,recipe,prices,leads,bag,lead,land,decide,cut,dishName,canCook,cook,atShop,stock,next,settle,validStock}
+ return {fish,flowers,recipe,prices,leads,bag,lead,land,decide,cut,dishName,canCook,cook,atShop,stock,settle,validStock}
 })()
 if(typeof module!=='undefined')module.exports=market

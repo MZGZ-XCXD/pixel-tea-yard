@@ -84,7 +84,7 @@ function shopPages(k){
 }
 panels.slips=function(k){
  dialog('街坊簿 · 街铺旧单',`<div class="shopTabs">${places.slice(1).map(([name],i)=>button(name,'slips:'+(i+1),k===i+1?'mini go':'mini')).join('')}</div>
- <h4>${places[k][0]}</h4>${shopPages(k)}${acts(button('看茶摊街坊','town'))}`,'town')
+ <h4>${places[k][0]}</h4>${receipts(k)}${shopPages(k)}${acts(button('看茶摊街坊','town'))}`,'town')
 }
 function lookUp(){
  if(!checkTicket()||hand?.hold||ticket.pressing||$('openBook'))return

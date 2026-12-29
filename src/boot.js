@@ -6,8 +6,8 @@ function music(){
 }
 function finishOrder(i,good,detail=''){
  if(view!=='order'||arg!==i)return
- const first=!s.seats,r=serve(s,i,good)
- if(!r)return go('tea')
+ const first=!s.seats,r=serve(s,i,good,0,ticket?.plan)
+ if(!r)return go('rack',i)
  tmp.result={k:i,r,worker:s.stores[i].staff,name:detail+places[i][0]+(good&&!first?' · 客人很满意，多付了 2 文':' · 客人已结账')}
  return change('result')
 }
@@ -16,6 +16,8 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'jumpStock':return document.querySelector(i?'.stockTitle':'.supplyHelp')?.scrollIntoView({block:'start'})
+ case 'baseOff':case 'itemOff':case 'prep':case 'allow':case 'batch':case 'assist':return deskStock(action,i,j)
  case 'keepFish':case 'letGo':case 'recipeFish':case 'cutStem':case 'keepBloom':case 'sendStock':case 'recall':return marketClick(action,i,j)
  case 'peek':return lookUp()
  case 'chat':return hearChat(i)
@@ -53,7 +55,7 @@ function click(action,i,j,b){
  const p=s.stores[i],worker=p.staff,m=s.members[worker]
  if(!m||m.stage!==2||!m.work[i]||s.paused)return
  let r=serve(s,i,best(worker,i))
- if(!r)return
+ if(!r)return go('rack',i)
  let line=[
  ['阿禾翻开小册子，给老客添了半盏茶。','阿禾先安顿好客人，才抬头朝你笑。'],
  ['小满把常用的物件又挪低了一格。','小满把柜台分了高低两层，取用很顺手。'],
@@ -141,22 +143,23 @@ function tick(now){
  if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
  const oldSeats=s.seats
  let events=advance(s,dt)
- if(events.length){save();update()
+ if(events.length||events.prepared){save();update()
  if(view==='wine'&&s.brewing&&s.seats!==oldSeats&&oldSeats<s.brewing.seat+2)go('wine',0,true)
  if(view==='arts'&&events.some(e=>e.learned>=0||e.extra.money))go(view,arg,true)
  if(['tea','shop','rack','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
- const sold=events.find(e=>e.extra.sale)
- if(sold)alertMsg('掌柜卖了'+sold.extra.sale.name+'，另收 '+sold.extra.sale.price+' 文。')
+ const sold=events.find(e=>!e.sale.basic)
+ if(sold)alertMsg(sold.sale.who+'买了'+sold.sale.name+'，收了 '+sold.amt+' 文。')
+ else if(events.prepared&&view==='rack')alertMsg('补好了'+events.prepared[0].prepared+'。')
  const unlocked=events.find(e=>e.learned>=0)
- if(!view&&(!sold||unlocked))alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
+ if(events.length&&!view&&(!sold||unlocked))alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
  }
  s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
  }
- if(now-lastSave>5000&&s.stores.some(p=>p.auto)){lastSave=now;save()}
+ if(now-lastSave>5000&&s.stores.some(p=>p.auto||p.supply?.assist)){lastSave=now;save()}
 }
 addEventListener('resize',()=>{releaseHand(hand);resize();guideSync(true)})
 addEventListener('blur',()=>releaseHand(hand))
-function saveActive(){if(s.stores.some(p=>p.auto))save()}
+function saveActive(){if(s.stores.some(p=>p.auto||p.supply?.assist))save()}
 addEventListener('pagehide',saveActive)
 document.addEventListener('visibilitychange',()=>{prev=performance.now();if(document.hidden){releaseHand(hand);saveActive();$('qin').pause()}music()})
 bindGuide();readSave();resize();restoreGuide();requestAnimationFrame(tick)

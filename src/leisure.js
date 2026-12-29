@@ -47,10 +47,10 @@ const rests={
  let rows=s.dishes.map((d,i)=>{
  const who=guests[d.sign],target=builds[d.sign][4]
  let buy=has(s,d.sign)?goBtn(d.on?'取下菜牌':d.trial?'请他来':d.tasted?'挂到'+target:'请'+who+'尝尝',d.trial?'sign:'+d.sign:'offer:'+i,d.num===0):button('修'+builds[d.sign][0],'build')
- return `<div class="card" id="dish${i}"><div class="row">${d.recipe!=null?sprite(1):icon(d.tea?0:d.drink?1:8)}<div class="grow"><h3>${esc(d.name)} × ${d.num}</h3>${who}喜欢 · 每份 ${d.price} 文${d.stock?' · 店里 '+d.stock:''} · 卖过 ${d.sold} 份</div></div>
+ return `<div class="card" id="dish${i}"><div class="row">${d.recipe===0?pixel(16):d.recipe!=null?sprite(1):pixel(d.tea?0:d.drink?6:3)}<div class="grow"><h3>${esc(d.name)} × ${d.num}</h3>${who}喜欢 · 每份 ${d.price} 文${d.stock?' · 店里 '+d.stock:''} · 卖过 ${d.sold} 份</div></div>
  <p>${d.on?'正在卖给'+who:d.trial?'下次留桌试味':d.tasted?'客人尝过，可以挂牌':'还没尝过'} · ${has(s,d.sign)?target:'先修'+builds[d.sign][0]}</p>${acts(shelfButtons(market.atShop(d),i,d.num,d.stock),buy,d.on?button('请他来','sign:'+d.sign):'')}</div>`
  }).join('')
- dialog('小菜牌 · 卖给熟客',note('在茶摊卖，先请客人尝，下一回再挂牌。每块招牌只卖一样。铺子开张后，也能直接把饭菜或酒送去卖。')+(rows||'<p>先自己泡一杯茶，或去灶房做一碗饭吧。</p>')+acts(button('去做一份','arts'),button('接客','tea')))
+ dialog('小菜牌 · 卖给熟客',note('在茶摊卖，先请客人尝，下一回再挂牌。每块招牌只卖一样。取货时单独结账，不再加收茶钱。铺子开张后，也能直接把饭菜或酒送去卖。')+(rows||'<p>先自己泡一杯茶，或去灶房做一碗饭吧。</p>')+acts(button('去做一份','arts'),button('接客','tea')))
  },
  chess(){
  const game=s.chess,v=win(game)

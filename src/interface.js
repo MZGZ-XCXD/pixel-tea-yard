@@ -80,15 +80,16 @@ function update(){
   points+=pin(skill(s,2)?'去钓鱼':has(s,1)?'等船来':'修木台',right,portrait?64:short?52:55,skill(s,2)?'fish':has(s,1)?'tea':'build')
   if(id>=0)points+=pin(face(id)+'聊一聊',portrait?49:58,portrait?76:74,'story:'+id,'main')
   const hanging=s.paintings.find(a=>a.hung&&!a.sold)
-  $('decor').innerHTML=(hanging?`<img class="hung" style="left:${portrait?72:62}%;top:52%" src="${hanging.pic}">`:'')+(s.garden?`<b style="font-size:clamp(26px,3vw,46px);left:27%;top:68%">${s.seats>=s.garden.seat+2?['🌸','🌻','🌷'][s.garden.type]:'🌱'}</b>`:'')
+  $('decor').innerHTML=(hanging?`<img class="hung" style="left:${portrait?72:62}%;top:52%" src="${hanging.pic}">`:'')+(s.garden?`<b class="yardPlant" style="left:25%;top:69%">${s.seats>=s.garden.seat+2?sprite(s.garden.type+2):pixel(11)}</b>`:'')
  }
- if(s.street)$('decor').innerHTML='<div class="shopLights">'+s.stores.slice(1).map((p,i)=>'<span class="'+(p.open?'lit':'')+'">'+['竿','棋','饭','笺','花','酒'][i]+'</span>').join('')+'</div>'
+ if(!s.street&&s.seats)$('decor').innerHTML+='<span class="yardCat">'+pixel(8)+'</span>'
+ if(s.street)$('decor').innerHTML='<span class="yardCat streetCat">'+pixel(8)+'</span><div class="shopLights">'+s.stores.slice(1).map((p,i)=>'<span class="'+(p.open?'lit':'')+'">'+['竿','棋','饭','笺','花','酒'][i]+'</span>').join('')+'</div>'
  $('points').innerHTML=points
  if($('purse'))$('purse').textContent=s.coins
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。点「聊两句」听听家常。熟人说「老样子」，翻街坊簿看他认过哪一回。合上簿子继续做，手上的活还在。</p><h4>记住街坊的喜好</h4><p>在「街坊簿」点熟人的名字，再见面、听过托付的下文，都有新话可聊。街铺的旧单按店分开记。亲手做对客人自己常点的那一份，他才会说下回照旧。临时换口味、替人捎带和拼桌都另记。照常接单和掌柜代办只记生意。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>把小院的东西拿去卖</h4><p>钓到鱼可以放生，也可以装篓。学会煮饭后，从鱼篓里挑鱼下锅。花开了能剪一枝，两席茶后再开。饭菜、酒、花和字画，送到对应的铺子，下一单就能卖一件。没卖掉的随时能取回。掌柜只卖你送去的东西。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。点「聊两句」听听家常。熟人说「老样子」，翻街坊簿看他认过哪一回。合上簿子继续做，手上的活还在。</p><h4>记住街坊的喜好</h4><p>在「街坊簿」点熟人的名字，再见面、听过托付的下文，都有新话可聊。街铺的旧单按店分开记。亲手做对客人自己常点的那一份，他才会说下回照旧。临时换口味、替人捎带和拼桌都另记。照常接单和掌柜代办只记生意。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>把小院的东西拿去卖</h4><p>钓到鱼可以放生，也可以装篓。学会煮饭后，从鱼篓里挑鱼下锅。花开了能剪一枝，两席茶后再开。饭菜、酒、花和字画，送到对应的铺子，让客人自己挑。原作卖出后留一份在画册里。</p><h4>今天卖什么</h4><p>进店点「备货」，撤牌就能留着不卖。客人照口味挑有货的，结一单只卖一份。常备货用完自己备，院里的出品得亲手做。茶摊接到熟客预订，这一席只卖他订的那份。</p><p>和伙计谈过心事，在这家店带着做过一单，就能让他补货。每十秒照看一样，常备货剩一份或卖光了添三份。另点「准许代补」，他才会从手里取一份补上卖光的货。原作只由你送去。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
@@ -101,16 +102,17 @@ const panels={
  },
  order(k){
  if(!s.stores[k]?.open||s.paused){go('tea');return}
+ if(!k&&!s.seats&&!menu.select(s,0))return outOfStock(k)
  if(k===0&&!s.seats)return openTable(teaRound(0),'tea')
  return openTicket(k)
  },
  result(){
  let {k,r,name,worker}=tmp.result
  const id=pending()
- dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${r.extra?.sale?' · 本单 '+(r.amt-r.extra.money)+' 文':esc(r.note)}</p></div></div>
- ${r.extra?.sale?saleCopy(r.extra.sale,k):''}
+ dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
+ ${saleCopy(r.sale,k)}
  ${ticketResult(tmp.result.ticket)}
-  ${k&&s.stores[k].orders===1?note(errands[k].first):''}
+  ${k&&r.sale.basic&&s.stores[k].orders===1&&r.sale.who===jobList[k][0][0]?note(errands[k].first):''}
  ${worker>=0?`<div class="card row">${avatar(worker)}<div><b>${folks[worker].name}</b> · 跟做了 ${s.members[worker].work[k]} 单<p>${progress(worker)}</p></div></div>`:''}
  ${r.freshArt?`<h4>新学会了 · ${r.freshArt}</h4>${r.learned>0?goBtn('跟'+folks[mentorFor(r.learned)].name+'学'+r.freshArt,hobbyPath[r.learned]):''}`:''}
  ${id>=0?`<div class="card row">${avatar(id)}<div class="grow"><b>${folks[id].name}在等你</b><p>${folks[id].title[s.members[id].stage]}</p></div>${goBtn('聊一聊','story:'+id)}</div>`:''}
@@ -125,12 +127,12 @@ const panels={
  shops(){
  dialog('青溪街 · 铺子',note('街铺的单子不算茶席。开第一家前，茶摊要接满五席。每新开一家，下家开张前再接三席茶。')+`<div class="cards">${places.map(([name,ic,desc,story,cost],i)=>{
  let p=s.stores[i]
- return `<button class="card" data-do="${i?'shop:'+i:'tea'}"><div class="row">${icon(ic)}<h3>${name}</h3></div><p>${p.open?staffName(i)+' · '+(p.auto?'掌柜照看':p.orders+' 单已结'):shopLock(s,i)||'有开店的消息了'}</p>${tag(p.open?'进店看看 ›':cost+' 文 · 看详情',p.open)}</button>`
+ return `<button class="card" data-do="${i?'shop:'+i:'tea'}"><div class="row">${pixel(i)}<h3>${name}</h3></div><p>${p.open?staffName(i)+' · '+(p.auto?'掌柜照看':p.orders+' 单已结'):shopLock(s,i)||'有开店的消息了'}</p>${tag(p.open?'进店看看 ›':cost+' 文 · 看详情',p.open)}</button>`
  }).join('')}</div>`+acts(button('渡口主线','crossing'),button('伙计分工','team'),button('回到院里','home')),'',true)
  },
  shop(k){
  const [name,ic,desc]=places[k],p=s.stores[k]
- dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4>`+shopOffer(k)+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${shopShelf(k)}${autoBox(k)}${invitationFor(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'),button('街坊簿','town'))}${nextChapterLink()}`:''),'shops')
+ dialog(name,`<div class="banner streetArt">${pixel(k)}</div><h4>${desc}</h4>`+shopOffer(k)+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${shopShelf(k)}${autoBox(k)}${invitationFor(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'),button('街坊簿','town'))}${nextChapterLink()}`:''),'shops')
  },
  party(){
  let lock=partyLock(s)
@@ -153,7 +155,7 @@ function sideWork(k){
 }
 function autoBox(k){
  let p=s.stores[k],m=s.members[p.staff]
- return `<div class="block" style="margin-top:10px">${!m?'暂时由你自己照料。请伙计来，就能带着他学做生意。':`<div class="row">${avatar(p.staff)}<div class="grow"><b>${staffName(k)}</b> ${expBonus(s,k)?tag('拿手 +'+expBonus(s,k)+' 文',true):''}<p>${m.stage<3?progress(p.staff):!canAuto(s,k)?'在这家新店里，先跟着做一单。':p.auto?'照常接客，离开页面暂停。':'做过这里的活，能独立当班。'}</p></div></div>${p.auto?`<div class="meter"><i id="clock${k}" style="width:${p.elapsed/(k?18:14)*100}%"></i></div>`:''}${acts(sideWork(k),canAuto(s,k)?goBtn(p.auto?'下一单我来':'交给掌柜','auto:'+k):'',button(nextStory(s,p.staff)>=0?'聊一聊':'看看经历',(nextStory(s,p.staff)>=0?'story:':'person:')+p.staff))}`}</div>`
+ return `<div class="block" style="margin-top:10px">${!m?'暂时由你自己照料。请伙计来，就能带着他学做生意。':`<div class="row">${avatar(p.staff)}<div class="grow"><b>${staffName(k)}</b> ${expBonus(s,k)?tag('拿手 +'+expBonus(s,k)+' 文',true):''}<p>${m.stage<3?progress(p.staff):!canAuto(s,k)?'在这家新店里，先跟着做一单。':p.auto?'照常接客，离开页面暂停。':'做过这里的活，能独立当班。'}</p></div></div>${p.auto?`<div class="meter"><i id="clock${k}" style="width:${p.elapsed/(k?18:14)*100}%"></i></div>`:''}${acts(sideWork(k),shiftButton(k),canAuto(s,k)?goBtn(p.auto?'下一单我来':'交给掌柜','auto:'+k):'',button(nextStory(s,p.staff)>=0?'聊一聊':'看看经历',(nextStory(s,p.staff)>=0?'story:':'person:')+p.staff))}`}</div>`
 }
 Object.assign(panels,{
  team(){
@@ -163,7 +165,7 @@ Object.assign(panels,{
  }).join('')}</div>`+acts(button('各店分工','roster'),button('回茶摊','tea')),'',true)
  },
  roster(){
- dialog('各店分工',s.stores.map((p,k)=>p.open?`<div class="card"><div class="row">${icon(places[k][1])}<div class="grow"><h3>${places[k][0]}</h3><p>${staffName(k)} · ${p.auto?'自动接客':'亲自照看'}</p></div>${button('派人','staff:'+k)}</div>${acts(button('自己接单','order:'+k),canAuto(s,k)?goBtn(p.auto?'收回钥匙':'交班','auto:'+k):p.staff>=0?button('看看经历','person:'+p.staff):'')}</div>`:'').join('')+acts(goBtn('所有能交班的照旧开','all'),button('各店停下等我','stop')),'team')
+ dialog('各店分工',s.stores.map((p,k)=>p.open?`<div class="card"><div class="row">${icon(places[k][1])}<div class="grow"><h3>${places[k][0]}</h3><p>${staffName(k)} · ${p.auto?'自动接客':'亲自照看'}</p></div>${button('派人','staff:'+k)}</div>${acts(button('自己接单','order:'+k),button(rackTitles[k]+'与备货','rack:'+k),shiftButton(k),canAuto(s,k)?goBtn(p.auto?'收回钥匙':'交班','auto:'+k):p.staff>=0?button('看看经历','person:'+p.staff):'')}</div>`:'').join('')+acts(goBtn('所有能交班的照旧开','all'),button('各店停止接客','stop')),'team')
  },
  person(i){
  let f=folks[i],m=s.members[i],k=job(s,i),n=nextStory(s,i)
@@ -182,7 +184,7 @@ Object.assign(panels,{
  },
  ask(i){
  let k=tmp.to,j=job(s,i),other=s.stores[k]?.staff??-1,dest=k<0?'回院歇息':'去'+places[k][0]
- dialog('确认分工',`<div class="talk">${face(i)}<div><h3>${folks[i].name}${dest}</h3><p>${other>=0?folks[other].name+(j>=0?'换到'+places[j][0]:'回院歇息')+'。':j>=0?'原来的店由你照料。':'这家店就有人帮忙了。'}</p>${k>=0&&best(i,k)?tag('拿手活，每单多收 '+(s.members[i].stage===3?5:3)+' 文',true):''}</div></div>${note('保留两人的学艺进度。换岗后相关店铺先停下自动接客，未结的自动单不计钱。做过这家店的掌柜可以直接重新交班。')}${acts(goBtn('确认安排','move:'+i),button('取消','person:'+i))}`,'team')
+ dialog('确认分工',`<div class="talk">${face(i)}<div><h3>${folks[i].name}${dest}</h3><p>${other>=0?folks[other].name+(j>=0?'换到'+places[j][0]:'回院歇息')+'。':j>=0?'原来的店由你照料。':'这家店就有人帮忙了。'}</p>${k>=0&&best(i,k)?tag('拿手活，每单多收 '+(s.members[i].stage===3?5:3)+' 文',true):''}</div></div>${note('保留两人的学艺进度。换岗后相关店铺先停下自动接客和补货，未结的自动单不计钱。做过这家店的掌柜可以直接重新交班。')}${acts(goBtn('确认安排','move:'+i),button('取消','person:'+i))}`,'team')
  },
  story(i){
  let n=nextStory(s,i);if(n<0){go('team');return}
@@ -210,6 +212,6 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>鱼篓和花篮。提竿后自己选放生或带回。鱼在抄网里等你。学会煮饭，到鱼篓挑一尾，让老陆带你下锅。淋油和调酱各添一种做法。窗下的花能剪一枝，过两席再开。</p><p>饭菜、花、字画和酒能送到各自的铺里。下一单卖一件，掌柜也能代卖。没开店时，鱼菜可以先在茶摊试味、挂牌。钓点给竿铺招客，下完棋留张棋谱，云手和琴声也能招来茶客。</p><p>改进 PTY-010。新增烹鱼和剪花两堂传习。旧档放生数保留，鱼篓从空篓开始。</p><h3>v0.8.0 · 2026 年 12 月 29 日</h3><p>一池春水。按住水面挑落点，松手抛竿。红尖儿刚动，先别提。等它沉下去，再点水面。近处和远处能遇见不同的鱼，错过一回，饵还在。</p><p>去石坪跟着练云手，想看清哪一步就停在哪儿。窗边的花会发芽、打苞，浇水随意。琴有七根弦，手指可以从弦上扫过去。</p><p>泡茶、掌勺、落子、写画、题诗、盖印、扎花和调酒都添了细节。修复远抛时水纹偏离浮漂的问题 PTY-009。在设置里能减少动态。旧存档可接着玩。</p><h3>v0.7.0 · 2026 年 12 月 29 日</h3><p>“老样子。”八位街坊各有三段闲话，初次见面、再来喝茶、听完托付的下文，慢慢聊熟。六间街铺的老客也会再来，讲讲上回的事。</p><p>点「翻街坊簿」看眼前这位客人亲口认过的做法和最近三笔。合上还能接着斟茶、翻锅。没做对、替人捎带、临时换口味都不会改掉老样子。点「街坊簿 → 街铺旧单」按店查。</p><p>改进 PTY-008，修复 PTY-005。旧档保留原来的茶名和赏钱，没记过的浓淡和分量，下回亲手招待再记。</p><h3>v0.6.0 · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>今日菜牌。七家店都能自己挂牌、撤牌和补货。客人挑有货的点，一回只卖一份。茶摊的熟客来取预订，单独结账。店里能看最近三单。</p><p>伙计谈过心、在这家做过一单，就能替你备常备货。自制酒菜和花枝得先准许代补，手里有才补。原作只由你送。阿禾添了两堂传习。</p><p>新增十七组像素动画。改进 PTY-011，修正小屏横放时竿铺引导挡住操作区的问题。旧档保留店里的货，每款常备茶先备六份，街铺常备货各三份。</p><h3>v0.9.0 · 2026 年 12 月 29 日</h3><p>鱼篓和花篮。提竿后自己选放生或带回。鱼在抄网里等你。学会煮饭，到鱼篓挑一尾，让老陆带你下锅。淋油和调酱各添一种做法。窗下的花能剪一枝，过两席再开。</p><p>饭菜、花、字画和酒能送到各自的铺里。下一单卖一件，掌柜也能代卖。没开店时，鱼菜可以先在茶摊试味、挂牌。钓点给竿铺招客，下完棋留张棋谱，云手和琴声也能招来茶客。</p><p>改进 PTY-010。新增烹鱼和剪花两堂传习。旧档放生数保留，鱼篓从空篓开始。</p><h3>v0.8.0 · 2026 年 12 月 29 日</h3><p>一池春水。按住水面挑落点，松手抛竿。红尖儿刚动，先别提。等它沉下去，再点水面。近处和远处能遇见不同的鱼，错过一回，饵还在。</p><p>去石坪跟着练云手，想看清哪一步就停在哪儿。窗边的花会发芽、打苞，浇水随意。琴有七根弦，手指可以从弦上扫过去。</p><p>泡茶、掌勺、落子、写画、题诗、盖印、扎花和调酒都添了细节。修复远抛时水纹偏离浮漂的问题 PTY-009。在设置里能减少动态。旧存档可接着玩。</p><h3>v0.7.0 · 2026 年 12 月 29 日</h3><p>“老样子。”八位街坊各有三段闲话，初次见面、再来喝茶、听完托付的下文，慢慢聊熟。六间街铺的老客也会再来，讲讲上回的事。</p><p>点「翻街坊簿」看眼前这位客人亲口认过的做法和最近三笔。合上还能接着斟茶、翻锅。没做对、替人捎带、临时换口味都不会改掉老样子。点「街坊簿 → 街铺旧单」按店查。</p><p>改进 PTY-008，修复 PTY-005。旧档保留原来的茶名和赏钱，没记过的浓淡和分量，下回亲手招待再记。</p><h3>v0.6.0 · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })

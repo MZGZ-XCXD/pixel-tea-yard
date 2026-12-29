@@ -5,24 +5,92 @@ function cargoCard(icon,title,copy,buttons=''){
 }
 const shopWords=['茶摊','竿铺','棋铺','饭铺','笺画铺','花铺','酒坊']
 function shelfButtons(k,i,n,listed){
- if(!s.stores[k].open)return ''
+ if(!k||!s.stores[k].open)return ''
+ if(view==='rack')return (n?button('送一份','sendStock:'+k+':'+i,'mini go'):'')+(listed?button('取回','recall:'+k+':'+i,'mini'):'')
  const unit=k===5?'一枝':k===6?'一壶':k===4?'原作':'一份'
  return (n?goBtn('送'+unit+'去'+shopWords[k],'sendStock:'+k+':'+i):'')+
   (listed?button('从'+shopWords[k]+'取回'+unit,'recall:'+k+':'+i):'')
 }
-function saleHint(k){
- const sale=market.next(s,k)
- return sale?'下一单先卖'+esc(sale.name)+'，另收 '+sale.price+' 文。':''
+
+const rackTitles=['茶单','竿架','棋谱架','菜牌','画架','花架','酒牌']
+function pixel(row){return `<i aria-hidden="true" class="shopPixel" style="--track:${row*6.25}%"></i>`}
+function portraitOf(x,k){
+ if(x.pic)return `<img class="miniart" src="${x.pic}" alt="待售原作">`
+ if(x.recipe===0)return pixel(16)
+ if(k===3&&x.basic)return pixel(12+x.i)
+ if(x.icon||x.recipe!=null)return sprite(x.icon||1)
+ return pixel(x.pickup?k||3:k)
 }
 function guestsWaiting(k){
  return market.leads.map(([shop,text,fee],i)=>shop===k&&s.harvest?.leads[i]?['晨练师傅留了座','听琴的茶客留了座','有人打听钓点','有人想借棋谱'][i]+'，下一单多收 '+fee+' 文。':'').join('')
 }
+function stockBrief(rows){
+ const selling=rows.filter(menu.available),gone=rows.filter(x=>x.on&&!x.count&&(x.basic||x.allow||!x.left&&!x.pic&&x.key[0]!=='f')).length
+ return (selling.length?selling.length+' 样在卖':'暂时没货可卖')+(gone?' · '+gone+' 样售罄':'')
+}
 function shopShelf(k){
- const extra=guestsWaiting(k)+saleHint(k)
- return (extra?`<p class="tradeNote">${extra}</p>`:'')+(
-  k>=3?button(['','','','饭铺菜牌','铺里挂画','花架','酒架'][k]+' ›','rack:'+k,'mini'):
-  k===1&&skill(s,2)?button('去木台试竿','fish','mini'):
-  k===2&&skill(s,1)?button('去树下留棋谱','chess','mini'):'')
+ const p=s.stores[k],ready=!k&&menu.pickup(s),extra=guestsWaiting(k)
+ return `<button type="button" class="rackLink" data-do="rack:${k}">${pixel(k)}<span><b>${rackTitles[k]}与备货</b><small>${stockBrief(menu.list(s,k))}${p.supply?.assist?' · 有人补货':''}</small></span><strong>›</strong></button>`+
+ (ready?`<p class="tradeNote">${ready.who}来取${esc(ready.name)}，这一席只收这份的钱。想先沏茶，可以摆散座。</p>`:extra?`<p class="tradeNote">${extra}</p>`:'')+
+ (k===1&&skill(s,2)?button('去木台试竿','fish','mini'):k===2&&skill(s,1)?button('去树下留棋谱','chess','mini'):'')
+}
+function shiftButton(k){
+ const p=s.stores[k]
+ return menu.ready(s,k)?button(p.supply?.assist?'停下补货':'让'+folks[p.staff].name+'补货','assist:'+k,p.supply?.assist?'onDuty':''):''
+}
+function receipts(k){
+ const h=s.stores[k].supply?.history
+ return h?.length?`<div class="ordersLog"><b>近三单</b>${h.map(x=>`<span>${esc(x.who)} · ${esc(x.name)}</span>`).join('')}</div>`:''
+}
+function rackCard(x,k){
+ const b=x.basic,qty=x.count,ready=menu.ready(s,k),price=b?startPrice(s,k):x.price+expBonus(s,k)
+ const state=!x.on?'已撤下':qty?'在售':!b&&x.left&&!x.allow?'待上架':'售罄'
+ const choices=!b&&!qty&&!x.left?button(k===5?'去种花':k===6?'去酿酒':x.recipe!=null?'去鱼篓':'去灶房',k===5?'flower':k===6?'wine':x.recipe!=null?'creel':'cook:5','mini'):b?button(qty===9?'已备足':'备 '+Math.min(3,9-qty)+' 份','prep:'+k+':'+x.i,'mini',qty>=9):shelfButtons(k,x.i,x.left,qty)
+ const toggler=x.pic?'':button(x.on?'撤牌':'挂牌',(b?'baseOff:':'itemOff:')+k+':'+x.i,x.on?'mini':'go mini')
+ const help=b||x.pic||!ready?'':button(x.allow?'取消代补':'准许代补','allow:'+k+':'+x.i,x.allow?'onDuty mini':'mini')
+ return `<article class="stockCard ${!x.on?'off':!qty?'empty':''}" data-sku="${x.key}">
+ <header>${b&&k!==3?`<i class="labelDot" style="--ink:${!k?blends[x.i][3]:['#9f4128','#48836c','#5d6487','#b17828','#9e5160'][x.i]}">${x.name[0]}</i>`:portraitOf(x,k)}
+ <div><h3>${esc(x.name)}</h3><small>${price} 文${b?'起':''}${!b?' · 手里 '+x.left:''}</small></div>
+ <span>${state}<strong>${qty}</strong></span></header>
+ ${x.hold&&x.allow?'<small>等茶摊的试味或预订结束再补。</small>':''}
+ <footer>${choices}${toggler}${help}</footer></article>`
+}
+function fillRack(k){
+ const p=s.stores[k],r=menu.ready(s,k),on=p.supply?.assist
+ const rows=menu.list(s,k),basics=rows.filter(x=>x.basic),made=rows.filter(x=>!x.basic&&(k!==5||x.count||x.left||x.allow||!x.on))
+ const offered=basics.some(x=>x.on),ok=rows.some(menu.available)||(!k&&menu.pickup(s))
+ const action=s.paused?goBtn('全院开张','pause'):goBtn(p.auto?'接手这一单':'亲自接一单','order:'+k,!ok)
+ const top=`<div class="rackTop">${pixel(!ok?9:k)}<div><b>${stockBrief(rows)}</b><p>只卖挂着牌的现货。撤牌会留着货。</p></div>${action}</div>`
+ const helper=`<section class="supplyHelp"><div>${on?face(p.staff):pixel(7)}<div><b>${on?folks[p.staff].name+'在补货':r?'备货交给谁':'伙计也能补货'}</b>
+ <p>${r?'每十秒照看一样。常备货剩一份或卖光了，补三份。':'伙计谈过心事，跟你在这家做过一单，就能帮你备货。'}${s.paused?'歇业中，补货也停了。':''}</p></div></div>${r?shiftButton(k):button('安排伙计','staff:'+k,'mini')}</section>`
+ const personal=k<3?'':`<h4>小院出品</h4><p class="trayHint">${k===4?'原作只卖一次，送来就挂牌，取回就撤牌。':'送到店里才有货可卖。准许代补后，卖光了伙计会从你手里拿一份。'}</p>`+
+  (made.length?`<div class="stockGrid">${made.map(x=>rackCard(x,k)).join('')}</div>`:'')+
+  acts(shelfExtras(k),k===3||k===6?button('小菜牌','goods'):'')
+ const stock=`<div class="stockTitle"><h4>常备货</h4>${button(offered?'撤下全部常备货':'常备货全部挂牌','batch:'+k,'mini')}</div>
+ <p class="trayHint">每样最多备九份，自己备货不花钱。${!k&&s.seats<7?'满五席、七席各添两罐。':''}</p>
+ <div class="stockGrid">${basics.map(x=>rackCard(x,k)).join('')}</div>`
+ const jump=made.length>2?'<div class="stockJump"><span>翻到</span>'+button('常备货','jumpStock:1','mini')+button('小院出品','jumpStock:0','mini')+'</div>':''
+ dialog(shopWords[k]+' · '+rackTitles[k],top+jump+helper+personal+stock+receipts(k),k?'shop:'+k:'tea',true)
+}
+function deskStock(action,k,i){
+ const p=s.stores[k]
+ if(!p?.open)return
+ if(action==='assist'){
+  if(!menu.shift(s,k))return
+  sync();alertMsg(p.supply.assist?'只补挂了牌的货，歇业时停手。':'伙计停下补货了。')
+  return
+ }
+ if(view!=='rack'||arg!==k)return
+ if(action==='batch'){
+  const rows=menu.list(s,k).filter(x=>x.basic),off=rows.some(x=>x.on)
+  for(const x of rows)if(x.on===off)menu.alter(s,k,x.key,'off')
+ }else{
+  const key=(action==='baseOff'||action==='prep'?'b':k===5?'f':'d')+i
+  if(!menu.alter(s,k,key,action.endsWith('Off')?'off':action))return
+ }
+ touchSound(action==='prep'?'drop':'stone')
+ sync()
+ if(action==='prep')document.querySelector(`[data-sku="b${i}"]`)?.classList.add('packed')
 }
 function basketCount(){return s.harvest?.fish.reduce((a,b)=>a+b,0)||0}
 function kitchenLink(){
@@ -54,22 +122,9 @@ Object.assign(panels,{
   openTable(m,'creel')
  },
  rack(k){
-  if(k<3||k>6)return go('arts')
-  const open=s.stores[k].open,rows=[]
-  if(k===5)market.flowers.forEach((name,i)=>{
-   const n=s.harvest?.cut[i]||0,v=s.harvest?.shop[i]||0
-   if(n+v)rows.push(cargoCard(sprite(i+2),name+' · 9 文一枝','手里 '+n+' 枝 · 花架上 '+v+' 枝',acts(shelfButtons(k,i,n,v))))
-  })
-  else if(k===4)s.paintings.forEach((a,i)=>{
-   if(!a.sold)rows.push(cargoCard(`<img class="miniart" src="${a.pic}">`,'《'+esc(a.name)+'》 · 24 文',a.listed?'原作已送到店里，卖完只留画册。':a.hung?'送去铺里会从院子摘下。':'原作在画匣。',acts(shelfButtons(k,i,!a.listed,a.listed))))
-  })
-  else s.dishes.forEach((d,i)=>{
-   if(market.atShop(d)!==k||!d.num&&!d.stock)return
-   rows.push(cargoCard(d.recipe!=null?sprite(1):icon(k===3?8:1),esc(d.name)+' · '+d.price+' 文','手里 '+d.num+' · 店里 '+(d.stock||0)+' · 卖过 '+d.sold,acts(shelfButtons(k,i,d.num,d.stock))))
-  })
-  const action=!open?goBtn('看看开店条件','shop:'+k):s.paused?goBtn('全院开张','pause'):s.stores[k].auto?button('掌柜正在卖 · 回店看看','shop:'+k):goBtn('亲自接一单','order:'+k)
-  dialog(shopWords[k]+' · 小院出品',note(open?(saleHint(k)||'把想卖的送来吧。')+'每单能多卖一件，掌柜当班也会卖。没卖掉的随时能取回。':'这家铺子还没开。'+(k===3||k===6?'先在小菜牌请熟客尝，挂牌卖出。':'手里的东西可以先留着。'))+
-   acts(action,shelfExtras(k),k===3||k===6?button('小菜牌','goods'):'')+(rows.join('')||'<p>架子还空着。'+['','','','到灶房做份菜，或从鱼篓里挑条鱼。','写字、画画、题诗，落款后就能拿来。','花开后，去窗下剪一枝。','开坛后留下待售的酒。'][k]+'</p>'),'arts')
+  if(!s.stores[k])return go('arts')
+  if(s.stores[k].open)return fillRack(k)
+  dialog(shopWords[k]+' · '+rackTitles[k],cargoCard(pixel(k),'还没开张',k===5?'剪下的花留在花篮里，开了花铺再送来也行。':'东西先放在小院，开张后挑喜欢的挂牌。')+acts(goBtn('看看开店条件','shop:'+k),k>=3?shelfExtras(k):''),'arts')
  }
 })
 function marketClick(action,i,j){
@@ -90,23 +145,42 @@ function marketClick(action,i,j){
  case 'sendStock':case 'recall':{
   const put=action==='sendStock'
   if(!market.stock(s,i,j,put))return
-  if(put){touchSound('stone');change('rack',i);alertMsg('已送到'+shopWords[i]+'，等下一笔生意。')}
+  if(put){
+   const key=(i===5?'f':'d')+j
+   if(i!==4&&s.stores[i].supply?.off.includes(key))menu.alter(s,i,key,'off')
+   touchSound('stone')
+   if(view==='rack')sync();else change('rack',i)
+   alertMsg('已在'+shopWords[i]+'挂牌，等客人来挑。')
+  }
   else {sync();alertMsg('取回来了。')}
   return
  }
  }
 }
-function buyer(k,sale){
- return k===4?'过桥的书生':k===5?'挑花担的姑娘':k===6?'卖花生的老伯':sale.icon===1?'来取鱼的船工':'等船的客人'
+
+function outOfStock(k,special=false){
+ const text=special?'约好的那样今天没摆出来。看看牌子，补好货再去街坊簿请人吧。':'客人看了一圈，架上没东西点。备几份常备货，或把撤下的牌子挂回来。'
+ dialog(places[k][0],cargoCard(pixel(9),'歇一歇，理理货',text,acts(goBtn('去'+rackTitles[k]+'备货','rack:'+k))),k?'shop:'+k:'tea')
 }
-function sideOrder(k){
- const sale=market.next(s,k)
- if(!sale)return ''
- return '<div class="sideOrder">另有'+buyer(k,sale)+'要买'+esc(sale.name)+'，结账另收 '+sale.price+' 文。</div>'
+function requestLine(x,k){
+ if(x.pickup)return '上回尝的那份还有吧？给我包一份，今儿就不坐下喝茶了。'
+ if(k===3&&x.recipe!=null)return ['这汤给我盛满点儿，我带了个大碗。','葱花一浇热油，隔着窗户都闻得着。就要这盘！','这酱汁别倒，留着我拌饭。'][x.recipe]
+ return k===3?['我扛了一早上米袋子。快，先给我垫垫肚子。','牙松了，今儿就想吃口软和的。','我就歇这一会儿，劳驾替我包好。','回去得走一段山路，我拿块布把它裹上。','这味儿够足。筷子借我一双，我就在这儿吃。'][x.row]:
+  k===4?'窗边一直空着呢。这张我看了好几回，劳驾卷松些，我带走。':
+  k===5?['摘一枝就好，我回家插在小瓶里。','她把花别在头发上准好看。劳驾帮我挑一枝。','糕篮上插一枝，过桥就能认出我来。','我把攒的铜钱都带来了。买一枝送给娘！','这颜色配我那块布正合适。就这枝吧。'][x.row]:
+  x.name.includes('桂')?'这壶隔着封纸都闻得着桂花香，给我留着。':'给我一壶米酒。晚上弄碟花生，跟街坊分着喝。'
+}
+function handOver(k,x){
+ ticket={k,id:-1,who:x.who,plan:x}
+ const label=k===5?'包花':k===6?'递酒':k===4?'卷画':'递给客人'
+ dialog(places[k][0],`<section id="bench" class="pickup"><div class="walkIn">${pixel(k)}<div><b>${x.who}</b><div class="words">“${requestLine(x,k)}”</div></div></div>
+ <div class="passBar"><div>${portraitOf(x,k)}<h3>${esc(x.name)}</h3><p>${x.pickup?'预订':'现货'} ${x.count} 份</p></div>
+ <b aria-hidden="true">› › ›</b><span>${pixel(10)}<strong>${x.price+expBonus(s,k)} 文</strong></span></div>
+ ${acts(goBtn(label+' · 收钱','finish:'+k+':0'),button('先放回去','rack:'+k))}</section>`,k?'shop:'+k:'tea')
 }
 function saleCopy(sale,k){
- const line=k===5?'“剪下的这枝我拿走了。窗台那盆，替我留个种吧。”':k===4?'“劳驾，卷松些。我过了桥就把它挂起来。”':k===6?'“今儿收摊早，带壶酒回去配我那碟花生。”':sale.icon===1?sale.name.endsWith('汤')?'“我娘就爱拿这汤泡饭。麻烦盖严实点，别洒了。”':sale.name.startsWith('葱油')?'“听见热油呲啦一响，我筷子都备好了。”':'“这酱汁可别倒了，给我浇在饭上！”':'“再包一份吧，回程船上还有个人没吃。”'
- return cargoCard(sprite(sale.icon),esc(sale.name)+' · 另收 '+sale.price+' 文',buyer(k,sale)+'说，'+line)
+ const left=sale.count?'还剩 '+sale.count+' 份':k===4&&!sale.basic?'原作已售，画册还在。':'已售罄'
+ return `<div class="paid">${sprite(5)}<div><b>${esc(sale.name)}</b><p>${left}</p></div>${sale.pickup?button('小菜牌','goods','mini'):button('去'+rackTitles[k]+'备货','rack:'+k,'mini')}</div>`
 }
 function rememberVisitor(i){
  if(!market.lead(s,i))return

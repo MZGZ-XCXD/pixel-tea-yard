@@ -1,7 +1,13 @@
 
 const test=require('node:test'),eq=require('node:assert/strict')
 const {voyage,tasks,moveStory,fresh,nextStory,story,assign,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid}=require('../src/world.js')
-const run=(s,n,k=0)=>{for(let i=0;i<n;i++){eq.ok(serve(s,k));eq.ok(valid(JSON.parse(JSON.stringify(s))))}}
+const menu=require('../src/menu')
+const run=(s,n,k=0)=>{
+ for(let i=0;i<n;i++){
+  if(!menu.select(s,k))for(const x of menu.list(s,k))if(x.basic)menu.alter(s,k,x.key,'prep')
+  eq.ok(serve(s,k));eq.ok(valid(JSON.parse(JSON.stringify(s))))
+ }
+}
 function getYard(first=1){
  let s=fresh()
  eq.equal(nextStory(s,0),-1);run(s,1)
@@ -32,7 +38,7 @@ test('全部手艺分批学会，饭菜试味、售酒、原作问价与六店�
  s.dishes=[{sign:5,name:'饭',num:1,price:6,tasted:false,on:false,trial:true,sold:0},{name:'酒',sign:5,on:true,num:2,price:10,sold:0,drink:true}]
  s.paintings=[{pic:'data:image/png;base64,AA==',name:'诗',sign:5,hung:true}]
  let price=startPrice(s,0),cash=s.coins
- run(s,1);eq.ok(s.paintings[0].seen);eq.equal(s.dishes[0].num,1);run(s,2);eq.equal(s.coins,cash+price*3+20)
+ run(s,1);eq.ok(s.paintings[0].seen);eq.equal(s.dishes[0].num,1);run(s,2);eq.equal(s.coins,cash+price+20)
  s.dishes[0].on=true;run(s,1);s.garden={seat:0,type:1}
  for(let j=1;j<7;j++){
   if(j===3)eq.ok(moveStory(s,2,0))

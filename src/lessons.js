@@ -1,11 +1,11 @@
 
 // Each unlock has its own place in the save. The operating controls stay live under the spotlight.
 let lesson=null
-const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0,3,2]
-const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙','灶上有鱼','留着根']
+const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0,3,2,0,0]
+const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙','灶上有鱼','留着根','今儿卖什么','搭把手']
 function mentorFor(n){return mentors[n]}
 function lessonName(n){
- if(n>=24)return n===24?'烹鱼':'剪花'
+ if(n>=24)return ['烹鱼','剪花','挂牌备货','伙计补货'][n-24]
  return n<16?artNames[n]:n===16?'开院小聚':n===23?'掌柜接班':places[n-16][0]
 }
 function lessonDue(n){
@@ -15,6 +15,8 @@ function lessonDue(n){
   (status===LESSON.AGING&&s.brewing&&s.brewing.seat+2<=s.seats)
 }
 function canStudy(n){
+ if(n===26)return !!s.seats
+ if(n===27)return s.stores.some((_,k)=>menu.ready(s,k))
  if(n===24)return skill(s,2)&&skill(s,5)
  if(n===25)return skill(s,4)
  if(n<16)return skill(s,n)
@@ -33,8 +35,13 @@ function detectLesson(){
  else if(view==='party'&&!s.party&&!partyLock(s))n=16
  else if(view==='reply'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg)))n=23
  else if(view==='person'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg))&&!s.stores[job(s,arg)].auto)n=23
+ if(view==='rack'&&s.stores[arg].open){
+  if(lessonDue(26))n=26
+  else if(menu.ready(s,arg)&&!s.stores[arg].supply?.assist)n=27
+ }
  if(view==='fishPrep')n=24
  if(view==='flower'&&s.garden&&s.seats-s.garden.seat>=2&&!lessonDue(4))n=25
+ if(view==='order'&&!ticket&&!hand)return
  if(n>=0&&lessonDue(n)&&canStudy(n))beginLesson(n,false)
 }
 function beginLesson(n,practice){
@@ -96,7 +103,21 @@ function rehearseLesson(n){
  if(n===4)s.garden=null
  if(n===12)s.brewing=null
  if(n===16){s.party=false;target='party'}
- if(n>16&&n<23)target='shop:'+(n-16)
+ if(n===26)target='rack:0'
+ if(n===27){
+  const k=s.stores.findIndex((_,k)=>menu.ready(s,k))
+  if(s.stores[k].supply)s.stores[k].supply.assist=false
+  target='rack:'+k
+ }
+ if(n>16&&n<23){
+  const k=n-16
+  delete s.stores[k].supply
+  s.stores[k].orders=0
+  s.dishes.forEach(d=>d.stock=0)
+  s.paintings.forEach(a=>a.listed=false)
+  if(s.harvest)s.harvest.shop.fill(0)
+  target='shop:'+(n-16)
+ }
  if(n===23){
   const id=s.members.findIndex(m=>m.stage===3)
   assign(s,id,0);s.members[id].work[0]=Math.max(1,s.members[id].work[0])
@@ -107,7 +128,7 @@ function rehearseLesson(n){
  go(v,+i||0)
 }
 panels.classes=function(){
- const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23,24,25].filter(canStudy))
+ const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23,24,25,26,27].filter(canStudy))
  const rows=all.map(n=>{
   const teacher=n===23?s.members.findIndex(m=>m.stage===3):mentorFor(n)
   const line=lessonDue(n)?'待学':s.lessons?.[n]===LESSON.DONE?'已学':s.lessons?.[n]===LESSON.AGING?'等开坛':'练习'
@@ -140,14 +161,24 @@ function lastLine(text,...focus){return ['learned',2,text,...focus]}
 function planLesson(){
  const {n,action,who}=lesson
  if(view==='result'&&n<16)return ['invitation',0,invitation(n),hobbyPath[n]]
+ if(n===26){
+  const x=menu.list(s,arg).find(x=>x.basic&&x.on&&x.count<9)
+  if(lesson.action==='prep'||!x)return lastLine('想留给自己，就撤下牌子，货还在。客人来了，只挑挂着牌、有现货的。','@.rackTop')
+  return ['showStock',1,'我娘从前总把剩几份写在牌子背面。您看，'+x.name+'还剩'+x.count+'份。点亮处，先备上一批。','prep:'+arg+':'+x.i]
+ }
+ if(n===27){
+  const f=folks[s.stores[arg].staff].name
+  if(s.stores[arg].supply?.assist)return lastLine('常备的快没了，我们就添三份。您亲手做的，得另点「准许代补」，手里有才往店里送。','@.supplyHelp')
+  return ['teachSupply',1,(f==='阿禾'?'我记着这家的货呢。':'这家店的活，'+f+'已经跟您学过了。')+'点亮处就能托人补货。想自己来，跳过就好。','assist:'+arg]
+ }
  if(n===24){
-  if(view==='goods')return lastLine(s.stores[3].open?'饭铺的窗子开着呢。往那边递一份，下一单就能捎上。想留给茶客尝，也成。':'铺子还没开？先请米铺掌柜尝一口，回来挂牌，再给他留桌。卖出一份菜，咱就能去张罗开铺的事了。','@#dish'+lesson.dish)
+  if(view==='goods')return lastLine(s.stores[3].open?'饭铺的窗子开着呢。往那边递一份，就有人能点这道菜了。想留给茶客尝，也成。':'铺子还没开？先请米铺掌柜尝一口，回来挂牌，再给他留桌。卖出一份菜，咱就能去张罗开铺的事了。','@#dish'+lesson.dish)
   if(hand.hold||mixed(hand)<6)return ['fishSpoon',1,'我跑船时，鱼刚离水就进锅了。拿勺绕着鱼划，把六个亮圈都浇到。没装盘就走，鱼给您留着。','@#table']
   return ['fishPlate',1,'闻见香了吧？点「装盘」，这一尾就从篓里拿出来了。','deliver']
  }
  if(n===25){
   if(lesson.watch)return lastLine('那我把窗开着。等风一过，花影就落在我纸上了。','@#garden')
-  if(view==='rack')return lastLine(s.stores[5].open?'剪下的花放在这儿。送一枝去花铺，客人下回就能捎走了。':'花铺没开，先养在水里。过两席茶，窗下那盆又能开。')
+  if(view==='rack')return lastLine(s.stores[5].open?'剪下的花放在这儿。送一枝去花铺，喜欢这枝的客人就能买了。':'花铺没开，先养在水里。过两席茶，窗下那盆又能开。')
   return ['cutFlower',1,'我想拿一枝去配花束。剪下来，留着根，过两席茶还能开。您要留着看，我就画一枝。','@#garden','cutStem','keepBloom']
  }
  if(n>16)return businessLesson(n,who)
@@ -261,6 +292,7 @@ function businessLesson(n,who){
   return ['openShop',0,line,'order:'+k]
  }
  if(view==='result')return lastLine(`这单收了${tmp.result.r.amt}文。街上的生意另记，不算茶席。客人的话留在底下了。`,'@.content>.row')
+ if(ticket&&!ticket.plan.basic)return lastLine('客人挑中了你送来的现货。递到他手里再收钱，一单只卖一份。','@#bench')
  if(hand&&k===3)return panLesson(true)
  return ['shopSale',1,lessonsByShop[k],'@#bench']
 }
@@ -279,7 +311,7 @@ function sharedMemories(i){
   [[0,'您头一回给自己泡茶，我才有空坐在窗边喝一口。'],[3,'跟着石坪上那位学云手，我又把靠窗的凳子挪开半尺。'],[16,'头回开院小聚，靠窗那张桌子坐得最满。']],
   [[2,'上回那尾鱼刚出水，兄弟俩一人抢着递了一张抄网。'],[17,'跟您接完第一单，两个孩子自己就挑好了竿。']],
   [[18,'老先生的茶碗有了去处，我那棋谱也保住了。'],[1,'您走的那两手棋，我记在纸边。猫爪印在另一头。'],[6,'您肯在纸上落第一笔，我就舍得用那叠新纸了。'],[13,'您画的那张小景，我想拿来比一比那半扇门。'],[14,'雨停了。您写的那一句，还留在笺上。'],[15,'您按住弦的那一下，满屋子静得听得到翻书声。']],
-  [[5,'上回教您做饭，空饭篮又有了用场。'],[7,'您拨柴那会儿，我替早船上的老两口留了锅巴。'],[12,'您开坛那一回，我隔着门都闻见酒香了。'],[19,'饭铺头一锅葱花蛋炒饭，赶上了早船。']]
+  [[5,'上回教您做饭，空饭篮又有了用场。'],[7,'您拨柴那会儿，我替早船上的老两口留了锅巴。'],[12,'您开坛那一回，我隔着门都闻见酒香了。'],[19,'饭铺那扇小窗一开，我就听见有人在外头喊饿。']]
  ]
  const rows=pages[i].filter(([n])=>s.lessons?.[n]===LESSON.DONE)
  if(!rows.length)return ''

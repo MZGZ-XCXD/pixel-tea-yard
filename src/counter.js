@@ -59,23 +59,31 @@ function ticketResult(t){
  (chapter?conversation([t.retry?chapter:[who,chapter]]):'')+(id>=0?acts(button(neighbors[id].title+' ›','neighbor:'+id,'mini')):'')
 }
 function openTicket(k){
- const id=nextGuest(s,k,tmp.invitee),f=neighbors[id]
  const pair=!k&&sharedTables[tmp.pair]
- if(pair){
+ const plan=menu.select(s,k,{pair,personal:true,invite:tmp.invitee})
+ if(!plan)return outOfStock(k,!!pair||tmp.invitee!=null)
+ if(!plan.basic)return handOver(k,plan)
+ const id=plan.id??-1,f=neighbors[id]
+ if(plan.walk){
+  const q=['给我沏壶'+plan.name+'，清清淡淡的。半盏就好。','船还没靠岸。我先在这儿透口气。',plan.i,0,5]
+  ticket={k,id,who:plan.who,line:q[0],ask:q[1],q,leaf:-1,seconds:0}
+ }else if(pair){
   ticket={k,id:-1,who:pair.title,pair,pairId:tmp.pair,line:pair.chat.map((line,i)=>(i?'右边':'左边')+neighbors[pair.ids[i]].name+'说，'+line).join('　'),ask:neighbors[pair.ids[tmp.pair<2?1:0]].name+'说，'+pair.q[1],q:pair.q,leaf:-1,seconds:0}
  }else if(!k){
   const q=teaRequest(s,id),kind=teaKind(s,id),stage=chatStage(recordOf(s,id))
   ticket={k,id,who:f.name,kind,line:q[0],ask:kind===2?q[1]:teaTalk(id,stage),chatStage:kind===2?undefined:stage,q,leaf:-1,seconds:0}
- }else ticket=jobSpec(k,s.stores[k].orders,id,f,id>=0&&recordOf(s,id).job===2)
+ }else ticket=jobSpec(k,plan.seq,id,f,id>=0&&recordOf(s,id).job===2)
  const o=ticket
- if(oldOrder(s,o)){
+ o.plan={...plan,who:o.who}
+ o.options=menu.list(s,k).filter(x=>x.basic&&menu.available(x))
+ if(!plan.walk&&oldOrder(s,o)){
   if(!k)o.line=usualTeaLines[id]
   else if(id>=0)o.line=familiarLines[id]
   else [o.line,o.ask]=backAtCounter[k][o.row]
  }
  dialog(k?places[k][0]:'青溪茶摊',`<section id="bench">
- <div class="walkIn">${pair?'':id>=0?neighborFace(id):icon(places[k][1])}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><span class="leafLinks"><button data-do="query">聊两句</button><button data-do="peek">翻街坊簿</button></span></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
- ${sideOrder(k)}
+ <div class="walkIn">${pair?'':id>=0?neighborFace(id):pixel(k)}<div><div class="client"><b>${o.who}${!pair&&f?' · '+f.trade:''}</b><span class="leafLinks"><button data-do="query">聊两句</button>${plan.walk?'':'<button data-do="peek">翻街坊簿</button>'}</span></div>${pair?pair.ids.map((v,i)=>'<div class="words pairLine">'+neighborFace(v)+'<span>'+neighbors[v].name+'　“'+pair.chat[i]+'”</span></div>').join(''):'<div class="words">“'+o.line+'”</div>'}</div></div>
+
  <div id="asked" hidden></div>
  <div id="craft"></div>
  </section>
@@ -89,10 +97,12 @@ function checkTicket(){
 function payTicket(o,report,made){
  if(!checkTicket()||ticket!==o)return
  const {id,who,k}=o,tip=report.tip
- const r=serve(s,k,false,tip)
+ const x=[0,1,3,4].includes(k)?o.options.find(x=>x.i===made[0]):o.plan
+ if(!x)return outOfStock(k)
+ const r=serve(s,k,false,tip,{...o.plan,...x})
  if(!r)return
  const chapter=remember(s,id,k,tip,o.leaf)
- const agreed=jotDown(s,o,made,tip)
+ const agreed=!o.plan.walk&&jotDown(s,o,made,tip)
  const approved=agreed?(k?regularSign[k]:teaNods[id]):''
  const what=k===2?'黑棋落在第'+(Math.floor(o.choice[0]/7)+1)+'行、第'+(o.choice[0]%7+1)+'列。':madeText(k,made)
  if(o.pair&&tip===7)s.pairs=(s.pairs||0)|(1<<o.pairId)
@@ -102,14 +112,14 @@ function payTicket(o,report,made){
 }
 function chooseTea(i){
  const o=ticket
- if(!checkTicket()||o.k||i<0||i>=leafCount(s))return
+ if(!checkTicket()||o.k||i<0||i>=leafCount(s)||!o.options.some(x=>x.i===i))return
  o.leaf=i;o.seconds=0;o.pressing=false
  drawCraft()
 }
 function teaChooser(o){
  const count=leafCount(s)
  if(o.leaf<0)return `<div class="craftLabel">选一罐茶 <small>${count===4?'满五席添两罐':count===6?'满七席再添两罐':'八味齐了'}</small></div>
- <div class="caddy">${blends.slice(0,count).map(([name,desc,a,b],i)=>`<button type="button" data-do="tin:${i}" style="--leaf:${a};--tin:${b}"><i></i><b>${name}</b><small>${desc}</small></button>`).join('')}</div>
+ <div class="caddy">${o.options.map(({i,count})=>{const [name,desc,a,b]=blends[i];return `<button type="button" data-do="tin:${i}" style="--leaf:${a};--tin:${b}"><i></i><b>${name}</b><small>${desc} · 余${count}</small></button>`}).join('')}</div>
  <div id="kettle" class="dropTea">${icon(0)} 拖一罐到这里，也可以直接点茶罐</div>`
  return `<div class="craftLabel">${blends[o.leaf][0]} <small>${blends[o.leaf][1]}</small></div>
  <div class="brewTime"><div id="teaBowl" style="--tint:${blends[o.leaf][3]}"><i></i><em></em><em></em><em></em><u></u></div>
@@ -172,7 +182,7 @@ function bindCaddy(o){
  }
 }
 function optionRow(titles,row,o){
- return `<div class="pickRow">${titles.map((v,i)=>button(v,`pick:${row}:${i}`,o.choice[row]===i?'sel':'')).join('')}</div>`
+ return `<div class="pickRow">${titles.map((v,i)=>row===0&&!o.options.some(x=>x.i===i)?'':button(v,`pick:${row}:${i}`,o.choice[row]===i?'sel':'')).join('')}</div>`
 }
 function rodWork(o){
  const [rod,depth]=o.choice
@@ -200,7 +210,7 @@ function drawCraft(){
  const zone=$('craft')
  if(!k){zone.innerHTML=teaChooser(o);bindCaddy(o);return}
  if(k===1&&!o.choice[1])o.choice[1]=1
- if(k===4&&o.choice[0]===undefined)o.choice[0]=0
+ if(k===4&&o.choice[0]===undefined)o.choice[0]=o.options[0].i
  const content=[null,rodWork,chessWork,t=>optionRow(menuNames[3],0,t)+optionRow(seasonings,1,t),sealWork,arrangeWork,arrangeWork][k](o)
  const guide=['','拖动滑杆调钩子入水几尺','你执黑，横竖斜连五都算','挑主食，再定口味','选印章，点纸面落印','从左到右依次扎，点花可取下','三勺调一壶，点杯可取回'][k]
  const incomplete=k===2?o.choice[0]===undefined:k>=5?o.choice.length!==3:o.choice[0]===undefined||o.choice[1]===undefined
@@ -226,12 +236,13 @@ function deskAction(act,i,j){
  if(act==='tin')return chooseTea(i)
  if(act==='unpick'){o.leaf=-1;o.pressing=false}
  if(act==='wipe')o.choice=[]
- if(act==='pick'){c[i]=j;if(k===4&&i===1)touchSound('seal')}
+ if(act==='pick'){if(i===0&&!o.options.some(x=>x.i===j))return;c[i]=j;if(k===4&&i===1)touchSound('seal')}
  if(act==='mark'&&!o.board.pieces[i]){c[0]=i;touchSound('stone')}
  if(act==='add'&&c.length<3){o.lastPlaced=c.length;c.push(i);touchSound(k===6?'drop':'leaf')}
  if(act==='take')c.splice(i,1)
  if(act==='plate'){
   if($('craft').querySelector('[data-do=plate]').disabled)return
+  if(k===3&&c[0]!==o.target[0])return alertMsg('“等等，我点的可不是这道。”再看看客人怎么说的。')
   if(k===0||k===3){
    const m=k?stirRound(menuNames[k][c[0]]):teaRound(0)
    m.ticket=o

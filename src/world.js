@@ -1,6 +1,7 @@
 
 const produceMarket=typeof module!=='undefined'?require('./market.js'):market
-const VERSION="0.9.0", KEY="pixel-tea-yard:save:1"
+const trading=typeof module!=='undefined'?require('./menu.js'):menu
+const VERSION="0.10.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -126,6 +127,7 @@ function assign(s,i,k){
  const other=k>=0?s.stores[k].staff:-1
  for(const [n,id] of [[prev,other],[k,i]])if(n>=0){
   Object.assign(s.stores[n],{staff:id,auto:false,elapsed:0})
+  if(s.stores[n].supply)Object.assign(s.stores[n].supply,{assist:false,seconds:0})
  }
  log(s,folks[i].name+(k===-1?'回院歇息':'去'+places[k][0])+(other<0?'':'，'+folks[other].name+(prev<0?'回院':'换去'+places[prev][0])),0)
  return true
@@ -176,17 +178,20 @@ function partyLock(s){
 const LESSON={NEW:1,DONE:2,SKIPPED:3,AGING:4,LATER:5}
 function markLesson(s,n,value=LESSON.NEW){
  if(!s.lessons)s.lessons=Array(24).fill(0)
- if(n>=24&&s.lessons.length===24)s.lessons.push(0,0)
+ while(n>=s.lessons.length)s.lessons.push(0,0)
  s.lessons[n]=value
 }
 function learn(s,n){if(!skill(s,n)){s.known.push(n);markLesson(s,n);return artNames[n]}return ''}
 function checkPartyLesson(s){if(!s.lessons?.[16]&&!partyLock(s))markLesson(s,16)}
-function collect(s,k){return s.dishes.find(x=>x.sign===k&&x.on&&x.num>0)}
-function serve(s,k,good=false,bonus=0){
+function serve(s,k,good=false,bonus=0,plan=trading.select(s,k)){
  const p=s.stores[k]
  if(!p?.open||s.paused)return null
- good=good&&s.seats>0
- let amt=startPrice(s,k)+(good?2:bonus), note='',freshArt='',vis=-1
+ const sale=trading.sell(s,k,plan)
+ if(!sale)return null
+ good=good&&s.seats>0&&sale.basic
+ if(!sale.basic)bonus=0
+ let amt=sale.basic?startPrice(s,k)+(good?2:bonus):sale.price+expBonus(s,k)
+ let note=' · '+sale.who+'点了'+sale.name,freshArt='',vis=-1
  const before=s.members.map((m,i)=>nextStory(s,i))
  if(k===0){
   s.seats++
@@ -200,31 +205,34 @@ function serve(s,k,good=false,bonus=0){
    }
    let sample=s.dishes.find(x=>x.sign===vis&&x.trial&&x.num>0)
    if(sample){sample.trial=false;sample.tasted=true;note+=' · 尝了'+sample.name}
-   let dish=collect(s,vis)
-   if(dish){amt+=dish.price;dish.num--;dish.sold++;if(dish.drink)s.soldDrink=true;else if(!dish.tea)s.shopSales++
-    if(!dish.num)dish.on=false;note+=' · 卖出'+dish.name}
    const art=s.paintings.find(x=>x.hung&&!x.seen&&!x.sold&&x.sign===vis)
    if(art){art.seen=true;note+=' · 有人问画价'}
   }
  }
- const extra=produceMarket.settle(s,k)
+ const extra=sale.pickup?{money:0,text:''}:produceMarket.settle(s,k)
  amt+=extra.money;note+=extra.text
  p.orders++;p.net+=amt;p.elapsed=0
  if(p.staff>=0){let m=s.members[p.staff];m.work[k]++;if(m.stage<3)m.xp++}
  const news=s.members.findIndex((m,i)=>nextStory(s,i)>=0&&before[i]<0)
  log(s,(k===0?(vis>=0?builds[vis][4]:s.scatter?'散座':'歇脚茶'):places[k][0])+(bonus?' · 赏钱 '+bonus+' 文':good?' · 合心意':'')+note,amt)
  if(k===0)checkPartyLesson(s)
- return {amt,note,extra,freshArt,news,learned:freshArt?s.known.at(-1):-1}
+ return {amt,note,extra,sale,freshArt,news,learned:freshArt?s.known.at(-1):-1}
 }
 function advance(s,dt){
  if(s.paused)return []
  let events=[]
  s.datetime+=dt
  s.stores.forEach((p,k)=>{
+  const prepared=trading.restock(s,k,dt)
+  if(prepared)(events.prepared??=[]).push({k,prepared})
   if(!p.auto||!canAuto(s,k))return
   p.elapsed+=dt
   const duration=k===0?14:18
-  if(p.elapsed>=duration){p.elapsed=0;events.push(serve(s,k))}
+  if(p.elapsed>=duration){
+   p.elapsed=0
+   const sale=serve(s,k)
+   if(sale)events.push(sale)
+  }
  })
  return events
 }
@@ -235,7 +243,7 @@ function valid(s){
  if(s.town!==undefined&&(!Array.isArray(s.town)||s.town.length!==8||!s.town.every(r=>r&&num(r.visits)&&r.visits<=s.seats&&num(r.job)&&r.job<=2&&num(r.last)&&r.last<=6&&(r.visits?num(r.tea)&&r.tea<8:r.tea===-1&&!r.job&&!r.last))))return false
  if(s.pairs!==undefined&&(!num(s.pairs)||s.pairs>15))return false
  if(s.feastTea!==undefined&&s.feastTea!==0&&s.feastTea!==1)return false
- if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
+ if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26,28].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
  if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
@@ -243,7 +251,7 @@ function valid(s){
  if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
  if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)))return false
  if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false
- if(!produceMarket.validStock(s)||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
+ if(!produceMarket.validStock(s)||!s.stores.every((_,k)=>trading.valid(s,k))||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
  if(s.ledger.length>55||s.known.length>16||new Set(s.known).size!==s.known.length||s.dishes.some(d=>![0,1,2,3,4,5].includes(d.sign)))return false
  if(!Array.isArray(s.chess)||s.chess.length>81||!s.chess.every(n=>num(n)&&n<81)||s.garden&&(!num(s.garden.type)||s.garden.type>2||!num(s.garden.seat))||s.brewing&&(!num(s.brewing.seat)||typeof s.brewing.name!=='string'))return false
  return true
