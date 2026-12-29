@@ -1,5 +1,6 @@
 
 const test=require('node:test'),assert=require('node:assert/strict')
+const shop=require('../src/workshop')
 const game=require('../src/world'),menu=require('../src/menu'),market=require('../src/market')
 const yard=()=>{
  const s=game.fresh()
@@ -32,7 +33,9 @@ test('七家店从老存档开张，预览无扣减，撤牌后不接单。补�
   menu.alter(s,k,x.key,'off')
   for(let i=0;i<x.count;i++)assert.equal(game.serve(s,k).sale.key,x.key)
   assert.equal(game.serve(s,k),null)
-  assert.ok(menu.alter(s,k,x.key,'prep'))
+  assert.equal(menu.alter(s,k,x.key,'prep'),false)
+  assert.ok(shop.buy(s,k,x.i,3,game.log))
+  assert.ok(shop.finish(s,k,x.i,3))
   for(let i=0;i<3;i++)assert.equal(game.serve(s,k).sale.key,x.key)
   assert.equal(game.serve(s,k),null)
   assert.ok(game.valid(JSON.parse(JSON.stringify(s))))
@@ -68,7 +71,8 @@ test('伙计能单独备货，优先补空，歇业和换岗停手，不能补�
  assert.equal(game.toggleAuto(s,3),false)
  removeBasics(s,3);menu.alter(s,3,'b1','off')
  for(let i=0;i<3;i++)game.serve(s,3)
- assert.ok(menu.shift(s,3));game.advance(s,9)
+ assert.ok(menu.alter(s,3,'b1','allow'));assert.ok(shop.buy(s,3,1,3,game.log))
+ assert.ok(menu.shift(s,3));game.advance(s,11)
  s.paused=true;game.advance(s,90);s.paused=false
  assert.equal(menu.select(s,3),null)
  const coins=s.coins,xp=s.members[0].xp
@@ -114,9 +118,9 @@ test('原作和花都用实物，售罄后不会凭空生成',()=>{
 test('存档检查拒绝负数、假货、越权补货、重复条目，传习可以从旧版补到 28 堂',()=>{
  const s=yard()
  game.markLesson(s,27,2);assert.equal(s.lessons.length,28)
- menu.alter(s,1,'b0','prep')
+ menu.alter(s,1,'b0','off')
  assert.ok(game.valid(s))
- for(const bad of [{qty:[3,-1,3]},{qty:[10,1,2]},{off:['d1']},{allow:['b0']},{off:['b1','b1']},{assist:true},{history:[{}]},{seconds:10}]){
+ for(const bad of [{qty:[3,-1,3]},{qty:[10,1,2]},{off:['d1']},{allow:['a0']},{off:['b1','b1']},{assist:true},{history:[{}]},{seconds:10}]){
   const v=structuredClone(s);Object.assign(v.stores[1].supply,bad);assert.ok(!game.valid(v))
  }
 })

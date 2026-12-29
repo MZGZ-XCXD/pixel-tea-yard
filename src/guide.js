@@ -11,7 +11,7 @@ function resumePoint(a){
  return ''
 }
 function openingLine(a){
- if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您招呼那两位，我去舀水。','order:0']
+ if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您外婆留了四罐茶，各有两包。您招呼那两位，我去舀水。','order:0']
  if(!a.built.length)return ['yard',3,'我去擦桌子。您瞧瞧底下的「营造」，这十六文正好够修一处。','build']
  return ['rest',4,`${a.sign===1?'木台修好啦，再接一桌就能见到船夫':'茶棚搭好啦，再接一桌就能见到棋友'}。忙了半天，您也歇歇。点开「闲趣」吧。`,'arts']
 }

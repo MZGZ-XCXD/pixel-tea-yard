@@ -1,7 +1,8 @@
 
 const produceMarket=typeof module!=='undefined'?require('./market.js'):market
 const trading=typeof module!=='undefined'?require('./menu.js'):menu
-const VERSION="0.10.0", KEY="pixel-tea-yard:save:1"
+const supplies=typeof module!=='undefined'?require('./workshop.js'):workshop
+const VERSION="0.11.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -96,7 +97,7 @@ function moveStory(s,n,c){
 function fresh(){
  return {format:1,coins:0,seats:0,base:0,built:[],visited:[0,0,0,0,0,0],sign:-1,scatter:false,party:false,partyName:'闲来小院',paused:false,datetime:0,sky:0,
   members:folks.map(()=>({stage:0,xp:0,history:[],work:Array(7).fill(0)})),
-  stores:places.map((p,i)=>({open:i===0,staff:-1,auto:false,elapsed:0,orders:0,net:0})),lastOpen:-3,ledger:[],moneyIn:0,
+  stores:places.map((p,i)=>({open:i===0,supply:i?undefined:trading.initial(0),staff:-1,auto:false,elapsed:0,orders:0,net:0})),lastOpen:-3,ledger:[],moneyIn:0,
   known:[],garden:null,dishes:[],brewing:null,paintings:[],tea:'',fish:0,wins:0,chess:[],redraw:0,shopSales:0,soldDrink:false,options:{motion:true,sound:false},street:false,stamp:0}
 }
 const includes=(a,k)=>a.includes(k)
@@ -127,6 +128,7 @@ function assign(s,i,k){
  const other=k>=0?s.stores[k].staff:-1
  for(const [n,id] of [[prev,other],[k,i]])if(n>=0){
   Object.assign(s.stores[n],{staff:id,auto:false,elapsed:0})
+  supplies.reset(s,n,true)
   if(s.stores[n].supply)Object.assign(s.stores[n].supply,{assist:false,seconds:0})
  }
  log(s,folks[i].name+(k===-1?'回院歇息':'去'+places[k][0])+(other<0?'':'，'+folks[other].name+(prev<0?'回院':'换去'+places[prev][0])),0)
@@ -167,7 +169,7 @@ function shopLock(s,k){
 }
 function openShop(s,k){
  if(shopLock(s,k)||s.coins<places[k][4])return false
- s.stores[k].open=true;markLesson(s,16+k);s.lastOpen=s.seats;log(s,places[k][0]+'开张',-places[k][4]);return true
+ s.stores[k].open=true;s.stores[k].supply=trading.initial(k);markLesson(s,16+k);s.lastOpen=s.seats;log(s,places[k][0]+'开张',-places[k][4]);return true
 }
 function partyLock(s){
  if(s.party)return '已经办过开院小聚'
@@ -218,12 +220,13 @@ function serve(s,k,good=false,bonus=0,plan=trading.select(s,k)){
  if(k===0)checkPartyLesson(s)
  return {amt,note,extra,sale,freshArt,news,learned:freshArt?s.known.at(-1):-1}
 }
-function advance(s,dt){
+function advance(s,dt,working=-1){
  if(s.paused)return []
  let events=[]
  s.datetime+=dt
  s.stores.forEach((p,k)=>{
-  const prepared=trading.restock(s,k,dt)
+  if(k===working)return
+  const prepared=supplies.advance(s,k,dt,log)
   if(prepared)(events.prepared??=[]).push({k,prepared})
   if(!p.auto||!canAuto(s,k))return
   p.elapsed+=dt
@@ -243,7 +246,7 @@ function valid(s){
  if(s.town!==undefined&&(!Array.isArray(s.town)||s.town.length!==8||!s.town.every(r=>r&&num(r.visits)&&r.visits<=s.seats&&num(r.job)&&r.job<=2&&num(r.last)&&r.last<=6&&(r.visits?num(r.tea)&&r.tea<8:r.tea===-1&&!r.job&&!r.last))))return false
  if(s.pairs!==undefined&&(!num(s.pairs)||s.pairs>15))return false
  if(s.feastTea!==undefined&&s.feastTea!==0&&s.feastTea!==1)return false
- if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26,28].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
+ if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26,28,30].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
  if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
@@ -251,9 +254,9 @@ function valid(s){
  if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
  if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)))return false
  if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false
- if(!produceMarket.validStock(s)||!s.stores.every((_,k)=>trading.valid(s,k))||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
+ if(!produceMarket.validStock(s)||!s.stores.every((_,k)=>trading.valid(s,k)&&supplies.valid(s,k))||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
  if(s.ledger.length>55||s.known.length>16||new Set(s.known).size!==s.known.length||s.dishes.some(d=>![0,1,2,3,4,5].includes(d.sign)))return false
  if(!Array.isArray(s.chess)||s.chess.length>81||!s.chess.every(n=>num(n)&&n<81)||s.garden&&(!num(s.garden.type)||s.garden.type>2||!num(s.garden.seat))||s.brewing&&(!num(s.brewing.seat)||typeof s.brewing.name!=='string'))return false
  return true
 }
-if(typeof module!=='undefined')module.exports={voyage,tasks,moveStory,sponsor,shopChapter,folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}
+if(typeof module!=='undefined')module.exports={log,voyage,tasks,moveStory,sponsor,shopChapter,folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}

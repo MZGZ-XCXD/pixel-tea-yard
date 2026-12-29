@@ -6,9 +6,10 @@ function cargoCard(icon,title,copy,buttons=''){
 const shopWords=['茶摊','竿铺','棋铺','饭铺','笺画铺','花铺','酒坊']
 function shelfButtons(k,i,n,listed){
  if(!k||!s.stores[k].open)return ''
- if(view==='rack')return (n?button('送一份','sendStock:'+k+':'+i,'mini go'):'')+(listed?button('取回','recall:'+k+':'+i,'mini'):'')
+ const wrap=k===4&&!s.paintings[i].wrapped?' · 裱画 2 文':''
+ if(view==='rack')return (n?button('送一份'+wrap,'sendStock:'+k+':'+i,'mini go'):'')+(listed?button('取回','recall:'+k+':'+i,'mini'):'')
  const unit=k===5?'一枝':k===6?'一壶':k===4?'原作':'一份'
- return (n?goBtn('送'+unit+'去'+shopWords[k],'sendStock:'+k+':'+i):'')+
+ return (n?goBtn('送'+unit+'去'+shopWords[k]+wrap,'sendStock:'+k+':'+i):'')+
   (listed?button('从'+shopWords[k]+'取回'+unit,'recall:'+k+':'+i):'')
 }
 
@@ -36,7 +37,7 @@ function shopShelf(k){
 }
 function shiftButton(k){
  const p=s.stores[k]
- return menu.ready(s,k)?button(p.supply?.assist?'停下补货':'让'+folks[p.staff].name+'补货','assist:'+k,p.supply?.assist?'onDuty':''):''
+ return menu.ready(s,k)?button(p.supply?.assist?'停下代工':'让'+folks[p.staff].name+'代工','assist:'+k,p.supply?.assist?'onDuty':''):''
 }
 function receipts(k){
  const h=s.stores[k].supply?.history
@@ -45,12 +46,12 @@ function receipts(k){
 function rackCard(x,k){
  const b=x.basic,qty=x.count,ready=menu.ready(s,k),price=b?startPrice(s,k):x.price+expBonus(s,k)
  const state=!x.on?'已撤下':qty?'在售':!b&&x.left&&!x.allow?'待上架':'售罄'
- const choices=!b&&!qty&&!x.left?button(k===5?'去种花':k===6?'去酿酒':x.recipe!=null?'去鱼篓':'去灶房',k===5?'flower':k===6?'wine':x.recipe!=null?'creel':'cook:5','mini'):b?button(qty===9?'已备足':'备 '+Math.min(3,9-qty)+' 份','prep:'+k+':'+x.i,'mini',qty>=9):shelfButtons(k,x.i,x.left,qty)
+ const choices=!b&&!qty&&!x.left?button(k===5?'去种花':k===6?'去酿酒':x.recipe!=null?'去鱼篓':'去灶房',k===5?'flower':k===6?'wine':x.recipe!=null?'creel':'cook:5','mini'):b?button(qty===9?'已备足':workshop.actions[k]+'备货','prep:'+k+':'+x.i,'mini go',qty>=9):shelfButtons(k,x.i,x.left,qty)
  const toggler=x.pic?'':button(x.on?'撤牌':'挂牌',(b?'baseOff:':'itemOff:')+k+':'+x.i,x.on?'mini':'go mini')
- const help=b||x.pic||!ready?'':button(x.allow?'取消代补':'准许代补','allow:'+k+':'+x.i,x.allow?'onDuty mini':'mini')
+ const help=x.pic||!ready?'':button(b?(x.allow?'取消托做':'托做'):x.allow?'取消代补':'准许代补',(b?'trust:':'allow:')+k+':'+x.i,x.allow?'onDuty mini':'mini')
  return `<article class="stockCard ${!x.on?'off':!qty?'empty':''}" data-sku="${x.key}">
  <header>${b&&k!==3?`<i class="labelDot" style="--ink:${!k?blends[x.i][3]:['#9f4128','#48836c','#5d6487','#b17828','#9e5160'][x.i]}">${x.name[0]}</i>`:portraitOf(x,k)}
- <div><h3>${esc(x.name)}</h3><small>${price} 文${b?'起':''}${!b?' · 手里 '+x.left:''}</small></div>
+ <div><h3>${esc(x.name)}</h3><small>${price} 文${b?'起 · 料 '+workshop.catalog[k][1][x.i].length+' 文':''}${!b?' · 手里 '+x.left:''}</small></div>
  <span>${state}<strong>${qty}</strong></span></header>
  ${x.hold&&x.allow?'<small>等茶摊的试味或预订结束再补。</small>':''}
  <footer>${choices}${toggler}${help}</footer></article>`
@@ -60,24 +61,23 @@ function fillRack(k){
  const rows=menu.list(s,k),basics=rows.filter(x=>x.basic),made=rows.filter(x=>!x.basic&&(k!==5||x.count||x.left||x.allow||!x.on))
  const offered=basics.some(x=>x.on),ok=rows.some(menu.available)||(!k&&menu.pickup(s))
  const action=s.paused?goBtn('全院开张','pause'):goBtn(p.auto?'接手这一单':'亲自接一单','order:'+k,!ok)
- const top=`<div class="rackTop">${pixel(!ok?9:k)}<div><b>${stockBrief(rows)}</b><p>只卖挂着牌的现货。撤牌会留着货。</p></div>${action}</div>`
- const helper=`<section class="supplyHelp"><div>${on?face(p.staff):pixel(7)}<div><b>${on?folks[p.staff].name+'在补货':r?'备货交给谁':'伙计也能补货'}</b>
- <p>${r?'每十秒照看一样。常备货剩一份或卖光了，补三份。':'伙计谈过心事，跟你在这家做过一单，就能帮你备货。'}${s.paused?'歇业中，补货也停了。':''}</p></div></div>${r?shiftButton(k):button('安排伙计','staff:'+k,'mini')}</section>`
- const personal=k<3?'':`<h4>小院出品</h4><p class="trayHint">${k===4?'原作只卖一次，送来就挂牌，取回就撤牌。':'送到店里才有货可卖。准许代补后，卖光了伙计会从你手里拿一份。'}</p>`+
+ const top=`<div class="rackTop">${pixel(!ok?9:k)}<div><b>${stockBrief(rows)}</b><p>先备货，挂了牌才卖。撤牌留货。</p></div>${action}</div>`
+ const helper=staffSupply(k)
+ const personal=k<3?'':`<h4>小院出品</h4><p class="trayHint">${k===4?'头回卖这张画花 2 文装裱，取回再挂不重收。':'送来才能卖。开代工并准许代补，卖光后伙计从你手里拿一份。'}</p>`+
   (made.length?`<div class="stockGrid">${made.map(x=>rackCard(x,k)).join('')}</div>`:'')+
   acts(shelfExtras(k),k===3||k===6?button('小菜牌','goods'):'')
  const stock=`<div class="stockTitle"><h4>常备货</h4>${button(offered?'撤下全部常备货':'常备货全部挂牌','batch:'+k,'mini')}</div>
- <p class="trayHint">每样最多备九份，自己备货不花钱。${!k&&s.seats<7?'满五席、七席各添两罐。':''}</p>
+ <p class="trayHint">先买料，再动手做。每样最多放九份。${!k&&s.seats<7?'满五席、七席各添两罐。':''}</p>
  <div class="stockGrid">${basics.map(x=>rackCard(x,k)).join('')}</div>`
  const jump=made.length>2?'<div class="stockJump"><span>翻到</span>'+button('常备货','jumpStock:1','mini')+button('小院出品','jumpStock:0','mini')+'</div>':''
- dialog(shopWords[k]+' · '+rackTitles[k],top+jump+helper+personal+stock+receipts(k),k?'shop:'+k:'tea',true)
+ dialog(shopWords[k]+' · '+rackTitles[k],top+jump+helper+storeroom(k)+personal+stock+receipts(k),k?'shop:'+k:'tea',true)
 }
 function deskStock(action,k,i){
  const p=s.stores[k]
  if(!p?.open)return
  if(action==='assist'){
   if(!menu.shift(s,k))return
-  sync();alertMsg(p.supply.assist?'只补挂了牌的货，歇业时停手。':'伙计停下补货了。')
+  sync();alertMsg(p.supply.assist?'代工开了。没给采买额度，伙计就只用现有的料。':'代工已停，余下的采买额度也收回了。')
   return
  }
  if(view!=='rack'||arg!==k)return
@@ -85,12 +85,13 @@ function deskStock(action,k,i){
   const rows=menu.list(s,k).filter(x=>x.basic),off=rows.some(x=>x.on)
   for(const x of rows)if(x.on===off)menu.alter(s,k,x.key,'off')
  }else{
-  const key=(action==='baseOff'||action==='prep'?'b':k===5?'f':'d')+i
-  if(!menu.alter(s,k,key,action.endsWith('Off')?'off':action))return
+  const key=(action==='baseOff'||action==='trust'?'b':k===5?'f':'d')+i
+  if(!menu.alter(s,k,key,action.endsWith('Off')?'off':'allow'))return
  }
- touchSound(action==='prep'?'drop':'stone')
+ workshop.reset(s,k)
+ touchSound('stone')
  sync()
- if(action==='prep')document.querySelector(`[data-sku="b${i}"]`)?.classList.add('packed')
+ if(action==='trust'&&!p.supply?.assist)alertMsg('记下了。点上面的「代工」，伙计才动手。')
 }
 function basketCount(){return s.harvest?.fish.reduce((a,b)=>a+b,0)||0}
 function kitchenLink(){
@@ -107,7 +108,7 @@ function shelfExtras(k){
 Object.assign(panels,{
  creel(){
   const h=s.harvest,n=basketCount(),ok=skill(s,5)
-  let body=cargoCard(sprite(0),'鱼篓里有 '+n+' 尾鱼',ok?'装盘才用掉一尾。做好的菜在小菜牌上。':'鱼养在水里，等学会煮饭再下锅。')
+  let body=cargoCard(sprite(0),'鱼篓里有 '+n+' 尾鱼',ok?'装盘用一尾鱼和 1 文调料。做好的菜在小菜牌上。':'鱼养在水里，等学会煮饭再下锅。')
   if(h?.net>=0)body+=note('还有一尾'+market.fish[h.net]+'在抄网里。回木台选放生或带回。')
   for(let i=0;i<5;i++)if(h?.fish[i])body+=`<div class="card"><h3>${market.fish[i]} × ${h.fish[i]}</h3>`+
    (ok?acts(...market.recipe.map((_,r)=>market.canCook(s,i,r)?button(market.dishName(i,r)+' · '+market.prices[r]+' 文','recipeFish:'+i+':'+r,r?'':'go'):'')):'')+'</div>'
@@ -123,7 +124,7 @@ Object.assign(panels,{
  },
  rack(k){
   if(!s.stores[k])return go('arts')
-  if(s.stores[k].open)return fillRack(k)
+  if(s.stores[k].open){fillRack(k);showShift(k);return}
   dialog(shopWords[k]+' · '+rackTitles[k],cargoCard(pixel(k),'还没开张',k===5?'剪下的花留在花篮里，开了花铺再送来也行。':'东西先放在小院，开张后挑喜欢的挂牌。')+acts(goBtn('看看开店条件','shop:'+k),k>=3?shelfExtras(k):''),'arts')
  }
 })
@@ -135,7 +136,7 @@ function marketClick(action,i,j){
   tmp.fishRecipe=j
   return go('fishPrep',i)
  case 'cutStem':
-  if(view!=='flower'||!market.cut(s))return
+  if(view!=='flower'||!s.garden||s.seats<s.garden.seat+2||!payForGoods(5,'剪花 · 包花纸',1)||!market.cut(s))return
   touchSound('stone');change('rack',5)
   return
  case 'keepBloom':
@@ -144,6 +145,7 @@ function marketClick(action,i,j){
   return
  case 'sendStock':case 'recall':{
   const put=action==='sendStock'
+  if(put&&i===4&&!frameForSale(j))return
   if(!market.stock(s,i,j,put))return
   if(put){
    const key=(i===5?'f':'d')+j
@@ -159,7 +161,7 @@ function marketClick(action,i,j){
 }
 
 function outOfStock(k,special=false){
- const text=special?'约好的那样今天没摆出来。看看牌子，补好货再去街坊簿请人吧。':'客人看了一圈，架上没东西点。备几份常备货，或把撤下的牌子挂回来。'
+ const text=special?'约好的那样今天没摆出来。看看牌子，补好货再去街坊簿请人吧。':'客人看了一圈，架上没东西点。进货做一批，或把撤下的牌子挂回来。'
  dialog(places[k][0],cargoCard(pixel(9),'歇一歇，理理货',text,acts(goBtn('去'+rackTitles[k]+'备货','rack:'+k))),k?'shop:'+k:'tea')
 }
 function requestLine(x,k){

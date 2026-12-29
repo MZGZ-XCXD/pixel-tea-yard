@@ -1,0 +1,46 @@
+
+.pantryItem{display:inline-block;flex:none;width:39px;height:39px;background:url(assets/pantry.png) 0 var(--track)/800% 1300% no-repeat;animation:stockFrame 1.28s steps(8,end) infinite;image-rendering:pixelated}
+.pantry{display:flex;gap:8px 11px;flex-wrap:wrap;padding:9px;background:#ffebb6;border-bottom:2px dotted #c7924c;align-items:center;font-size:14px}
+.pantry span{display:inline-flex;align-items:center;gap:4px}.pantry .pantryItem{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.pantryItem{animation:none}}
+@media(max-width:490px){.ingredient .pantryItem{width:28px;height:28px}}
+@media(max-width:360px){.ingredient .pantryItem{display:none}}
+.workHead,.batchChoice,.ingredient,.budgetLine,.roast{display:flex;align-items:center;gap:10px}
+.workHead{background:linear-gradient(120deg,#f2d292,#fff5d6);border:2px solid #b87a3f;border-radius:9px;padding:4px 12px}
+.workHead .shopPixel{width:100px}.workHead p{margin:2px 0}.batchChoice{margin:12px 0}.batchChoice b,.ingredient b{flex:1}.ingredient{padding:8px;border-top:1px dashed #ba945b}.ingredient span{font-size:14px}.ingredient>.tag{min-width:105px;text-align:center}.ingredient>.btn{min-width:105px}
+.recipeRows{margin-top:5px;background:#fff9e5;border:2px solid #c28b4e;border-radius:8px}.ingredient:first-child{border:0}
+.costLine{margin:10px 0;color:#674222;font-weight:bold;font-size:15px}
+.workBuy{display:flex;gap:7px;flex-wrap:wrap;margin:10px auto}.workBuy .btn{flex:auto}
+.shiftBox{margin-top:8px;padding:8px 10px;background:#f8e0ac;border-left:4px solid #9c592b;font-size:14px}
+.shiftBox .meter{margin:7px 0 10px}.budgetLine>.btn{flex:none}.budgetLine small{font-size:13px}.shiftBox b{color:#3e5036}
+#handsOn{border:2px solid #68371f;border-radius:10px;overflow:hidden;background:#2d5543;color:#fff0cf}
+#workField{padding:12px 14px;background:linear-gradient(125deg,#184440,#396952)}#workTip{padding:10px 14px;line-height:1.5;font-size:15px;background:#173932}
+.fireWork{text-align:center;padding:1px 5% 12px;--level:0%}.fireWork .shopPixel{width:clamp(115px,26vh,225px);filter:drop-shadow(0 6px 2px #163328)}
+.roast{justify-content:center}.roast strong{min-width:48px;color:#ffe09a}
+.workSlider{position:relative;margin-top:10px}
+.workSlider span{position:absolute;top:-3px;bottom:-3px;background:#e9b44088;border:2px solid #ffdc74;border-radius:6px;z-index:1;pointer-events:none}
+.workSlider input{appearance:none;display:block;width:100%;height:38px;border:2px solid #321e12;margin:0;padding:0;background:linear-gradient(90deg,#f29d42 var(--level),#103835 var(--level));box-shadow:inset 0 2px 5px #29130c77;cursor:ew-resize;touch-action:none}
+.workSlider input::-webkit-slider-thumb{appearance:none;width:18px;height:38px;background:#fff5cc;border:3px solid #522f1d;border-radius:4px;box-shadow:inset 0 -4px #ca8e44}
+.copyBoard{display:grid;grid-template-columns:repeat(5,1fr);margin:0 auto 8px;border:3px solid #593117;background:#d9944f;width:min(100%,245px,39vh);aspect-ratio:1;gap:1px}
+.copyBoard button{display:grid;place-items:center;opacity:1!important;background:#ffe2a1;border:none}
+.copyBoard button.inkDot:before{content:"";display:block;width:60%;aspect-ratio:1;background:radial-gradient(circle at 32% 30%,#8b989c 5%,#373040 32%,#191320 70%);border-radius:60%;box-shadow:0 2px #8b613ccc}
+#flip{display:block;margin:auto}
+.threadPath,.teaBush{position:relative;height:clamp(160px,34vh,236px);max-width:460px;margin:auto;touch-action:none}
+.threadPath svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}.threadPath polyline{fill:none;stroke:#ffffff8c;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;stroke-width:3px}
+.threadPath #traced{stroke:#ffd374;stroke-width:5;stroke-dasharray:none}
+.path4{background:#ffe9b8;border:6px double #9e5d38;border-radius:2px}.path4 polyline{stroke:#ae7953}.path4 #traced{stroke:#994828}
+.threadPath button{position:absolute;transform:translate(-50%,-50%);height:38px;width:38px;color:#65391e;font-weight:bold;border:3px solid #573321;border-radius:50%;background:#fcdea5;box-shadow:0 3px #422114}
+.threadPath .hit{background:#a4cd80;color:#1c4736}.threadPath .next{background:#ec9140;color:#31160c;box-shadow:0 0 0 4px #ffd374}
+.teaBush{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.teaBush button{border:1px dashed #80a274;background:#193a34;border-radius:9px;display:grid;place-items:center}.teaBush i{position:relative;display:block;width:3px;height:30px;background:#badb84}
+.teaBush i:before,.teaBush i:after{content:"";position:absolute;width:22px;height:20px;background:#368f64;top:-6px;border-radius:0 90%;right:1px;box-shadow:inset 2px 3px #ffffff24}
+.teaBush i:after{transform:scaleX(-1);left:1px;top:3px}.teaBush .tender i:before,.teaBush .tender i:after{background:#ceeb6d;box-shadow:inset 2px 3px #fff6a0}
+@media(max-width:490px){
+ .batchChoice{gap:6px}.batchChoice .btn{padding-inline:8px}.ingredient{gap:5px}.ingredient .btn,.ingredient>.tag{padding-inline:5px;min-width:89px}.ingredient span{font-size:13px}
+ .workHead .shopPixel{width:74px}.workHead p{font-size:14px}#workField{padding-inline:8px}.threadPath button{width:33px;height:33px}.budgetLine{flex-wrap:wrap}
+}
+@media(max-height:515px){
+ .fireWork .shopPixel{width:89px}.fireWork{display:grid;grid-template-columns:102px 1fr;align-items:center}.workSlider{grid-column:1/-1}
+ .copyBoard{width:min(38vh,170px)}.threadPath,.teaBush{height:133px}.threadPath button{height:32px;width:32px}
+ #workTip{padding:4px 9px;font-size:13px}#workField{padding:7px}
+ .workHead .shopPixel{width:62px}.ingredient{padding:4px 7px}
+}

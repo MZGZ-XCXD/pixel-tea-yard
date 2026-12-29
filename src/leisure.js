@@ -3,6 +3,18 @@ function artIcon(i){return `<i class="icon hobby" aria-hidden="true" style="back
 const choices={5:['清粥','竹筒饭','米糕'],7:['脆锅巴','焖饭','炭火米汤'],8:['葱油面','煎米饼','葱香锅巴'],9:['脆萝卜','腌小瓜','爽口笋片'],10:['芝麻米团','豆酱米团','双酱拌饭'],11:['醋拌脆藕','陈醋花生','酸香黄瓜']}
 const labels={5:['多加水','一筒米一筒水','蒸到软糯'],7:['拢火煎底','旺火焖饭','拨开留炭'],8:['绕葱花','沿饼边','淋饭边'],9:['腌萝卜','翻拌小瓜','捞出笋片'],10:['多些芝麻','多些豆酱','两味调匀'],11:['拌进藕片','浸花生','点在瓜边']}
 const guests=['老先生','船夫','晨练师傅','花贩','米铺掌柜','写字先生']
+function payForGoods(k,name,cost){
+ if(workshop.charge(s,k,name,cost,log))return true
+ alertMsg('还差 '+(cost-s.coins)+' 文。东西没动，先去茶摊做点生意吧。')
+ return false
+}
+function frameForSale(i){
+ const a=s.paintings[i]
+ if(!a||a.listed||a.sold)return false
+ if(!a.wrapped&&!payForGoods(4,'装裱原作',2))return false
+ a.wrapped=true
+ return true
+}
 function makeDish(name,sign,drink=false,tea=false,num=1){
  let d=s.dishes.find(d=>d.name===name&&d.sign===sign)
  if(!d){d={name,sign,on:false,tasted:false,trial:false,num:0,price:tea?4:drink?10:6,sold:0,drink,tea};s.dishes.push(d)}
@@ -33,14 +45,14 @@ const rests={
  brew(){openTable(teaRound(0,true),'arts')},
  cookGame(i){startDish(i,tmp.recipe)},
  sip(){
- dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶给客人','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
+ dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶 · 茶料 1 文','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
  },
  cook(i){
- dialog('灶房 · '+artNames[i],`<div class="banner streetArt">${artIcon(i)}</div><p>柴米调料都已备好，你想怎么做？</p>`+choices[i].map((n,c)=>`<button class="card" style="width:100%" data-do="dish:${i}:${c}">${labels[i][c]}　<span class="muted">做一份${n}</span></button>`).join(''),'arts')
+ dialog('灶房 · '+artNames[i],`<div class="banner streetArt">${artIcon(i)}</div><p>灶房替你配料，留一份菜付 2 文。没做完就离开，不收钱。</p>`+choices[i].map((n,c)=>`<button class="card" style="width:100%" data-do="dish:${i}:${c}">${labels[i][c]}　<span class="muted">做一份${n}</span></button>`).join(''),'arts')
  },
  wine(){
  let d=s.brewing,wait=d?d.seat+2-s.seats:0
- dialog('灶房 · 酿一坛酒',sceneBox('jar','studio','窗边的酒坛、糯米和桂花')+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>挑一种酒封坛，过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
+ dialog('灶房 · 酿一坛酒',sceneBox('jar','studio','窗边的酒坛、糯米和桂花')+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>封坛时买糯米和酒曲，花 6 文。过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
  enterScene()
  },
  goods(){
@@ -64,7 +76,7 @@ const rests={
  },
  flower(){
  const g=s.garden
- dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p><div id="cutBox" hidden>${acts(goBtn('剪一枝','cutStem'),button('留着赏花','keepBloom'))}</div>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):'')+`<div class="extraTrip">${button('查看花架','rack:5')}</div>`, 'arts')
+ dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p><div id="cutBox" hidden>${acts(goBtn('剪一枝 · 包花纸 1 文','cutStem'),button('留着赏花','keepBloom'))}</div>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):'')+`<div class="extraTrip">${button('查看花架','rack:5')}</div>`, 'arts')
  enterScene()
  }
 }
@@ -87,16 +99,16 @@ Object.assign(rests,{
  },
  sale(i){
  let a=s.paintings[i]
- dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),button('卖出原作，收 24 文','sell:'+i))}`,'gallery')
+ dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),goBtn(a.wrapped?'卖出原作，收 24 文':'花 2 文装裱，卖 24 文','sell:'+i))}`,'gallery')
  }
 })
 function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),hung:false,sold:false,seen:false});change('gallery')}
 function hobby(action,i,j,b){
  switch(action){
- case 'offerTea':return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
+ case 'offerTea':if(!payForGoods(0,'小菜牌 · 茶料',1))return;return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
  case 'dish':tmp.recipe=j;return go('cookGame',i)
  case 'drink':if(s.privateWine>0){s.privateWine--;sync();alertMsg('捧一小杯，坐在窗下看水。')}return
- case 'seal':s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};if(rehearsal&&lesson)s.seats+=2;return sync()
+ case 'seal':if(s.brewing||!payForGoods(6,'封坛 · 糯米和酒曲',6))return;s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};if(rehearsal&&lesson)s.seats+=2;return sync()
  case 'uncork':{let d=s.brewing;if(!d||d.seat+2>s.seats)return;s.brewing=null;if(i===2){s.privateWine=(s.privateWine||0)+1;log(s,'自留一壶'+d.name,0)}return makeDish(d.name,d.name==='米酒'?4:3,true,false,i)}
  case 'offer':{let d=s.dishes[i]
  if(!d||!d.num)return
@@ -125,7 +137,7 @@ function hobby(action,i,j,b){
  case 'write':{let t=$('verse').value.trim();if(!t)return
  versePreview();sealArt($('verseSheet'),t,5);return}
  case 'hang':{let a=s.paintings[i];if(!a||a.listed||a.sold)return;let hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
- case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold&&!a.listed){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
+ case 'sell':{let a=s.paintings[i];if(a.seen&&frameForSale(i)){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
  case 'pluck':return strikeString(3)
  case 'hush':$('qin').pause();tmp.scene.notes.fill(-2);tmp.scene.lit=-1;tmp.scene.version++;$('resonance').textContent='';return playScene()
  }

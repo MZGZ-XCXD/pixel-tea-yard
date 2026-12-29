@@ -212,10 +212,10 @@ function drawCraft(){
  if(k===1&&!o.choice[1])o.choice[1]=1
  if(k===4&&o.choice[0]===undefined)o.choice[0]=o.options[0].i
  const content=[null,rodWork,chessWork,t=>optionRow(menuNames[3],0,t)+optionRow(seasonings,1,t),sealWork,arrangeWork,arrangeWork][k](o)
- const guide=['','拖动滑杆调钩子入水几尺','你执黑，横竖斜连五都算','挑主食，再定口味','选印章，点纸面落印','从左到右依次扎，点花可取下','三勺调一壶，点杯可取回'][k]
+ const guide=['','拖动滑杆调钩子入水几尺','你执黑，横竖斜连五都算','按点单盛饭，添一碟小料','选印章，点纸面落印','从左到右依次扎，点花可取下','三勺调一壶，点杯可取回'][k]
  const incomplete=k===2?o.choice[0]===undefined:k>=5?o.choice.length!==3:o.choice[0]===undefined||o.choice[1]===undefined
  zone.innerHTML=`<div class="craftLabel">${toolsByShop[k]} <small>${guide}</small></div>`+content+
-  acts(button('重来','wipe'),goBtn(['','交竿','落子','下锅','交笺','扎好','封坛'][k],'plate',incomplete))
+  acts(button('重来','wipe'),goBtn(['','交竿','落子','端上桌','交笺','扎好','封坛'][k],'plate',incomplete))
  if(k>=5){craftFlowers(o);delete o.lastPlaced}
  if(k===1)$('setDepth').oninput=e=>{
   const depth=o.choice[1]=Number(e.target.value)
@@ -243,8 +243,12 @@ function deskAction(act,i,j){
  if(act==='plate'){
   if($('craft').querySelector('[data-do=plate]').disabled)return
   if(k===3&&c[0]!==o.target[0])return alertMsg('“等等，我点的可不是这道。”再看看客人怎么说的。')
-  if(k===0||k===3){
-   const m=k?stirRound(menuNames[k][c[0]]):teaRound(0)
+  if(k===3){
+   o.stirred=true
+   return payTicket(o,checkJob(o),[...o.choice,1])
+  }
+  if(k===0){
+   const m=teaRound(0)
    m.ticket=o
    if(!k){
     m.cups=(o.pair?[86,212]:[157]).map(x=>({x,target:0,level:0}))

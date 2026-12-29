@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#432e23"><title>闲来小院 · 青溪渡</title><link rel="icon" href="data:,"><style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none}
-:root{--yard:url(assets/yard.webp?v=0.10.0);--street:url(assets/street.webp?v=0.10.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
+:root{--yard:url(assets/yard.webp?v=0.11.0);--street:url(assets/street.webp?v=0.11.0);--ink:#482913;--wood:#603018;--tea:#216653;--cream:#fff0c9;--pad:clamp(14px,2.3vw,40px);--serif:"STKaiti","KaiTi","Kaiti SC","FangSong",serif}
 body{background:#25352d;color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-tap-highlight-color:transparent}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation;padding:0;border:none;background:none;transition:filter .14s,translate .14s}button:focus-visible{outline:3px solid #20cfae;outline-offset:3px}button:disabled{cursor:default;filter:grayscale(.45);opacity:.64}
 button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enabled{translate:0 2px}button,small{font-weight:700}small{font-size:.8em} [hidden]{display:none!important}
@@ -9,8 +9,8 @@ button:hover:enabled{filter:brightness(1.08);translate:0 -2px}button:active:enab
 #land:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 7vw #29140237;background:linear-gradient(180deg,#2e302c22,transparent 18%,transparent 77%,#141e1d4f);pointer-events:none}
 .sky1 #back{filter:brightness(.85) saturate(.7) hue-rotate(5deg)}.sky2 #back{filter:sepia(.55) saturate(1.48) brightness(.85)}.sky2 #land:after{background:linear-gradient(#bc402062,#b7411108,#3e193366)}
 #points,#decor,header{pointer-events:none}#points button,header button{pointer-events:auto}
-.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.10.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
-.face{background-image:url(assets/faces.webp?v=0.10.0);background-size:200% 200%;width:82px}
+.icon,.face{display:inline-block;vertical-align:middle;flex:none;aspect-ratio:1;background-size:300% 300%;background-image:url(assets/items.webp?v=0.11.0);width:44px;background-repeat:no-repeat;filter:drop-shadow(1px 2px 0 #56220939)}
+.face{background-image:url(assets/faces.webp?v=0.11.0);background-size:200% 200%;width:82px}
 header{position:absolute;left:var(--pad);right:var(--pad);top:max(calc(var(--pad)*.74),env(safe-area-inset-top));display:flex;align-items:center;gap:22px}
 #brand{white-space:nowrap;font:900 clamp(31px,3.25vw,58px)/1.14 var(--serif);letter-spacing:.01em;color:#fff6d6;filter:drop-shadow(0 3px 0 #482411) drop-shadow(0 2px 6px #52230a8c);text-shadow:-2px -2px 0 #482411,2px -2px #482411,-2px 2px #482411,2px 2px #482411,0 3px #b67840}
 #brand small{display:inline-block;writing-mode:vertical-rl;vertical-align:middle;text-shadow:none;background:#ae3120;color:#fff9de;font:700 .28em/1.25 var(--serif);letter-spacing:.07em;border:1px solid #fff2ce;margin-left:7px;padding:3px 0}
@@ -89,7 +89,7 @@ header{top:8px;flex-wrap:nowrap}#brand{font-size:25px}#states{position:static}#s
 }
 .reduce *{transition:none!important;animation:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.hobby{background-image:url(assets/arts.webp?v=0.10.0);background-size:400% 400%}
+.hobby{background-image:url(assets/arts.webp?v=0.11.0);background-size:400% 400%}
 #toast{top:auto;bottom:8%;font-size:15px}
 #shade[hidden]~#toast{top:14%;bottom:auto}
 
@@ -321,7 +321,7 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 @media (max-width:920px){.shopLights{top:24%}}
 @media (max-height:530px){.shopLights{display:none}}
 @media (max-width:520px){.script{font-size:15px}.saying{padding:8px 9px;gap:7px}.saying .face{width:47px}}
-.neighbor{display:inline-block;flex:none;width:74px;aspect-ratio:1;background:#fff5cf url(assets/neighbors.webp?v=0.10.0) 0 0/400% 200%;border:2px solid #77432a;border-radius:12px;box-shadow:0 2px #a66432;image-rendering:pixelated}
+.neighbor{display:inline-block;flex:none;width:74px;aspect-ratio:1;background:#fff5cf url(assets/neighbors.webp?v=0.11.0) 0 0/400% 200%;border:2px solid #77432a;border-radius:12px;box-shadow:0 2px #a66432;image-rendering:pixelated}
 .btn .neighbor{width:36px;border-radius:6px}
 .townList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
 .townList button.card{margin:0;display:flex;text-align:left;padding:10px;font-size:14px}
@@ -489,7 +489,7 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 @keyframes teaLeaves{50%{transform:translate(4px,3px) rotate(-4deg)}}
 @keyframes vapor{0%{opacity:0;transform:translate(0,0)}20%{opacity:.64}55%{transform:translate(6px,-10px)}100%{opacity:0;transform:translate(-5px,-22px) scale(1.3)}}
 @keyframes teaRing{0%{opacity:.85;transform:scale(.3)}100%{opacity:0;transform:scale(1.08)}}
-:root{--scenes:url(assets/outings.webp?v=0.10.0)}
+:root{--scenes:url(assets/outings.webp?v=0.11.0)}
 .vista{display:block;position:relative;overflow:hidden;width:100%;aspect-ratio:16/9;height:auto;margin:0 auto;image-rendering:pixelated;background-image:var(--scenes);background-size:201% 201%;border-radius:11px;border:3px solid #64351b;box-shadow:0 2px #e6ab60}
 .shore{background-position:0 0}.terrace{background-position:100% 0}.sill{background-position:0 100%}.studio{background-position:100% 100%}
 .poseLine,.poseBar{margin:12px auto 0;display:flex;justify-content:space-between;align-items:center}
@@ -511,7 +511,7 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 .studying #pond,.studying #tai.vista{max-height:32dvh;max-width:57dvh;margin:auto;height:auto;width:100%}
 @media(max-width:540px){.riverInfo{font-size:14px}.riverInfo small{padding:4px}.riverInfo b{font-size:15px}#pond~.acts .btn{font-size:14px}#pond~.acts{gap:5px}}
 @media(max-height:550px){.vista{width:auto;height:min(53dvh,240px);max-width:100%}.studying #pond{max-height:45dvh;max-width:80dvh}.studying .riverInfo,.studying #tai~.poseLine,.studying #tai~.poseBar{display:none}.studying :is(#garden,#jar,#strings){width:auto;height:33dvh;max-width:95%}.studying #tai.vista{width:auto;height:28dvh;max-height:28dvh}}
-.goodsSprite{flex:0 0 auto;display:inline-block;width:112px;aspect-ratio:80/56;background:url(assets/harvest.png?v=0.10.0) 0 var(--track)/800% 600% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
+.goodsSprite{flex:0 0 auto;display:inline-block;width:112px;aspect-ratio:80/56;background:url(assets/harvest.png?v=0.11.0) 0 var(--track)/800% 600% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
 @keyframes stockFrame{to{background-position:114.285714% var(--track)}}
 .cargo{border:2px solid #ae7441;padding:12px 14px;border-radius:10px;margin:12px auto 5px;background:linear-gradient(115deg,#ffefbc,#fff7e5 65%);box-shadow:inset 0 -3px #d3934426,0 2px #c17b3433}
 .cargo~.card.row{display:flex;flex-wrap:wrap;margin-top:10px}
@@ -533,7 +533,7 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
  #castTools .acts{gap:5px}#castTools .acts .btn{font-size:14px}
  .riverInfo{flex-wrap:wrap;gap:4px;margin-top:10px}.riverInfo small{margin:0}.haulLinks{gap:8px;font-size:13px;margin-top:10px}
 }
-.shopPixel{display:inline-block;width:78px;aspect-ratio:80/56;flex:none;background:url(assets/storefront.png?v=0.10.0) 0 var(--track)/800% 1700% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
+.shopPixel{display:inline-block;width:78px;aspect-ratio:80/56;flex:none;background:url(assets/storefront.png?v=0.11.0) 0 var(--track)/800% 1700% no-repeat;image-rendering:pixelated;animation:stockFrame 1.12s steps(8,end) infinite}
 .banner .shopPixel{width:156px;filter:drop-shadow(0 4px 1px #44271866)}
 .walkIn .shopPixel{width:67px}.yardCat{left:36%;top:72%;pointer-events:none}.yardCat .shopPixel{width:clamp(64px,7vw,112px);animation-duration:1.75s}
 .streetCat{left:65%;top:72%}#decor .goodsSprite{width:clamp(54px,7vw,110px)}
@@ -577,7 +577,52 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 .stockJump span{font-weight:bold;font-size:14px;color:#28533c}
 .stockJump .btn{min-height:34px;padding:4px 10px}
 @media(max-height:530px){.studying .counter .walkIn .shopPixel{display:none}}
-@media(prefers-reduced-motion:reduce){.shopPixel,.goodsSprite,.shopLights .lit,.stockCard.packed strong,.passBar>b{animation:none}}</style></head>
+@media(prefers-reduced-motion:reduce){.shopPixel,.goodsSprite,.shopLights .lit,.stockCard.packed strong,.passBar>b{animation:none}}
+.pantryItem{display:inline-block;flex:none;width:39px;height:39px;background:url(assets/pantry.png?v=0.11.0) 0 var(--track)/800% 1300% no-repeat;animation:stockFrame 1.28s steps(8,end) infinite;image-rendering:pixelated}
+.pantry{display:flex;gap:8px 11px;flex-wrap:wrap;padding:9px;background:#ffebb6;border-bottom:2px dotted #c7924c;align-items:center;font-size:14px}
+.pantry span{display:inline-flex;align-items:center;gap:4px}.pantry .pantryItem{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.pantryItem{animation:none}}
+@media(max-width:490px){.ingredient .pantryItem{width:28px;height:28px}}
+@media(max-width:360px){.ingredient .pantryItem{display:none}}
+.workHead,.batchChoice,.ingredient,.budgetLine,.roast{display:flex;align-items:center;gap:10px}
+.workHead{background:linear-gradient(120deg,#f2d292,#fff5d6);border:2px solid #b87a3f;border-radius:9px;padding:4px 12px}
+.workHead .shopPixel{width:100px}.workHead p{margin:2px 0}.batchChoice{margin:12px 0}.batchChoice b,.ingredient b{flex:1}.ingredient{padding:8px;border-top:1px dashed #ba945b}.ingredient span{font-size:14px}.ingredient>.tag{min-width:105px;text-align:center}.ingredient>.btn{min-width:105px}
+.recipeRows{margin-top:5px;background:#fff9e5;border:2px solid #c28b4e;border-radius:8px}.ingredient:first-child{border:0}
+.costLine{margin:10px 0;color:#674222;font-weight:bold;font-size:15px}
+.workBuy{display:flex;gap:7px;flex-wrap:wrap;margin:10px auto}.workBuy .btn{flex:auto}
+.shiftBox{margin-top:8px;padding:8px 10px;background:#f8e0ac;border-left:4px solid #9c592b;font-size:14px}
+.shiftBox .meter{margin:7px 0 10px}.budgetLine>.btn{flex:none}.budgetLine small{font-size:13px}.shiftBox b{color:#3e5036}
+#handsOn{border:2px solid #68371f;border-radius:10px;overflow:hidden;background:#2d5543;color:#fff0cf}
+#workField{padding:12px 14px;background:linear-gradient(125deg,#184440,#396952)}#workTip{padding:10px 14px;line-height:1.5;font-size:15px;background:#173932}
+.fireWork{text-align:center;padding:1px 5% 12px;--level:0%}.fireWork .shopPixel{width:clamp(115px,26vh,225px);filter:drop-shadow(0 6px 2px #163328)}
+.roast{justify-content:center}.roast strong{min-width:48px;color:#ffe09a}
+.workSlider{position:relative;margin-top:10px}
+.workSlider span{position:absolute;top:-3px;bottom:-3px;background:#e9b44088;border:2px solid #ffdc74;border-radius:6px;z-index:1;pointer-events:none}
+.workSlider input{appearance:none;display:block;width:100%;height:38px;border:2px solid #321e12;margin:0;padding:0;background:linear-gradient(90deg,#f29d42 var(--level),#103835 var(--level));box-shadow:inset 0 2px 5px #29130c77;cursor:ew-resize;touch-action:none}
+.workSlider input::-webkit-slider-thumb{appearance:none;width:18px;height:38px;background:#fff5cc;border:3px solid #522f1d;border-radius:4px;box-shadow:inset 0 -4px #ca8e44}
+.copyBoard{display:grid;grid-template-columns:repeat(5,1fr);margin:0 auto 8px;border:3px solid #593117;background:#d9944f;width:min(100%,245px,39vh);aspect-ratio:1;gap:1px}
+.copyBoard button{display:grid;place-items:center;opacity:1!important;background:#ffe2a1;border:none}
+.copyBoard button.inkDot:before{content:"";display:block;width:60%;aspect-ratio:1;background:radial-gradient(circle at 32% 30%,#8b989c 5%,#373040 32%,#191320 70%);border-radius:60%;box-shadow:0 2px #8b613ccc}
+#flip{display:block;margin:auto}
+.threadPath,.teaBush{position:relative;height:clamp(160px,34vh,236px);max-width:460px;margin:auto;touch-action:none}
+.threadPath svg{position:absolute;width:100%;height:100%;inset:0;overflow:visible}.threadPath polyline{fill:none;stroke:#ffffff8c;stroke-dasharray:5 4;vector-effect:non-scaling-stroke;stroke-width:3px}
+.threadPath #traced{stroke:#ffd374;stroke-width:5;stroke-dasharray:none}
+.path4{background:#ffe9b8;border:6px double #9e5d38;border-radius:2px}.path4 polyline{stroke:#ae7953}.path4 #traced{stroke:#994828}
+.threadPath button{position:absolute;transform:translate(-50%,-50%);height:38px;width:38px;color:#65391e;font-weight:bold;border:3px solid #573321;border-radius:50%;background:#fcdea5;box-shadow:0 3px #422114}
+.threadPath .hit{background:#a4cd80;color:#1c4736}.threadPath .next{background:#ec9140;color:#31160c;box-shadow:0 0 0 4px #ffd374}
+.teaBush{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.teaBush button{border:1px dashed #80a274;background:#193a34;border-radius:9px;display:grid;place-items:center}.teaBush i{position:relative;display:block;width:3px;height:30px;background:#badb84}
+.teaBush i:before,.teaBush i:after{content:"";position:absolute;width:22px;height:20px;background:#368f64;top:-6px;border-radius:0 90%;right:1px;box-shadow:inset 2px 3px #ffffff24}
+.teaBush i:after{transform:scaleX(-1);left:1px;top:3px}.teaBush .tender i:before,.teaBush .tender i:after{background:#ceeb6d;box-shadow:inset 2px 3px #fff6a0}
+@media(max-width:490px){
+ .batchChoice{gap:6px}.batchChoice .btn{padding-inline:8px}.ingredient{gap:5px}.ingredient .btn,.ingredient>.tag{padding-inline:5px;min-width:89px}.ingredient span{font-size:13px}
+ .workHead .shopPixel{width:74px}.workHead p{font-size:14px}#workField{padding-inline:8px}.threadPath button{width:33px;height:33px}.budgetLine{flex-wrap:wrap}
+}
+@media(max-height:515px){
+ .fireWork .shopPixel{width:89px}.fireWork{display:grid;grid-template-columns:102px 1fr;align-items:center}.workSlider{grid-column:1/-1}
+ .copyBoard{width:min(38vh,170px)}.threadPath,.teaBush{height:133px}.threadPath button{height:32px;width:32px}
+ #workTip{padding:4px 9px;font-size:13px}#workField{padding:7px}
+ .workHead .shopPixel{width:62px}.ingredient{padding:4px 7px}
+}</style></head>
 <body>
 <main id="world">
 <div id="land"><div id="back"></div><canvas id="sky"></canvas><div id="decor"></div></div>
@@ -595,10 +640,10 @@ body:is([data-lesson="invite"],[data-lesson="join"]) .acts button{min-width:176p
 <div id="guideLine" aria-live="polite"></div><button id="lessonOK" class="btn go mini" hidden>知道了</button><span id="guideMode"></span>
 </div></section></aside>
 <input id="file" type="file" hidden accept="application/json,.json">
-<audio id="pour" src="assets/pour.mp3?v=0.10.0" loop preload="none"></audio>
-<audio id="wok" src="assets/wok.mp3?v=0.10.0" loop preload="none"></audio>
-<audio id="water" src="assets/river.mp3?v=0.10.0" loop preload="none"></audio>
-<audio id="qin" src="assets/qin.mp3?v=0.10.0" preload="none"></audio>
+<audio id="pour" src="assets/pour.mp3?v=0.11.0" loop preload="none"></audio>
+<audio id="wok" src="assets/wok.mp3?v=0.11.0" loop preload="none"></audio>
+<audio id="water" src="assets/river.mp3?v=0.11.0" loop preload="none"></audio>
+<audio id="qin" src="assets/qin.mp3?v=0.11.0" preload="none"></audio>
 <script>"use strict";
 (()=>{
 // Separate pages for a guest's own tea, each workshop, and each shared table.
@@ -745,7 +790,7 @@ const market=(()=>{
    if(!h||!Number.isInteger(h.net)||h.net< -1||h.net>=5||!num(h.kept)||!vec(h.fish,5)||h.fish.reduce((a,b)=>a+b,0)>h.kept||
     !vec(h.cut,3)||!vec(h.shop,3)||!vec(h.leads,4)||h.leads.some(x=>x>1)||(!s.stores[5].open&&h.shop.some(Boolean)))return false
   }
-  if(s.paintings.some(a=>a.listed!==undefined&&(typeof a.listed!=='boolean'||a.listed&&(!s.stores[4].open||a.sold||a.hung))))return false
+  if(s.paintings.some(a=>a.wrapped!==undefined&&typeof a.wrapped!=='boolean'||a.listed!==undefined&&(typeof a.listed!=='boolean'||a.listed&&(!s.stores[4].open||a.sold||a.hung))))return false
   return s.dishes.every(d=>{
    if(d.stock!==undefined&&(!num(d.stock)||d.stock&&(d.tea||!s.stores[atShop(d)].open)||!Number.isSafeInteger(d.num+d.stock)))return false
    if(d.recipe===undefined)return [4,6,10].includes(d.price)
@@ -765,6 +810,13 @@ const menu=((M)=>{
  const size=k=>k?titles[k].length:8
  const ready=(s,k)=>{const p=s.stores[k],m=s.members[p.staff];return !!(p.open&&m?.stage>=2&&m.work[k])}
  function init(k){return {qty:Array(size(k)).fill(k?3:6),off:[],allow:[],assist:false,seconds:0,history:[]}}
+ // Only previously opened v0.10 shops with no recorded supply use the old quantities.
+ function initial(k){
+  const a=init(k)
+  a.qty.fill(0)
+  if(!k)a.qty.fill(2,0,4)
+  return a
+ }
  function data(s,k){return s.stores[k].supply??=init(k)}
  function list(s,k){
   const p=s.stores[k],a=p.supply||init(k),t=towns()
@@ -787,34 +839,16 @@ const menu=((M)=>{
   if(!s.stores[k]?.open)return false
   const x=list(s,k).find(v=>v.key===key)
   if(!x||x.pic)return false
-  if(action==='prep'){
-   if(!x.basic||x.count>=9)return false
-   data(s,k).qty[x.i]=Math.min(x.count+3,9)
-  }else{
-   if(action!=='off'&&(action!=='allow'||x.basic||!ready(s,k)))return false
-   const a=data(s,k)[action],j=a.indexOf(key)
-   if(j<0)a.push(key);else a.splice(j,1)
-  }
+  if(action!=='off'&&(action!=='allow'||!ready(s,k)))return false
+  const a=data(s,k)[action],j=a.indexOf(key)
+  if(j<0)a.push(key);else a.splice(j,1)
   return true
  }
  function shift(s,k){
   if(!ready(s,k))return false
   const a=data(s,k);a.assist=!a.assist;a.seconds=0
+  if(s.stores[k].bin)Object.assign(s.stores[k].bin,{budget:0,task:''})
   return true
- }
- function restock(s,k,dt){
-  const a=s.stores[k].supply
-  if(s.paused||!a?.assist||!ready(s,k))return
-  a.seconds+=dt
-  if(a.seconds<10)return
-  a.seconds%=10
-  // A craft may be transferred, never recreated. A reserved dish stays in the yard.
-  const x=list(s,k).filter(x=>x.on&&(x.basic?x.count<2:!x.count&&x.left&&x.allow&&!x.hold))
-   .sort((a,b)=>a.count-b.count||Number(a.basic)-Number(b.basic))[0]
-  if(!x)return
-  if(x.basic)alter(s,k,x.key,'prep')
-  else if(!M.stock(s,k,x.i,true))return
-  return x.name
  }
  // A lunch ordered at the tea stall occupies its own seat, with its own bill.
  function pickup(s){
@@ -904,18 +938,138 @@ const menu=((M)=>{
   const vec=(v,fn)=>Array.isArray(v)&&v.every(fn)&&new Set(v).size===v.length
   const rows=key=>typeof key==='string'&&/^[bfd](0|[1-9]\d*)$/.test(key)&&
     (key[0]==='b'?+key.slice(1)<size(k):key[0]==='f'?k===5&&+key.slice(1)<3:[3,6].includes(k)&&s.dishes[+key.slice(1)]&&M.atShop(s.dishes[+key.slice(1)])===k)
-  return !!a&&p.open&&typeof a.assist==='boolean'&&(!a.assist||ready(s,k))&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<10&&
+  return !!a&&p.open&&typeof a.assist==='boolean'&&(!a.assist||ready(s,k))&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<12&&
    (a.next===undefined||Number.isSafeInteger(a.next)&&a.next>=0&&a.next<Number.MAX_SAFE_INTEGER-10)&&
    Array.isArray(a.qty)&&a.qty.length===size(k)&&a.qty.every(q=>Number.isInteger(q)&&q>=0&&q<=9)&&
-   vec(a.off,rows)&&vec(a.allow,key=>rows(key)&&key[0]!=='b')&&Array.isArray(a.history)&&a.history.length<=3&&a.history.every(x=>typeof x?.who==='string'&&typeof x.name==='string')
+   vec(a.off,rows)&&vec(a.allow,rows)&&Array.isArray(a.history)&&a.history.length<=3&&a.history.every(x=>typeof x?.who==='string'&&typeof x.name==='string')
  }
- return {list,available,select,sell,alter,shift,ready,restock,valid,pickup}
+ return {list,available,select,sell,alter,shift,ready,initial,data,valid,pickup}
 })(typeof module!=='undefined'?require('./market.js'):market)
 if(typeof module!=='undefined')module.exports=menu
 ;
+// A shop shares its ingredients across recipes. Only a completed batch changes the shelf.
+const workshop=((rack,marketApi)=>{
+ const catalog=[
+  [['青叶','桂花','炒米','乌龙叶','茉莉','陈皮','青梅','松木'],[[0],[0,1],[0,2],[3],[0,4],[0,5],[0,6],[3,7]]],
+  [['细竹','丝线','老竹'],[[0,1],[0,0,1],[1,2,2]]],
+  [['毛边纸','墨条','朱砂'],[[0,1],[0,1,2]]],
+  [['大米','鸡蛋','青菜','面粉','竹筒'],[[0,1,2],[0,0],[2,3],[0,2,4]]],
+  [['宣纸','印泥','花汁','青黛'],[[0,1,2],[0,1,3],[0,1]]],
+  [['红山茶','白栀子','黄葵','紫堇'],[[1,1,1],[0,2,0],[1,2,0],[3,1,3],[2,3,2]]],
+  [['米酒','桂花','青梅'],[[0,0,1],[2,2,0],[0,1,2],[0,0,0],[1,1,2]]]
+ ]
+ const actions=['焙茶','绕线','拓谱','下厨','裁笺','扎花','调酒']
+ const freshBin=k=>({raw:catalog[k][0].map(()=>0),spent:0,budget:0,task:''})
+ const bin=(s,k)=>s.stores[k].bin||freshBin(k)
+ const edit=(s,k)=>s.stores[k].bin??=freshBin(k)
+ function quote(s,k,i,n){
+  if(!s.stores[k]?.open||!Number.isInteger(i)||!Number.isInteger(n)||n<1||n>3)return null
+  const x=rack.list(s,k).find(x=>x.basic&&x.i===i)
+  if(!x||x.count+n>9)return null
+  const [goods,recipes]=catalog[k],recipe=recipes[i],b=bin(s,k)
+  const rows=goods.map((name,j)=>{
+   const used=n*recipe.filter(v=>v===j).length,have=b.raw[j]
+   return {name,j,used,have,need:Math.max(0,used-have)}
+  }).filter(x=>x.used)
+  return {x,rows,n,cost:rows.reduce((a,v)=>a+v.need,0),value:recipe.length*n}
+ }
+ function charge(s,k,reason,price,record){
+  if(!Number.isSafeInteger(price)||price<1||s.coins<price||typeof record!=='function')return false
+  edit(s,k).spent+=price
+  record(s,reason,-price)
+  return true
+ }
+ function buy(s,k,i,n,record,j=-1,auto=false){
+  const q=quote(s,k,i,n)
+  if(!q)return false
+  const rows=q.rows.filter(v=>v.need&&(j===-1||v.j===j)),price=rows.reduce((a,v)=>a+v.need,0)
+  if(auto&&(!rack.ready(s,k)||!s.stores[k].supply?.assist||!q.x.on||!q.x.allow||s.paused||price>bin(s,k).budget))return false
+  const note=(auto?'伙计采买':'赶集')+' · '+q.x.name+'用'+rows.map(v=>v.name+'×'+v.need).join('、')
+  if(!charge(s,k,note,price,record))return false
+  const b=edit(s,k)
+  for(const r of rows)b.raw[r.j]+=r.need
+  if(auto)b.budget-=price
+  return true
+ }
+ function finish(s,k,i,n){
+  const q=quote(s,k,i,n)
+  if(!q||q.cost)return false
+  const b=edit(s,k)
+  for(const r of q.rows)b.raw[r.j]-=r.used
+  rack.data(s,k).qty[i]+=n
+  return true
+ }
+ function grant(s,k){
+  if(!s.stores[k]?.supply?.assist||!rack.ready(s,k))return false
+  const b=edit(s,k);b.budget=b.budget?0:30
+  reset(s,k)
+  return true
+ }
+ function reset(s,k,revoke=false){
+  const p=s.stores[k]
+  if(p.supply)p.supply.seconds=0
+  if(p.bin){p.bin.task='';if(revoke)p.bin.budget=0}
+ }
+ // On a penniless day the player can pick a single handful of leaves by hand.
+ function canPick(s){
+  return s.coins===0&&!bin(s,0).raw[0]&&!rack.list(s,0).some(x=>x.count)
+ }
+ function pick(s){
+  if(!canPick(s))return false
+  edit(s,0).raw[0]++
+  return true
+ }
+ function next(s,k){
+  if(!s.stores[k]?.supply?.assist||!rack.ready(s,k))return null
+  const b=bin(s,k)
+  const waiting=rack.list(s,k).filter(x=>x.allow&&x.on&&x.count<2).sort((a,b)=>a.count-b.count)
+  let blocked=''
+  for(const x of waiting){
+   if(!x.basic){
+    if(!x.count&&x.left&&!x.hold)return {id:x.key,kind:'move',seconds:6,x,n:1,label:'送来'+x.name}
+    continue
+   }
+   const make=quote(s,k,x.i,3)
+   const cap=Math.min(b.budget,s.coins)
+   const q=[make,quote(s,k,x.i,2),quote(s,k,x.i,1)].find(q=>!q.cost)
+   if(q)return {id:'make'+x.i+'-'+q.n,kind:'make',seconds:12,x,n:q.n,label:actions[k]+' · '+x.name+' × '+q.n}
+   const order=[make,quote(s,k,x.i,2),quote(s,k,x.i,1)].find(q=>q.cost<=cap)
+   if(order)return {id:'buy'+x.i+'-'+order.n,kind:'buy',seconds:8,x,n:order.n,label:'采买 · '+x.name+'用料 '+order.cost+' 文'}
+   const cost=quote(s,k,x.i,1).cost
+   blocked||=x.name+'还缺 '+cost+' 文的料。'+(s.coins<cost?'钱匣里的钱不够了。':!b.budget?'请亲自进货，或给伙计采买钱。':'剩下的额度不够，请收回后再拨。')
+  }
+  return {blocked:blocked||(!s.stores[k].supply.allow.length?'在想交给伙计的货品上点「托做」或「准许代补」。':'正歇着，等架上的货少了再动手。')}
+ }
+ function advance(s,k,dt,record){
+  const p=s.stores[k],a=p.supply
+  if(!a?.assist||s.paused||!rack.ready(s,k))return
+  const b=edit(s,k)
+  const job=next(s,k)
+  if(!job?.kind){if(b.task)reset(s,k);return}
+  if(b.task!==job.id){reset(s,k);b.task=job.id}
+  a.seconds+=dt
+  if(a.seconds<job.seconds)return
+  reset(s,k)
+  const {x,n,kind}=job
+  const ok=kind==='move'?marketApi.stock(s,k,x.i,true):kind==='buy'?buy(s,k,x.i,n,record,-1,true):finish(s,k,x.i,n)
+  if(ok)return (kind==='buy'?'买齐了'+x.name+'的用料':'补好'+x.name+' × '+n)
+ }
+ function valid(s,k){
+  const p=s.stores[k],b=p.bin
+  if(b===undefined)return !p.supply||p.supply.seconds<10
+  return !!b&&Number.isSafeInteger(b.spent)&&b.spent>=0&&Number.isInteger(b.budget)&&b.budget>=0&&b.budget<=30&&
+   Array.isArray(b.raw)&&b.raw.length===catalog[k][0].length&&b.raw.every(v=>Number.isInteger(v)&&v>=0&&v<=9)&&
+   typeof b.task==='string'&&(!b.task||/^(?:[df]\d+|(?:make|buy)\d-[123])$/.test(b.task))&&
+   (!(b.task||b.budget)||p.supply?.assist&&rack.ready(s,k))&&(!p.supply||p.supply.seconds<12)
+ }
+ return {catalog,actions,bin,quote,charge,buy,finish,grant,reset,canPick,pick,next,advance,valid}
+})(typeof module!=='undefined'?require('./menu.js'):menu,typeof module!=='undefined'?require('./market.js'):market)
+if(typeof module!=='undefined')module.exports=workshop
+;
 const produceMarket=typeof module!=='undefined'?require('./market.js'):market
 const trading=typeof module!=='undefined'?require('./menu.js'):menu
-const VERSION="0.10.0", KEY="pixel-tea-yard:save:1"
+const supplies=typeof module!=='undefined'?require('./workshop.js'):workshop
+const VERSION="0.11.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -1010,7 +1164,7 @@ function moveStory(s,n,c){
 function fresh(){
  return {format:1,coins:0,seats:0,base:0,built:[],visited:[0,0,0,0,0,0],sign:-1,scatter:false,party:false,partyName:'闲来小院',paused:false,datetime:0,sky:0,
   members:folks.map(()=>({stage:0,xp:0,history:[],work:Array(7).fill(0)})),
-  stores:places.map((p,i)=>({open:i===0,staff:-1,auto:false,elapsed:0,orders:0,net:0})),lastOpen:-3,ledger:[],moneyIn:0,
+  stores:places.map((p,i)=>({open:i===0,supply:i?undefined:trading.initial(0),staff:-1,auto:false,elapsed:0,orders:0,net:0})),lastOpen:-3,ledger:[],moneyIn:0,
   known:[],garden:null,dishes:[],brewing:null,paintings:[],tea:'',fish:0,wins:0,chess:[],redraw:0,shopSales:0,soldDrink:false,options:{motion:true,sound:false},street:false,stamp:0}
 }
 const includes=(a,k)=>a.includes(k)
@@ -1041,6 +1195,7 @@ function assign(s,i,k){
  const other=k>=0?s.stores[k].staff:-1
  for(const [n,id] of [[prev,other],[k,i]])if(n>=0){
   Object.assign(s.stores[n],{staff:id,auto:false,elapsed:0})
+  supplies.reset(s,n,true)
   if(s.stores[n].supply)Object.assign(s.stores[n].supply,{assist:false,seconds:0})
  }
  log(s,folks[i].name+(k===-1?'回院歇息':'去'+places[k][0])+(other<0?'':'，'+folks[other].name+(prev<0?'回院':'换去'+places[prev][0])),0)
@@ -1081,7 +1236,7 @@ function shopLock(s,k){
 }
 function openShop(s,k){
  if(shopLock(s,k)||s.coins<places[k][4])return false
- s.stores[k].open=true;markLesson(s,16+k);s.lastOpen=s.seats;log(s,places[k][0]+'开张',-places[k][4]);return true
+ s.stores[k].open=true;s.stores[k].supply=trading.initial(k);markLesson(s,16+k);s.lastOpen=s.seats;log(s,places[k][0]+'开张',-places[k][4]);return true
 }
 function partyLock(s){
  if(s.party)return '已经办过开院小聚'
@@ -1132,12 +1287,13 @@ function serve(s,k,good=false,bonus=0,plan=trading.select(s,k)){
  if(k===0)checkPartyLesson(s)
  return {amt,note,extra,sale,freshArt,news,learned:freshArt?s.known.at(-1):-1}
 }
-function advance(s,dt){
+function advance(s,dt,working=-1){
  if(s.paused)return []
  let events=[]
  s.datetime+=dt
  s.stores.forEach((p,k)=>{
-  const prepared=trading.restock(s,k,dt)
+  if(k===working)return
+  const prepared=supplies.advance(s,k,dt,log)
   if(prepared)(events.prepared??=[]).push({k,prepared})
   if(!p.auto||!canAuto(s,k))return
   p.elapsed+=dt
@@ -1157,7 +1313,7 @@ function valid(s){
  if(s.town!==undefined&&(!Array.isArray(s.town)||s.town.length!==8||!s.town.every(r=>r&&num(r.visits)&&r.visits<=s.seats&&num(r.job)&&r.job<=2&&num(r.last)&&r.last<=6&&(r.visits?num(r.tea)&&r.tea<8:r.tea===-1&&!r.job&&!r.last))))return false
  if(s.pairs!==undefined&&(!num(s.pairs)||s.pairs>15))return false
  if(s.feastTea!==undefined&&s.feastTea!==0&&s.feastTea!==1)return false
- if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26,28].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
+ if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||![24,26,28,30].includes(s.lessons.length)||!s.lessons.every(v=>num(v)&&v<=5)))return false
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false
  if(!Array.isArray(s.members)||s.members.length!==4||!s.members.every(m=>num(m.stage)&&m.stage<=3&&num(m.xp)&&Array.isArray(m.history)&&m.history.length===m.stage&&m.history.every(x=>x===0||x===1)&&Array.isArray(m.work)&&m.work.length===7&&m.work.every(num)))return false
  if(!Array.isArray(s.stores)||s.stores.length!==7||!s.stores[0].open||!s.stores.every((x,k)=>typeof x.open==='boolean'&&num(x.net)&&num(x.orders)&&Number.isFinite(x.elapsed)&&(x.staff===-1||num(x.staff)&&x.open&&s.members[x.staff]?.stage&&job(s,x.staff)===k)&&(!x.auto||canAuto(s,k))))return false
@@ -1165,12 +1321,12 @@ function valid(s){
  if(!s.options||typeof s.options.sound!=="boolean"||typeof s.options.motion!=="boolean"||!Number.isFinite(s.datetime)||!Number.isInteger(s.lastOpen)||!num(s.sky)||s.sky>2||!Array.isArray(s.ledger)||!s.ledger.every(x=>typeof x.text==='string'&&Number.isSafeInteger(x.money)&&num(x.seat)))return false
  if(!Array.isArray(s.dishes)||!s.dishes.every(d=>typeof d.name==='string'&&num(d.sign)&&d.sign<6&&num(d.num)&&num(d.sold)))return false
  if(!Array.isArray(s.paintings)||!s.paintings.every(a=>typeof a.name==='string'&&num(a.sign)&&a.sign<6&&typeof a.pic==='string'&&/^data:image\/png;base64,[a-z0-9+/=]+$/i.test(a.pic)))return false
- if(!produceMarket.validStock(s)||!s.stores.every((_,k)=>trading.valid(s,k))||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
+ if(!produceMarket.validStock(s)||!s.stores.every((_,k)=>trading.valid(s,k)&&supplies.valid(s,k))||s.notedGame!==undefined&&typeof s.notedGame!=='boolean')return false
  if(s.ledger.length>55||s.known.length>16||new Set(s.known).size!==s.known.length||s.dishes.some(d=>![0,1,2,3,4,5].includes(d.sign)))return false
  if(!Array.isArray(s.chess)||s.chess.length>81||!s.chess.every(n=>num(n)&&n<81)||s.garden&&(!num(s.garden.type)||s.garden.type>2||!num(s.garden.seat))||s.brewing&&(!num(s.brewing.seat)||typeof s.brewing.name!=='string'))return false
  return true
 }
-if(typeof module!=='undefined')module.exports={voyage,tasks,moveStory,sponsor,shopChapter,folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}
+if(typeof module!=='undefined')module.exports={log,voyage,tasks,moveStory,sponsor,shopChapter,folks,places,builds,fresh,nextStory,story,assign,job,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid,learn,markLesson,LESSON}
 ;
 // Only personal orders write the town book. A shift at the till cannot use up a visit.
 const blends=[
@@ -1338,7 +1494,7 @@ const toolsByShop=[null,'配竿调漂','五子残局','选菜掌勺','落印花�
 const lessonsByShop=[null,
  '先听客人在哪儿下竿。选好竿，再拖浮漂，让钩子停在对的水深。',
  '黑子归你。先听清是自己连五，还是拦白棋。选好一格再交棋。',
- '听听他吃得惯什么，选好主食和口味。下锅以后，六处都要翻到。',
+ '饭已经做好了，听听他点了什么。按单盛饭，再配一碟合口的小料。',
  '客人要写字的地方得空着。先挑一枚印，再点纸上要盖的位置。',
  '每按一次添一枝，从左到右扎三枝。扎错了，点花就能抽出来。',
  '一壶舀三勺，先后无妨。要改味儿，点壶里的那一勺就能舀出去。']
@@ -1489,7 +1645,7 @@ function checkJob(o){
   if(k===1)text=(a?'竿用着顺手':c[0]>t[0]?'竿伸出去太远了':'竿还够不着')+'，'+(b?'钩子正好悬在鱼群里。':c[1]>t[1]?'钩子沉得太深。':'钩子有些浅。')
   if(k===3){
    tip=(a?2:0)+(b?2:0)+(o.stirred?2:0)
-   text=(a?'主食挑对了':'主食不对胃口')+'，'+(b?'调味合口':'调味不太合口')+'，'+(o.stirred?'整锅拌得匀。':'锅边还有几口没拌开。')
+   text=(a?'主食挑对了':'主食不对胃口')+'，'+(b?'调味合口':'调味不太合口')+'，'+(o.stirred?'趁热上桌了。':'锅边还有几口没拌开。')
   }
   if(k===4)text=(a?'印章挑对了':'印上的图案挑错了')+'，'+(b?'位置也合适。':'落印的位置不合适。')
  }
@@ -1587,11 +1743,11 @@ function update(){
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。点「聊两句」听听家常。熟人说「老样子」，翻街坊簿看他认过哪一回。合上簿子继续做，手上的活还在。</p><h4>记住街坊的喜好</h4><p>在「街坊簿」点熟人的名字，再见面、听过托付的下文，都有新话可聊。街铺的旧单按店分开记。亲手做对客人自己常点的那一份，他才会说下回照旧。临时换口味、替人捎带和拼桌都另记。照常接单和掌柜代办只记生意。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>把小院的东西拿去卖</h4><p>钓到鱼可以放生，也可以装篓。学会煮饭后，从鱼篓里挑鱼下锅。花开了能剪一枝，两席茶后再开。饭菜、酒、花和字画，送到对应的铺子，让客人自己挑。原作卖出后留一份在画册里。</p><h4>今天卖什么</h4><p>进店点「备货」，撤牌就能留着不卖。客人照口味挑有货的，结一单只卖一份。常备货用完自己备，院里的出品得亲手做。茶摊接到熟客预订，这一席只卖他订的那份。</p><p>和伙计谈过心事，在这家店带着做过一单，就能让他补货。每十秒照看一样，常备货剩一份或卖光了添三份。另点「准许代补」，他才会从手里取一份补上卖光的货。原作只由你送去。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。点「聊两句」听听家常。熟人说「老样子」，翻街坊簿看他认过哪一回。合上簿子继续做，手上的活还在。</p><h4>记住街坊的喜好</h4><p>在「街坊簿」点熟人的名字，再见面、听过托付的下文，都有新话可聊。街铺的旧单按店分开记。亲手做对客人自己常点的那一份，他才会说下回照旧。临时换口味、替人捎带和拼桌都另记。照常接单和掌柜代办只记生意。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>把小院的东西拿去卖</h4><p>钓到鱼可以放生，也可以装篓。学会煮饭后，从鱼篓里挑鱼下锅。花开了能剪一枝，两席茶后再开。饭菜、酒、花和字画，送到对应的铺子，让客人自己挑。原作卖出后留一份在画册里。</p><h4>今天卖什么</h4><p>进店点「备货」，撤牌就能留着不卖。客人照口味挑有货的，结一单只卖一份。常备货得先进货，做完再卖。茶摊开张时，外婆留了四种茶，每种两包。若钱和茶都用尽了，就去雨前嫩叶的焙茶间，到后山采青叶。茶摊接到熟客预订，这一席只卖他订的那份。</p><p>和伙计谈过心事，在这家店带着做过一单，就能让他补货。点「代工」，再给常备货点「托做」。只剩一份或卖光了，有料就做，缺料得先准许采买。一次给 30 文额度，按实扣钱。点「准许代补」才能从你手里取现成的货。原作只由你送去。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
- dialog('青溪茶摊',`<div class="row">${icon(0)}<div class="grow"><h3>${s.sign<0?'歇脚茶':builds[s.sign][4]} · ${s.scatter?'摆散座':'留桌'}</h3><span class="muted">已接 ${s.seats} 席 · 每席净收 ${startPrice(s,0)} 文起</span></div>${tag(p.auto?'掌柜照看':'自己招呼',p.auto)}</div>
+ dialog('青溪茶摊',`<div class="row">${icon(0)}<div class="grow"><h3>${s.sign<0?'歇脚茶':builds[s.sign][4]} · ${s.scatter?'摆散座':'留桌'}</h3><span class="muted">已接 ${s.seats} 席 · 每席收 ${startPrice(s,0)} 文起</span></div>${tag(p.auto?'掌柜照看':'自己招呼',p.auto)}</div>
  ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'),button('渡口主线','crossing'),button('街坊簿','town'))}
  ${shopShelf(0)}
  <h4>挂哪块招牌</h4>${s.built.length?`<div class="acts">${s.built.map(n=>button(builds[n][4]+' '+s.visited[n]+'席','sign:'+n,n===s.sign?'go':'')).join('')}</div><p>留桌能等来${['棋友','船夫','晨练师傅','花贩','米铺掌柜','写字先生'][s.sign]||'熟客'}，散座每席多 4 文，熟客下次再来。</p>`:`<p>攒 16 文就能搭茶棚或修木台，添一块新招牌。</p>`}
@@ -1607,7 +1763,7 @@ const panels={
  result(){
  let {k,r,name,worker}=tmp.result
  const id=pending()
- dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
+ dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>收到 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
  ${saleCopy(r.sale,k)}
  ${ticketResult(tmp.result.ticket)}
   ${k&&r.sale.basic&&s.stores[k].orders===1&&r.sale.who===jobList[k][0][0]?note(errands[k].first):''}
@@ -1694,7 +1850,7 @@ Object.assign(panels,{
  dialog(['','新伙计入院','一起做事','掌柜上任'][m.stage],`<div class="talk">${face(i)}<div><h3>${f.name} · ${role(m)}</h3><div class="speech">“${f.replies[(m.stage-1)*2+m.history.at(-1)]}”</div></div></div>${note(progress(i))}${nextChapterLink()}${acts(goBtn('安排去处','person:'+i),j>=0?sideWork(j):'',j>=0&&canAuto(s,j)?button('交给掌柜','auto:'+j):'',j>=0?button('再带一单','order:'+j):'',button('回小院','home'))}`)
  },
  ledger(){
- dialog('收支账簿',`<div class="row">${icon(6)}<div><h3>钱匣 · ${s.coins} 文</h3><p>共收 ${s.moneyIn} 文，已花 ${s.moneyIn-s.coins} 文</p></div></div>${s.stores.map((p,k)=>p.open?`<div class="log"><span>${places[k][0]}</span>${tag(p.orders+(k?' 单':' 席'))}<b>${p.net} 文</b></div>`:'').join('')}<h4>最近的流水</h4>${s.ledger.map(x=>`<div class="log"><small>${x.seat}席</small>${esc(x.text)}<b class="${x.money<0?'warn':'ok'}">${x.money?(x.money>0?'+':'')+x.money+' 文':'·'}</b></div>`).join('')||'还没开张，第一桌正在等茶。'}${acts(button('去接客','tea'),button('看看伙计','team'))}`)
+ dialog('收支账簿',`<div class="row">${icon(6)}<div><h3>钱匣 · ${s.coins} 文</h3><p>共收 ${s.moneyIn} 文，已花 ${s.moneyIn-s.coins} 文</p></div></div><p>各店结余按营业收入减采买算，不含营造和开店钱。院里的用料也记在对应店里。</p>${s.stores.map((p,k)=>p.open||p.bin?.spent?`<div class="log"><span>${places[k][0]}</span><small>收 ${p.net} · 采买 ${p.bin?.spent||0}</small><b>${p.net-(p.bin?.spent||0)} 文</b></div>`:'').join('')}<h4>最近的流水</h4>${s.ledger.map(x=>`<div class="log"><small>${x.seat}席</small>${esc(x.text)}<b class="${x.money<0?'warn':'ok'}">${x.money?(x.money>0?'+':'')+x.money+' 文':'·'}</b></div>`).join('')||'还没开张，第一桌正在等茶。'}${acts(button('去接客','tea'),button('看看伙计','team'))}`)
  },
  settings(){
  dialog('小院手记 · 设置',`<div class="card"><h3 style="user-select:text;color:#99451f">玩家 QQ 群　1126911018</h3><p>群里有游戏攻略和存档分享。我是游戏作者，会在群里答疑，也负责更新游戏。</p>${button('复制群号','copy','mini')}</div>
@@ -1710,7 +1866,7 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>今日菜牌。七家店都能自己挂牌、撤牌和补货。客人挑有货的点，一回只卖一份。茶摊的熟客来取预订，单独结账。店里能看最近三单。</p><p>伙计谈过心、在这家做过一单，就能替你备常备货。自制酒菜和花枝得先准许代补，手里有才补。原作只由你送。阿禾添了两堂传习。</p><p>新增十七组像素动画。改进 PTY-011，修正小屏横放时竿铺引导挡住操作区的问题。旧档保留店里的货，每款常备茶先备六份，街铺常备货各三份。</p><h3>v0.9.0 · 2026 年 12 月 29 日</h3><p>鱼篓和花篮。提竿后自己选放生或带回。鱼在抄网里等你。学会煮饭，到鱼篓挑一尾，让老陆带你下锅。淋油和调酱各添一种做法。窗下的花能剪一枝，过两席再开。</p><p>饭菜、花、字画和酒能送到各自的铺里。下一单卖一件，掌柜也能代卖。没开店时，鱼菜可以先在茶摊试味、挂牌。钓点给竿铺招客，下完棋留张棋谱，云手和琴声也能招来茶客。</p><p>改进 PTY-010。新增烹鱼和剪花两堂传习。旧档放生数保留，鱼篓从空篓开始。</p><h3>v0.8.0 · 2026 年 12 月 29 日</h3><p>一池春水。按住水面挑落点，松手抛竿。红尖儿刚动，先别提。等它沉下去，再点水面。近处和远处能遇见不同的鱼，错过一回，饵还在。</p><p>去石坪跟着练云手，想看清哪一步就停在哪儿。窗边的花会发芽、打苞，浇水随意。琴有七根弦，手指可以从弦上扫过去。</p><p>泡茶、掌勺、落子、写画、题诗、盖印、扎花和调酒都添了细节。修复远抛时水纹偏离浮漂的问题 PTY-009。在设置里能减少动态。旧存档可接着玩。</p><h3>v0.7.0 · 2026 年 12 月 29 日</h3><p>“老样子。”八位街坊各有三段闲话，初次见面、再来喝茶、听完托付的下文，慢慢聊熟。六间街铺的老客也会再来，讲讲上回的事。</p><p>点「翻街坊簿」看眼前这位客人亲口认过的做法和最近三笔。合上还能接着斟茶、翻锅。没做对、替人捎带、临时换口味都不会改掉老样子。点「街坊簿 → 街铺旧单」按店查。</p><p>改进 PTY-008，修复 PTY-005。旧档保留原来的茶名和赏钱，没记过的浓淡和分量，下回亲手招待再记。</p><h3>v0.6.0 · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>先买米，再开火。七家店有了各自的库房，三十种常备货都要买料、动手做。每批一到三份，收好才扣料。饭铺把饭做好再接客，盛饭配小料就能端上桌。</p><p>找伙计代工，逐样点「托做」。用现成的料不花钱。想让他去买料，给三十文额度，买多少花多少。账簿能查各店的采买和结余。</p><p>添了进货制作和采买额度两堂课。院里做菜、酿酒、剪花和卖画也有花销。若断了茶又没钱，可以自己上山采青叶。旧档留着原来的货和钱，伙计不会擅自花钱。改进 PTY-012。</p><h3>v0.10.0 · 2026 年 12 月 29 日</h3><p>今日菜牌。七家店都能自己挂牌、撤牌和补货。客人挑有货的点，一回只卖一份。茶摊的熟客来取预订，单独结账。店里能看最近三单。</p><p>伙计谈过心、在这家做过一单，就能替你备常备货。自制酒菜和花枝得先准许代补，手里有才补。原作只由你送。阿禾添了两堂传习。</p><p>新增十七组像素动画。改进 PTY-011，修正小屏横放时竿铺引导挡住操作区的问题。旧档保留店里的货，每款常备茶先备六份，街铺常备货各三份。</p><h3>v0.9.0 · 2026 年 12 月 29 日</h3><p>鱼篓和花篮。提竿后自己选放生或带回。鱼在抄网里等你。学会煮饭，到鱼篓挑一尾，让老陆带你下锅。淋油和调酱各添一种做法。窗下的花能剪一枝，过两席再开。</p><p>饭菜、花、字画和酒能送到各自的铺里。下一单卖一件，掌柜也能代卖。没开店时，鱼菜可以先在茶摊试味、挂牌。钓点给竿铺招客，下完棋留张棋谱，云手和琴声也能招来茶客。</p><p>改进 PTY-010。新增烹鱼和剪花两堂传习。旧档放生数保留，鱼篓从空篓开始。</p><h3>v0.8.0 · 2026 年 12 月 29 日</h3><p>一池春水。按住水面挑落点，松手抛竿。红尖儿刚动，先别提。等它沉下去，再点水面。近处和远处能遇见不同的鱼，错过一回，饵还在。</p><p>去石坪跟着练云手，想看清哪一步就停在哪儿。窗边的花会发芽、打苞，浇水随意。琴有七根弦，手指可以从弦上扫过去。</p><p>泡茶、掌勺、落子、写画、题诗、盖印、扎花和调酒都添了细节。修复远抛时水纹偏离浮漂的问题 PTY-009。在设置里能减少动态。旧存档可接着玩。</p><h3>v0.7.0 · 2026 年 12 月 29 日</h3><p>“老样子。”八位街坊各有三段闲话，初次见面、再来喝茶、听完托付的下文，慢慢聊熟。六间街铺的老客也会再来，讲讲上回的事。</p><p>点「翻街坊簿」看眼前这位客人亲口认过的做法和最近三笔。合上还能接着斟茶、翻锅。没做对、替人捎带、临时换口味都不会改掉老样子。点「街坊簿 → 街铺旧单」按店查。</p><p>改进 PTY-008，修复 PTY-005。旧档保留原来的茶名和赏钱，没记过的浓淡和分量，下回亲手招待再记。</p><h3>v0.6.0 · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })
 ;
@@ -2720,6 +2876,18 @@ function artIcon(i){return `<i class="icon hobby" aria-hidden="true" style="back
 const choices={5:['清粥','竹筒饭','米糕'],7:['脆锅巴','焖饭','炭火米汤'],8:['葱油面','煎米饼','葱香锅巴'],9:['脆萝卜','腌小瓜','爽口笋片'],10:['芝麻米团','豆酱米团','双酱拌饭'],11:['醋拌脆藕','陈醋花生','酸香黄瓜']}
 const labels={5:['多加水','一筒米一筒水','蒸到软糯'],7:['拢火煎底','旺火焖饭','拨开留炭'],8:['绕葱花','沿饼边','淋饭边'],9:['腌萝卜','翻拌小瓜','捞出笋片'],10:['多些芝麻','多些豆酱','两味调匀'],11:['拌进藕片','浸花生','点在瓜边']}
 const guests=['老先生','船夫','晨练师傅','花贩','米铺掌柜','写字先生']
+function payForGoods(k,name,cost){
+ if(workshop.charge(s,k,name,cost,log))return true
+ alertMsg('还差 '+(cost-s.coins)+' 文。东西没动，先去茶摊做点生意吧。')
+ return false
+}
+function frameForSale(i){
+ const a=s.paintings[i]
+ if(!a||a.listed||a.sold)return false
+ if(!a.wrapped&&!payForGoods(4,'装裱原作',2))return false
+ a.wrapped=true
+ return true
+}
 function makeDish(name,sign,drink=false,tea=false,num=1){
  let d=s.dishes.find(d=>d.name===name&&d.sign===sign)
  if(!d){d={name,sign,on:false,tasted:false,trial:false,num:0,price:tea?4:drink?10:6,sold:0,drink,tea};s.dishes.push(d)}
@@ -2750,14 +2918,14 @@ const rests={
  brew(){openTable(teaRound(0,true),'arts')},
  cookGame(i){startDish(i,tmp.recipe)},
  sip(){
- dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶给客人','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
+ dialog('一杯好茶',`<div class="banner">${icon(0)}</div><h4>${s.tea}</h4><p>${s.tea.includes('桂')?'闻着是花，喝完还想再闻一次。':s.tea.includes('浓')?'舌根稍有点涩，咽下去又甜了。':'像刚剥开的青豆。'}</p>${acts(goBtn('另泡一壶 · 茶料 1 文','offerTea',Math.max(...s.visited)<2),button('再添一杯','brew'),button('放下茶杯','close'))}<p class="muted">有位熟客来过两回，就能拿这张茶方招待他。</p>`,'arts')
  },
  cook(i){
- dialog('灶房 · '+artNames[i],`<div class="banner streetArt">${artIcon(i)}</div><p>柴米调料都已备好，你想怎么做？</p>`+choices[i].map((n,c)=>`<button class="card" style="width:100%" data-do="dish:${i}:${c}">${labels[i][c]}　<span class="muted">做一份${n}</span></button>`).join(''),'arts')
+ dialog('灶房 · '+artNames[i],`<div class="banner streetArt">${artIcon(i)}</div><p>灶房替你配料，留一份菜付 2 文。没做完就离开，不收钱。</p>`+choices[i].map((n,c)=>`<button class="card" style="width:100%" data-do="dish:${i}:${c}">${labels[i][c]}　<span class="muted">做一份${n}</span></button>`).join(''),'arts')
  },
  wine(){
  let d=s.brewing,wait=d?d.seat+2-s.seats:0
- dialog('灶房 · 酿一坛酒',sceneBox('jar','studio','窗边的酒坛、糯米和桂花')+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>挑一种酒封坛，过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
+ dialog('灶房 · 酿一坛酒',sceneBox('jar','studio','窗边的酒坛、糯米和桂花')+(s.privateWine?acts(button(`私藏 ${s.privateWine} 壶 · 温一壶自饮`,'drink')):'')+(d?`<h4>${esc(d.name)}</h4><p>${wait>0?'再过 '+wait+' 席就能开坛。':'酒香从坛口透出来了。你要留多少？'}</p>`+(wait>0?acts(goBtn('接一席茶','tea')):acts(goBtn('自留一壶，另两壶待售','uncork:2'),button('三壶都留给客人','uncork:3'))):`<p>封坛时买糯米和酒曲，花 6 文。过两席茶再揭盖。一坛分三壶，不会过期。</p>${acts(goBtn('封一坛米酒','seal:0'),button('封一坛桂花酒','seal:1'))}`), 'arts')
  enterScene()
  },
  goods(){
@@ -2781,7 +2949,7 @@ const rests={
  },
  flower(){
  const g=s.garden
- dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p><div id="cutBox" hidden>${acts(goBtn('剪一枝','cutStem'),button('留着赏花','keepBloom'))}</div>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):'')+`<div class="extraTrip">${button('查看花架','rack:5')}</div>`, 'arts')
+ dialog('花圃 · 窗下花盆',sceneBox('garden','sill','窗下的青瓷花盆')+`<p id="sprout"></p><div id="cutBox" hidden>${acts(goBtn('剪一枝 · 包花纸 1 文','cutStem'),button('留着赏花','keepBloom'))}</div>`+acts(...['桃花','葵花','郁金香'].map((n,i)=>button(g?'改种'+n:n,'plant:'+i)),g?goBtn('浇点水','waterPot'):'')+`<div class="extraTrip">${button('查看花架','rack:5')}</div>`, 'arts')
  enterScene()
  }
 }
@@ -2804,16 +2972,16 @@ Object.assign(rests,{
  },
  sale(i){
  let a=s.paintings[i]
- dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),button('卖出原作，收 24 文','sell:'+i))}`,'gallery')
+ dialog('客人留了话',`<div class="row"><img class="miniart" src="${a.pic}"><div><b>${guests[a.sign]} · 出价 24 文</b><p>${['“这手棋我得带回去，摆给老友看看。”','“那根歪桩是我爹打的。我想拿给他瞧瞧。”','','“花谢得快，纸上这枝倒能一直开着。”','','“我想给学生看看这笔。”'][a.sign]}</p></div></div>${note('卖掉后只能在画匣看留影，不能再挂、再卖。留下来可以随时再考虑。')}${acts(goBtn('留在院里','gallery'),goBtn(a.wrapped?'卖出原作，收 24 文':'花 2 文装裱，卖 24 文','sell:'+i))}`,'gallery')
  }
 })
 function sealArt(c,name,sign){s.paintings.unshift({name,sign,pic:c.toDataURL(),hung:false,sold:false,seen:false});change('gallery')}
 function hobby(action,i,j,b){
  switch(action){
- case 'offerTea':return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
+ case 'offerTea':if(!payForGoods(0,'小菜牌 · 茶料',1))return;return makeDish(s.tea,s.visited.indexOf(Math.max(...s.visited)),false,true)
  case 'dish':tmp.recipe=j;return go('cookGame',i)
  case 'drink':if(s.privateWine>0){s.privateWine--;sync();alertMsg('捧一小杯，坐在窗下看水。')}return
- case 'seal':s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};if(rehearsal&&lesson)s.seats+=2;return sync()
+ case 'seal':if(s.brewing||!payForGoods(6,'封坛 · 糯米和酒曲',6))return;s.brewing={seat:s.seats,name:i?'桂花酒':'米酒'};if(rehearsal&&lesson)s.seats+=2;return sync()
  case 'uncork':{let d=s.brewing;if(!d||d.seat+2>s.seats)return;s.brewing=null;if(i===2){s.privateWine=(s.privateWine||0)+1;log(s,'自留一壶'+d.name,0)}return makeDish(d.name,d.name==='米酒'?4:3,true,false,i)}
  case 'offer':{let d=s.dishes[i]
  if(!d||!d.num)return
@@ -2842,7 +3010,7 @@ function hobby(action,i,j,b){
  case 'write':{let t=$('verse').value.trim();if(!t)return
  versePreview();sealArt($('verseSheet'),t,5);return}
  case 'hang':{let a=s.paintings[i];if(!a||a.listed||a.sold)return;let hung=a.hung;for(let w of s.paintings)w.hung=false;if(!a.sold)a.hung=!hung;return sync()}
- case 'sell':{let a=s.paintings[i];if(a.seen&&!a.sold&&!a.listed){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
+ case 'sell':{let a=s.paintings[i];if(a.seen&&frameForSale(i)){a.sold=true;a.hung=false;log(s,guests[a.sign]+'收下《'+a.name+'》',24);change('gallery')}return}
  case 'pluck':return strikeString(3)
  case 'hush':$('qin').pause();tmp.scene.notes.fill(-2);tmp.scene.lit=-1;tmp.scene.version++;$('resonance').textContent='';return playScene()
  }
@@ -2907,9 +3075,9 @@ function openTable(m,back){
  const effect=$(tea?'pour':'wok')
  if(s.options.sound&&!m.cold)effect.preload='auto'
  const title=m.personal?(tea?'檐下品茶':m.name):(tea?'青溪茶摊':'灶边饭铺')+' · '+(s.stores[k].orders+1)+(tea?'席':'单')
- const line=m.fishKind!=null?'按住勺子，沿鱼身四周划，把六处'+['姜丝拌进汤里','葱油淋匀','酱汁浇匀'][m.recipe]+'。装盘才用掉一尾鱼。':m.ticket?m.line:tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
+ const line=m.batch?m.ingredients+'。按住锅铲划过六个亮圈，分成 '+m.batch.n+' 份。收好才扣料。':m.fishKind!=null?'按住勺子，沿鱼身四周划，把六处'+['姜丝拌进汤里','葱油淋匀','酱汁浇匀'][m.recipe]+'。装盘用一尾鱼和 1 文调料。':m.ticket?m.line:tea?m.line:m.personal?`做一份${m.name}。拌匀六处，留菜时付 2 文买料。`:
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
- const action=m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
+ const action=m.batch?'收好 '+m.batch.n+' 份':m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
  const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
  dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket&&!m.ticket.plan.walk?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
@@ -3019,6 +3187,7 @@ function handAction(action){
  let m=hand
  if(!m||m.hold)return
  if(action==='redoHands'){
+  if(m.batch)return go('workGame',3)
   if(m.ticket){
    if(m.ticket.id>=0)tmp.invitee=m.ticket.id;tmp.pair=m.ticket.pairId
    go(view,arg)
@@ -3045,13 +3214,19 @@ function handAction(action){
   return finishOrder(0,good,report)
  }
  if(mixed(m)<(m.personal?6:4))return
+ if(m.batch)return storeBatch(m.batch)
  if(m.fishKind!=null){
+  if(!market.canCook(s,m.fishKind,m.recipe))return go('creel')
+  if(!payForGoods(3,m.name+' · 调料',1))return
   const i=market.cook(s,m.fishKind,m.recipe)
   if(i<0)return go('creel')
   if(lesson)lesson.dish=i
   change('goods');alertMsg(m.name+'装好盘了。');return
  }
- if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ if(m.personal){
+  if(!payForGoods(3,m.name+' · 灶房用料',2))return
+  return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ }
  if(m.ticket){
   const o=m.ticket;o.stirred=mixed(m)===6
   return payTicket(o,checkJob(o),[...o.choice,Number(o.stirred)])
@@ -3371,7 +3546,7 @@ function resumePoint(a){
  return ''
 }
 function openingLine(a){
- if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您招呼那两位，我去舀水。','order:0']
+ if(!a.seats)return ['welcome',0,'我叫阿禾，打小就在隔壁帮娘摆摊。刚才瞧见您生火，我就过来了。您外婆留了四罐茶，各有两包。您招呼那两位，我去舀水。','order:0']
  if(!a.built.length)return ['yard',3,'我去擦桌子。您瞧瞧底下的「营造」，这十六文正好够修一处。','build']
  return ['rest',4,`${a.sign===1?'木台修好啦，再接一桌就能见到船夫':'茶棚搭好啦，再接一桌就能见到棋友'}。忙了半天，您也歇歇。点开「闲趣」吧。`,'arts']
 }
@@ -3629,11 +3804,11 @@ $('lessonOK').onclick=()=>{if(lesson)closeLesson()}
 ;
 // Each unlock has its own place in the save. The operating controls stay live under the spotlight.
 let lesson=null
-const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0,3,2,0,0]
-const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙','灶上有鱼','留着根','今儿卖什么','搭把手']
+const mentors=[0,2,1,0,2,3,2,3,3,3,3,3,3,2,2,2,0,1,2,3,2,2,3,0,3,2,0,0,0,0]
+const titles=['留一杯','猫爪棋谱','没挂签的竿','挪半尺','窗边的花','空饭篮','抄书六年','脆的那半边','一勺葱油','一碟脆菜','饭底藏酱','船上的醋','留三壶','半扇门','纸上的雨','弦外余音','开院小聚','低一格','两色棋子','灶边饭铺','替人留白','第一枝花','封坛过渡','交钥匙','灶上有鱼','留着根','今儿卖什么','搭把手','料从哪儿来','买多少算多少']
 function mentorFor(n){return mentors[n]}
 function lessonName(n){
- if(n>=24)return ['烹鱼','剪花','挂牌备货','伙计补货'][n-24]
+ if(n>=24)return ['烹鱼','剪花','挂牌备货','伙计补货','进货制作','采买额度'][n-24]
  return n<16?artNames[n]:n===16?'开院小聚':n===23?'掌柜接班':places[n-16][0]
 }
 function lessonDue(n){
@@ -3643,8 +3818,8 @@ function lessonDue(n){
   (status===LESSON.AGING&&s.brewing&&s.brewing.seat+2<=s.seats)
 }
 function canStudy(n){
- if(n===26)return !!s.seats
- if(n===27)return s.stores.some((_,k)=>menu.ready(s,k))
+ if(n===26||n===28)return !!s.seats
+ if(n===27||n===29)return s.stores.some((_,k)=>menu.ready(s,k))
  if(n===24)return skill(s,2)&&skill(s,5)
  if(n===25)return skill(s,4)
  if(n<16)return skill(s,n)
@@ -3664,16 +3839,18 @@ function detectLesson(){
  else if(view==='reply'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg)))n=23
  else if(view==='person'&&s.members[arg]?.stage===3&&job(s,arg)>=0&&canAuto(s,job(s,arg))&&!s.stores[job(s,arg)].auto)n=23
  if(view==='rack'&&s.stores[arg].open){
-  if(lessonDue(26))n=26
+  if(menu.ready(s,arg)&&s.stores[arg].supply?.assist&&lessonDue(29))n=29
+  else if(lessonDue(26))n=26
   else if(menu.ready(s,arg)&&!s.stores[arg].supply?.assist)n=27
  }
+ if(view==='materials')n=28
  if(view==='fishPrep')n=24
  if(view==='flower'&&s.garden&&s.seats-s.garden.seat>=2&&!lessonDue(4))n=25
  if(view==='order'&&!ticket&&!hand)return
  if(n>=0&&lessonDue(n)&&canStudy(n))beginLesson(n,false)
 }
 function beginLesson(n,practice){
- const who=n===23?arg:mentorFor(n)
+ const who=n===23?arg:n===28?[0,1,2,3,2,2,3][arg]:mentorFor(n)
  lesson={n,who,action:'',fish:s.fish,stones:s.chess.length,waiting:false}
  guiding=true
  document.body.classList.add('learning','studying')
@@ -3721,7 +3898,7 @@ function rehearseLesson(n){
  if(guiding||view!=='classes'||!canStudy(n))return
  rehearsal={yard:s,scratch:tmp}
  s=JSON.parse(JSON.stringify(s));tmp={}
- s.paused=false
+ s.paused=false;s.coins=Math.max(60,s.coins)
  for(const p of s.stores)p.auto=false
  let target=hobbyPath[n]
  if(n===2)market.bag(s).net=-1
@@ -3731,15 +3908,20 @@ function rehearseLesson(n){
  if(n===4)s.garden=null
  if(n===12)s.brewing=null
  if(n===16){s.party=false;target='party'}
- if(n===26)target='rack:0'
- if(n===27){
+ if(n===26||n===28){
+  s.stores[0].supply=menu.initial(0);delete s.stores[0].bin
+  tmp.work={k:0,i:0,n:1}
+  target=n===26?'rack:0':'materials:0'
+ }
+ if(n===27||n===29){
   const k=s.stores.findIndex((_,k)=>menu.ready(s,k))
-  if(s.stores[k].supply)s.stores[k].supply.assist=false
+  menu.data(s,k).assist=n===29
+  workshop.reset(s,k,true)
   target='rack:'+k
  }
  if(n>16&&n<23){
   const k=n-16
-  delete s.stores[k].supply
+  s.stores[k].supply=menu.initial(k);delete s.stores[k].bin
   s.stores[k].orders=0
   s.dishes.forEach(d=>d.stock=0)
   s.paintings.forEach(a=>a.listed=false)
@@ -3756,7 +3938,7 @@ function rehearseLesson(n){
  go(v,+i||0)
 }
 panels.classes=function(){
- const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23,24,25,26,27].filter(canStudy))
+ const all=[...s.known].sort((a,b)=>a-b).concat([16,17,18,19,20,21,22,23,24,25,26,27,28,29].filter(canStudy))
  const rows=all.map(n=>{
   const teacher=n===23?s.members.findIndex(m=>m.stage===3):mentorFor(n)
   const line=lessonDue(n)?'待学':s.lessons?.[n]===LESSON.DONE?'已学':s.lessons?.[n]===LESSON.AGING?'等开坛':'练习'
@@ -3786,25 +3968,59 @@ function invitation(n){
  }
 }
 function lastLine(text,...focus){return ['learned',2,text,...focus]}
+
+function preparationLesson(k){
+ if(view==='materials'){
+  const a=tmp.work,q=workshop.quote(s,k,a.i,a.n)
+  if(q.cost>s.coins){
+   if(!k&&!a.i&&workshop.canPick(s))return ['forage',0,'没钱也有法子。后山有丛老茶树，咱们去摘点嫩芽。','leafHunt']
+   return lastLine('钱不够买齐这些料。先去茶摊卖两杯，回头再来。已经买好的料，我替您收着。','@.recipeRows')
+  }
+  if(q.cost)return ['payStock',0,['我买茶青总要先翻一翻罐底。','竹子我挑过了，节都长得匀。','纸先铺开，别沾上茶水。','炒饭的料我一样样写着呢。','铺子里裁笺，最费的是纸。','趁花还新鲜，挑几枝回来。','老陆帮咱们挑过酒了。'][k]+'还差'+q.rows.filter(v=>v.need).map(v=>v.name).join('、')+'，花 '+q.cost+' 文买齐。','shopBuy']
+  return ['startStock',1,'料齐了。点「开始'+workshop.actions[k]+'」。中途要走，买的东西都留在店里。','workStart']
+ }
+ if(view==='workGame'){
+  if(hand?.batch){
+   if(hand.hold||mixed(hand)<6)return ['stirFood',1,'锅里的料都下齐了。按住铲子，把六处亮圈都翻到。','@#table']
+   return ['plate',1,'匀了！点亮处把饭盛起来。有人点这道，配好小料就能端出去。','deliver']
+  }
+  if(tmp.work.ok)return ['putStock',2,tmp.work.hunt?'拿回去焙一壶。':'做好了。收进店里，挂牌才卖。','finishWork']
+  return ['workTool',1,tmp.work.hunt?'挑四丛浅绿色的嫩芽，老叶留在枝头。':workHints[k],'@#handsOn']
+ }
+ if(view==='rack'){
+  if(lesson.stocked){
+   if(lesson.n===28)return lastLine('用掉的料已经划了账。想留着，就把牌子撤下来。','@.rackTop')
+   return ['firstBuyer',2,'架上有货了。咱们招呼头一位客人吧。','order:'+k]
+  }
+  const i=k===2?1:0
+  if(!menu.list(s,k).find(x=>x.key==='b'+i)?.on)return lastLine('您把牌子撤了。想好卖哪样，挂上牌再备货就成。','@.rackTop')
+  return ['firstBatch',0,'先做一份'+menu.list(s,k)[i].name+'。要买什么料，咱们去里头看。','prep:'+k+':'+i]
+ }
+}
 function planLesson(){
  const {n,action,who}=lesson
  if(view==='result'&&n<16)return ['invitation',0,invitation(n),hobbyPath[n]]
+ if(n===28)return preparationLesson(arg)
+ if(n===29)return lastLine('我娘出门前总把买菜钱单搁一边。您点这儿，就许当班的人最多花三十文。买多少扣多少，随时能收回。','budget:'+arg)
  if(n===26){
+  if(view==='materials')return lastLine('右边写着还得买多少，库里有的就省下来。点「买齐缺料」再动手，没做完也不丢料。','@.recipeRows')
   const x=menu.list(s,arg).find(x=>x.basic&&x.on&&x.count<9)
-  if(lesson.action==='prep'||!x)return lastLine('想留给自己，就撤下牌子，货还在。客人来了，只挑挂着牌、有现货的。','@.rackTop')
+  if(!x)return lastLine('想留给自己，就撤下牌子，货还在。客人来了，只挑挂着牌、有现货的。','@.rackTop')
   return ['showStock',1,'我娘从前总把剩几份写在牌子背面。您看，'+x.name+'还剩'+x.count+'份。点亮处，先备上一批。','prep:'+arg+':'+x.i]
  }
  if(n===27){
   const f=folks[s.stores[arg].staff].name
-  if(s.stores[arg].supply?.assist)return lastLine('常备的快没了，我们就添三份。您亲手做的，得另点「准许代补」，手里有才往店里送。','@.supplyHelp')
-  return ['teachSupply',1,(f==='阿禾'?'我记着这家的货呢。':'这家店的活，'+f+'已经跟您学过了。')+'点亮处就能托人补货。想自己来，跳过就好。','assist:'+arg]
+  if(s.stores[arg].supply?.assist)return lastLine('常备货点「托做」，我才动手。要我花钱买料，还得点「准许采买」。院里做好的，点「准许代补」我就去拿。','@.supplyHelp')
+  return ['teachSupply',1,(f==='阿禾'?'我记着这家的货呢。':'这家店的活，'+f+'已经跟您学过了。')+'点亮处开代工。想自己来，跳过就好。','assist:'+arg]
  }
  if(n===24){
+  if(view==='fishPrep'&&s.coins<1)return lastLine('鱼在篓里养着，还差一文买调料。等卖杯茶再来。')
   if(view==='goods')return lastLine(s.stores[3].open?'饭铺的窗子开着呢。往那边递一份，就有人能点这道菜了。想留给茶客尝，也成。':'铺子还没开？先请米铺掌柜尝一口，回来挂牌，再给他留桌。卖出一份菜，咱就能去张罗开铺的事了。','@#dish'+lesson.dish)
   if(hand.hold||mixed(hand)<6)return ['fishSpoon',1,'我跑船时，鱼刚离水就进锅了。拿勺绕着鱼划，把六个亮圈都浇到。没装盘就走，鱼给您留着。','@#table']
   return ['fishPlate',1,'闻见香了吧？点「装盘」，这一尾就从篓里拿出来了。','deliver']
  }
  if(n===25){
+  if(view==='flower'&&s.coins<1)return lastLine('花先留着吧。改天带一文钱来买包花纸。')
   if(lesson.watch)return lastLine('那我把窗开着。等风一过，花影就落在我纸上了。','@#garden')
   if(view==='rack')return lastLine(s.stores[5].open?'剪下的花放在这儿。送一枝去花铺，喜欢这枝的客人就能买了。':'花铺没开，先养在水里。过两席茶，窗下那盆又能开。')
   return ['cutFlower',1,'我想拿一枝去配花束。剪下来，留着根，过两席茶还能开。您要留着看，我就画一枝。','@#garden','cutStem','keepBloom']
@@ -3890,6 +4106,7 @@ function panLesson(order){
  return ['plate',1,order?'翻匀了，趁热端上去，听听客人怎么说。':'香味都跑到街上喽。点「留一份」，咱们去瞧瞧小菜牌。','deliver']
 }
 function kitchenLesson(n){
+ if(view==='cook'&&s.coins<2||view==='wine'&&!s.brewing&&s.coins<6)return lastLine('灶房也得算料钱。先去卖壶茶，攒够钱咱再来。')
  if(view==='cook')return ['recipe',0,kitchenTips[n],...choices[n].map((_,i)=>`dish:${n}:${i}`)]
  if(view==='cookGame')return panLesson(false)
  if(view==='wine'){
@@ -3915,8 +4132,10 @@ function businessLesson(n,who){
   if(s.stores[id]?.auto)return lastLine('钥匙我收下了。您留在这页，我就照常接客。想自己来，去「各店分工」收回钥匙。')
   return ['keys',0,['靠窗那张凳子，我给您留着。','没挂签的竿，您尽管拿去。','画那半扇门的工夫，我也能替您看铺子。','弯柄勺我收好了，灶台交给我。'][who]+'点「交给掌柜」我就接班。想自己管就跳过。','auto:'+id]
  }
+ if(['rack','materials','workGame'].includes(view))return preparationLesson(k)
  if(view==='shop'){
-  const line=['','竿架挪低了，孩子还得挑得动。来，咱们接头一单。','老先生的茶碗总算挪开了。您接这一单，我替他摆棋。','有人赶早船，咱们得把每口饭都炒匀。点亮处试一锅。','我替书局抄书时，头一件事是问清纸给谁用。接一单看看。','窗下那枝花有人认得。接一单，听听客人喜欢什么。','我跑船那会儿，最怕酒坛漏。接一单，瞧瞧这坛要送去哪儿。'][k]
+  if(!menu.list(s,k).some(menu.available))return ['openStock',0,['','竿架空着呢。买段细竹，我教您缠线。','先替老先生拓一张谱，黑子归咱们。','空锅可端不出去。先上菜牌看看，咱得买点米。','我先把尺摆好，您去看纸。','剪刀我带了。挑几枝花，扎一束吧。','空坛子够了。看看还差哪几味酒料。'][k],'rack:'+k]
+  const line=['','竿架挪低了，孩子还得挑得动。来，咱们接头一单。','老先生的茶碗总算挪开了。您接这一单，我替他摆棋。','饭做好了。有人赶早船，咱们听听他要哪样。','我替书局抄书时，头一件事是问清纸给谁用。接一单看看。','窗下那枝花有人认得。接一单，听听客人喜欢什么。','我跑船那会儿，最怕酒坛漏。接一单，瞧瞧这坛要送去哪儿。'][k]
   return ['openShop',0,line,'order:'+k]
  }
  if(view==='result')return lastLine(`这单收了${tmp.result.r.amt}文。街上的生意另记，不算茶席。客人的话留在底下了。`,'@.content>.row')
@@ -4537,10 +4756,10 @@ function drawCraft(){
  if(k===1&&!o.choice[1])o.choice[1]=1
  if(k===4&&o.choice[0]===undefined)o.choice[0]=o.options[0].i
  const content=[null,rodWork,chessWork,t=>optionRow(menuNames[3],0,t)+optionRow(seasonings,1,t),sealWork,arrangeWork,arrangeWork][k](o)
- const guide=['','拖动滑杆调钩子入水几尺','你执黑，横竖斜连五都算','挑主食，再定口味','选印章，点纸面落印','从左到右依次扎，点花可取下','三勺调一壶，点杯可取回'][k]
+ const guide=['','拖动滑杆调钩子入水几尺','你执黑，横竖斜连五都算','按点单盛饭，添一碟小料','选印章，点纸面落印','从左到右依次扎，点花可取下','三勺调一壶，点杯可取回'][k]
  const incomplete=k===2?o.choice[0]===undefined:k>=5?o.choice.length!==3:o.choice[0]===undefined||o.choice[1]===undefined
  zone.innerHTML=`<div class="craftLabel">${toolsByShop[k]} <small>${guide}</small></div>`+content+
-  acts(button('重来','wipe'),goBtn(['','交竿','落子','下锅','交笺','扎好','封坛'][k],'plate',incomplete))
+  acts(button('重来','wipe'),goBtn(['','交竿','落子','端上桌','交笺','扎好','封坛'][k],'plate',incomplete))
  if(k>=5){craftFlowers(o);delete o.lastPlaced}
  if(k===1)$('setDepth').oninput=e=>{
   const depth=o.choice[1]=Number(e.target.value)
@@ -4568,8 +4787,12 @@ function deskAction(act,i,j){
  if(act==='plate'){
   if($('craft').querySelector('[data-do=plate]').disabled)return
   if(k===3&&c[0]!==o.target[0])return alertMsg('“等等，我点的可不是这道。”再看看客人怎么说的。')
-  if(k===0||k===3){
-   const m=k?stirRound(menuNames[k][c[0]]):teaRound(0)
+  if(k===3){
+   o.stirred=true
+   return payTicket(o,checkJob(o),[...o.choice,1])
+  }
+  if(k===0){
+   const m=teaRound(0)
    m.ticket=o
    if(!k){
     m.cups=(o.pair?[86,212]:[157]).map(x=>({x,target:0,level:0}))
@@ -4592,9 +4815,10 @@ function cargoCard(icon,title,copy,buttons=''){
 const shopWords=['茶摊','竿铺','棋铺','饭铺','笺画铺','花铺','酒坊']
 function shelfButtons(k,i,n,listed){
  if(!k||!s.stores[k].open)return ''
- if(view==='rack')return (n?button('送一份','sendStock:'+k+':'+i,'mini go'):'')+(listed?button('取回','recall:'+k+':'+i,'mini'):'')
+ const wrap=k===4&&!s.paintings[i].wrapped?' · 裱画 2 文':''
+ if(view==='rack')return (n?button('送一份'+wrap,'sendStock:'+k+':'+i,'mini go'):'')+(listed?button('取回','recall:'+k+':'+i,'mini'):'')
  const unit=k===5?'一枝':k===6?'一壶':k===4?'原作':'一份'
- return (n?goBtn('送'+unit+'去'+shopWords[k],'sendStock:'+k+':'+i):'')+
+ return (n?goBtn('送'+unit+'去'+shopWords[k]+wrap,'sendStock:'+k+':'+i):'')+
   (listed?button('从'+shopWords[k]+'取回'+unit,'recall:'+k+':'+i):'')
 }
 
@@ -4622,7 +4846,7 @@ function shopShelf(k){
 }
 function shiftButton(k){
  const p=s.stores[k]
- return menu.ready(s,k)?button(p.supply?.assist?'停下补货':'让'+folks[p.staff].name+'补货','assist:'+k,p.supply?.assist?'onDuty':''):''
+ return menu.ready(s,k)?button(p.supply?.assist?'停下代工':'让'+folks[p.staff].name+'代工','assist:'+k,p.supply?.assist?'onDuty':''):''
 }
 function receipts(k){
  const h=s.stores[k].supply?.history
@@ -4631,12 +4855,12 @@ function receipts(k){
 function rackCard(x,k){
  const b=x.basic,qty=x.count,ready=menu.ready(s,k),price=b?startPrice(s,k):x.price+expBonus(s,k)
  const state=!x.on?'已撤下':qty?'在售':!b&&x.left&&!x.allow?'待上架':'售罄'
- const choices=!b&&!qty&&!x.left?button(k===5?'去种花':k===6?'去酿酒':x.recipe!=null?'去鱼篓':'去灶房',k===5?'flower':k===6?'wine':x.recipe!=null?'creel':'cook:5','mini'):b?button(qty===9?'已备足':'备 '+Math.min(3,9-qty)+' 份','prep:'+k+':'+x.i,'mini',qty>=9):shelfButtons(k,x.i,x.left,qty)
+ const choices=!b&&!qty&&!x.left?button(k===5?'去种花':k===6?'去酿酒':x.recipe!=null?'去鱼篓':'去灶房',k===5?'flower':k===6?'wine':x.recipe!=null?'creel':'cook:5','mini'):b?button(qty===9?'已备足':workshop.actions[k]+'备货','prep:'+k+':'+x.i,'mini go',qty>=9):shelfButtons(k,x.i,x.left,qty)
  const toggler=x.pic?'':button(x.on?'撤牌':'挂牌',(b?'baseOff:':'itemOff:')+k+':'+x.i,x.on?'mini':'go mini')
- const help=b||x.pic||!ready?'':button(x.allow?'取消代补':'准许代补','allow:'+k+':'+x.i,x.allow?'onDuty mini':'mini')
+ const help=x.pic||!ready?'':button(b?(x.allow?'取消托做':'托做'):x.allow?'取消代补':'准许代补',(b?'trust:':'allow:')+k+':'+x.i,x.allow?'onDuty mini':'mini')
  return `<article class="stockCard ${!x.on?'off':!qty?'empty':''}" data-sku="${x.key}">
  <header>${b&&k!==3?`<i class="labelDot" style="--ink:${!k?blends[x.i][3]:['#9f4128','#48836c','#5d6487','#b17828','#9e5160'][x.i]}">${x.name[0]}</i>`:portraitOf(x,k)}
- <div><h3>${esc(x.name)}</h3><small>${price} 文${b?'起':''}${!b?' · 手里 '+x.left:''}</small></div>
+ <div><h3>${esc(x.name)}</h3><small>${price} 文${b?'起 · 料 '+workshop.catalog[k][1][x.i].length+' 文':''}${!b?' · 手里 '+x.left:''}</small></div>
  <span>${state}<strong>${qty}</strong></span></header>
  ${x.hold&&x.allow?'<small>等茶摊的试味或预订结束再补。</small>':''}
  <footer>${choices}${toggler}${help}</footer></article>`
@@ -4646,24 +4870,23 @@ function fillRack(k){
  const rows=menu.list(s,k),basics=rows.filter(x=>x.basic),made=rows.filter(x=>!x.basic&&(k!==5||x.count||x.left||x.allow||!x.on))
  const offered=basics.some(x=>x.on),ok=rows.some(menu.available)||(!k&&menu.pickup(s))
  const action=s.paused?goBtn('全院开张','pause'):goBtn(p.auto?'接手这一单':'亲自接一单','order:'+k,!ok)
- const top=`<div class="rackTop">${pixel(!ok?9:k)}<div><b>${stockBrief(rows)}</b><p>只卖挂着牌的现货。撤牌会留着货。</p></div>${action}</div>`
- const helper=`<section class="supplyHelp"><div>${on?face(p.staff):pixel(7)}<div><b>${on?folks[p.staff].name+'在补货':r?'备货交给谁':'伙计也能补货'}</b>
- <p>${r?'每十秒照看一样。常备货剩一份或卖光了，补三份。':'伙计谈过心事，跟你在这家做过一单，就能帮你备货。'}${s.paused?'歇业中，补货也停了。':''}</p></div></div>${r?shiftButton(k):button('安排伙计','staff:'+k,'mini')}</section>`
- const personal=k<3?'':`<h4>小院出品</h4><p class="trayHint">${k===4?'原作只卖一次，送来就挂牌，取回就撤牌。':'送到店里才有货可卖。准许代补后，卖光了伙计会从你手里拿一份。'}</p>`+
+ const top=`<div class="rackTop">${pixel(!ok?9:k)}<div><b>${stockBrief(rows)}</b><p>先备货，挂了牌才卖。撤牌留货。</p></div>${action}</div>`
+ const helper=staffSupply(k)
+ const personal=k<3?'':`<h4>小院出品</h4><p class="trayHint">${k===4?'头回卖这张画花 2 文装裱，取回再挂不重收。':'送来才能卖。开代工并准许代补，卖光后伙计从你手里拿一份。'}</p>`+
   (made.length?`<div class="stockGrid">${made.map(x=>rackCard(x,k)).join('')}</div>`:'')+
   acts(shelfExtras(k),k===3||k===6?button('小菜牌','goods'):'')
  const stock=`<div class="stockTitle"><h4>常备货</h4>${button(offered?'撤下全部常备货':'常备货全部挂牌','batch:'+k,'mini')}</div>
- <p class="trayHint">每样最多备九份，自己备货不花钱。${!k&&s.seats<7?'满五席、七席各添两罐。':''}</p>
+ <p class="trayHint">先买料，再动手做。每样最多放九份。${!k&&s.seats<7?'满五席、七席各添两罐。':''}</p>
  <div class="stockGrid">${basics.map(x=>rackCard(x,k)).join('')}</div>`
  const jump=made.length>2?'<div class="stockJump"><span>翻到</span>'+button('常备货','jumpStock:1','mini')+button('小院出品','jumpStock:0','mini')+'</div>':''
- dialog(shopWords[k]+' · '+rackTitles[k],top+jump+helper+personal+stock+receipts(k),k?'shop:'+k:'tea',true)
+ dialog(shopWords[k]+' · '+rackTitles[k],top+jump+helper+storeroom(k)+personal+stock+receipts(k),k?'shop:'+k:'tea',true)
 }
 function deskStock(action,k,i){
  const p=s.stores[k]
  if(!p?.open)return
  if(action==='assist'){
   if(!menu.shift(s,k))return
-  sync();alertMsg(p.supply.assist?'只补挂了牌的货，歇业时停手。':'伙计停下补货了。')
+  sync();alertMsg(p.supply.assist?'代工开了。没给采买额度，伙计就只用现有的料。':'代工已停，余下的采买额度也收回了。')
   return
  }
  if(view!=='rack'||arg!==k)return
@@ -4671,12 +4894,13 @@ function deskStock(action,k,i){
   const rows=menu.list(s,k).filter(x=>x.basic),off=rows.some(x=>x.on)
   for(const x of rows)if(x.on===off)menu.alter(s,k,x.key,'off')
  }else{
-  const key=(action==='baseOff'||action==='prep'?'b':k===5?'f':'d')+i
-  if(!menu.alter(s,k,key,action.endsWith('Off')?'off':action))return
+  const key=(action==='baseOff'||action==='trust'?'b':k===5?'f':'d')+i
+  if(!menu.alter(s,k,key,action.endsWith('Off')?'off':'allow'))return
  }
- touchSound(action==='prep'?'drop':'stone')
+ workshop.reset(s,k)
+ touchSound('stone')
  sync()
- if(action==='prep')document.querySelector(`[data-sku="b${i}"]`)?.classList.add('packed')
+ if(action==='trust'&&!p.supply?.assist)alertMsg('记下了。点上面的「代工」，伙计才动手。')
 }
 function basketCount(){return s.harvest?.fish.reduce((a,b)=>a+b,0)||0}
 function kitchenLink(){
@@ -4693,7 +4917,7 @@ function shelfExtras(k){
 Object.assign(panels,{
  creel(){
   const h=s.harvest,n=basketCount(),ok=skill(s,5)
-  let body=cargoCard(sprite(0),'鱼篓里有 '+n+' 尾鱼',ok?'装盘才用掉一尾。做好的菜在小菜牌上。':'鱼养在水里，等学会煮饭再下锅。')
+  let body=cargoCard(sprite(0),'鱼篓里有 '+n+' 尾鱼',ok?'装盘用一尾鱼和 1 文调料。做好的菜在小菜牌上。':'鱼养在水里，等学会煮饭再下锅。')
   if(h?.net>=0)body+=note('还有一尾'+market.fish[h.net]+'在抄网里。回木台选放生或带回。')
   for(let i=0;i<5;i++)if(h?.fish[i])body+=`<div class="card"><h3>${market.fish[i]} × ${h.fish[i]}</h3>`+
    (ok?acts(...market.recipe.map((_,r)=>market.canCook(s,i,r)?button(market.dishName(i,r)+' · '+market.prices[r]+' 文','recipeFish:'+i+':'+r,r?'':'go'):'')):'')+'</div>'
@@ -4709,7 +4933,7 @@ Object.assign(panels,{
  },
  rack(k){
   if(!s.stores[k])return go('arts')
-  if(s.stores[k].open)return fillRack(k)
+  if(s.stores[k].open){fillRack(k);showShift(k);return}
   dialog(shopWords[k]+' · '+rackTitles[k],cargoCard(pixel(k),'还没开张',k===5?'剪下的花留在花篮里，开了花铺再送来也行。':'东西先放在小院，开张后挑喜欢的挂牌。')+acts(goBtn('看看开店条件','shop:'+k),k>=3?shelfExtras(k):''),'arts')
  }
 })
@@ -4721,7 +4945,7 @@ function marketClick(action,i,j){
   tmp.fishRecipe=j
   return go('fishPrep',i)
  case 'cutStem':
-  if(view!=='flower'||!market.cut(s))return
+  if(view!=='flower'||!s.garden||s.seats<s.garden.seat+2||!payForGoods(5,'剪花 · 包花纸',1)||!market.cut(s))return
   touchSound('stone');change('rack',5)
   return
  case 'keepBloom':
@@ -4730,6 +4954,7 @@ function marketClick(action,i,j){
   return
  case 'sendStock':case 'recall':{
   const put=action==='sendStock'
+  if(put&&i===4&&!frameForSale(j))return
   if(!market.stock(s,i,j,put))return
   if(put){
    const key=(i===5?'f':'d')+j
@@ -4745,7 +4970,7 @@ function marketClick(action,i,j){
 }
 
 function outOfStock(k,special=false){
- const text=special?'约好的那样今天没摆出来。看看牌子，补好货再去街坊簿请人吧。':'客人看了一圈，架上没东西点。备几份常备货，或把撤下的牌子挂回来。'
+ const text=special?'约好的那样今天没摆出来。看看牌子，补好货再去街坊簿请人吧。':'客人看了一圈，架上没东西点。进货做一批，或把撤下的牌子挂回来。'
  dialog(places[k][0],cargoCard(pixel(9),'歇一歇，理理货',text,acts(goBtn('去'+rackTitles[k]+'备货','rack:'+k))),k?'shop:'+k:'tea')
 }
 function requestLine(x,k){
@@ -4774,6 +4999,200 @@ function rememberVisitor(i){
  alertMsg(['晨练师傅约了茶，下一席多收 5 文。','有人听琴留了座，下一席多收 5 文。','','老先生借去一张棋谱，棋铺下一单多收 8 文。'][i])
 }
 ;
+const workshopNames=['焙茶间','扎竿台','棋谱案','后厨','裁纸案','花案','酒窖']
+const workHints=['茶青受热，推一推火门，火候落在金线里就能起锅。','线得绷紧。顺着记号绕过去，最后在竿尾打结。','把棋子的位置记在心里，再照样摆回谱上。','用铲子把锅里六处都翻匀，再分到碗里。','一边压住纸，一边顺着折痕走，别漏了四个角。','先拢住花枝，再绕两个圈，扎紧这根绸带。','慢慢倾斜酒勺。酒到金线就封口，倒多了往回收一点。']
+const pantryArt=[[5,7,0,5,7,12,12,4],[4,11,4],[6,9,10],[0,1,2,3,4],[6,10,7,9],[7,7,7,7],[8,7,12]]
+function itemArt(k,j){
+ return '<i class="pantryItem" aria-hidden="true" style="--track:'+(pantryArt[k][j]*100/12)+'%"></i>'
+}
+function storeroom(k){
+ const b=workshop.bin(s,k)
+ const rows=b.raw.map((v,j)=>v?'<span>'+itemArt(k,j)+workshop.catalog[k][0][j]+' × '+v+'</span>':'').join('')
+ return rows?'<div class="pantry"><b>库里还剩</b>'+rows+'</div>':''
+}
+function staffSupply(k){
+ const p=s.stores[k],active=p.supply?.assist,r=menu.ready(s,k),b=workshop.bin(s,k)
+ const who=r?folks[p.staff].name:''
+ return `<section class="supplyHelp"><div>${r?face(p.staff):pixel(7)}<div><b>${active?who+'当值':r?who+'能帮忙了':'伙计也能备货'}</b>
+ <p>${r?'在下面逐样点「托做」。挂着牌、只剩一份或卖光的，伙计才做。':'和伙计谈过心，再让他在这家跟过一单，就能托他备货。'}</p></div></div>${r?shiftButton(k):button('安排伙计','staff:'+k,'mini')}</section>`+
+ (active?`<section class="shiftBox"><div><b id="jobNow"></b><div class="meter"><i id="jobTime"></i></div></div>
+ <div class="budgetLine">${button(b.budget?'收回额度':'准许采买 · 30 文','budget:'+k,'mini')}<small>${b.budget?'还可花 '+b.budget+' 文，买料时扣钱。':'没拨钱就只用现有的料。'}停工、换岗都收回额度。</small></div></section>`:'')
+}
+function showShift(k){
+ const label=$('jobNow')
+ if(!label)return
+ const job=workshop.next(s,k)
+ const elapsed=s.stores[k].supply.seconds
+ const title=s.paused?'歇业中，等开门再忙。':job?.blocked||(job?job.label+' · 还需 '+Math.ceil(job.seconds-elapsed)+' 秒':'')
+ if(label.textContent!==title)label.textContent=title
+ $('jobTime').style.width=(job?.kind?elapsed/job.seconds*100:0)+'%'
+}
+function recipeView(k){
+ const a=tmp.work
+ if(!a||a.k!==k)return go('rack',k)
+ const q=workshop.quote(s,k,a.i,a.n)
+ if(!q)return go('rack',k)
+ const {x,n,cost,rows,value}=q,price=startPrice(s,k)
+ const choice=[1,2,3].map(v=>button(v+' 份','batchSize:'+v,v===n?'go mini':'mini',x.count+v>9)).join('')
+ const ingredients=rows.map(row=>`<div class="ingredient">${itemArt(k,row.j)}<b>${row.name}</b><span>库里 ${row.have} / 要用 ${row.used}</span>${row.need?button('买 '+row.need+' 份 · '+row.need+' 文','buyPart:'+row.j,'mini',row.need>s.coins):tag('备齐',true)}</div>`).join('')
+ const need=cost>s.coins
+ const shop=cost?goBtn('买齐缺料 · '+cost+' 文','shopBuy',need):goBtn('开始'+workshop.actions[k]+' · '+n+' 份','workStart')
+ const picking=!k&&a.i===0&&workshop.canPick(s)
+ dialog(shopWords[k]+' · '+workshopNames[k],`<div class="workHead">${portraitOf(x,k)}<div><h3>${x.name}</h3><p>${x.on?'架上':'已撤牌，店里'} ${x.count} 份 · 每份卖 ${price} 文起</p></div></div>
+ <div class="batchChoice"><b>做几份</b>${choice}</div>
+ <div class="recipeRows">${ingredients}</div>
+ <div class="costLine">每份料 1 文。这批用料值 ${value} 文，按底价卖完赚 ${price*n-value} 文。</div>
+ <div class="workBuy">${shop}${picking?button('到后山采青叶','leafHunt'):''}</div>`+
+ (need?note(picking?'钱匣空了。自己采一份青叶，先焙一份茶。':'钱还差 '+(cost-s.coins)+' 文。少做几份，或先去茶摊赚点钱。'):'')+
+ `<p class="trayHint">${workHints[k]} 买到的料会留在店里，做好才扣料。你在这儿忙的时候，这家店等你回来再接单。</p>`+
+ acts(button('回'+rackTitles[k],'rack:'+k),need&&!picking?button('去茶摊','rack:0'):''),'rack:'+k)
+}
+panels.materials=recipeView
+function workClick(action,i,j){
+ const a=tmp.work
+ if(action==='budget'){
+  if(view==='rack'&&arg===i&&workshop.grant(s,i))sync()
+  return
+ }
+ if(action==='prep'){
+  if(view!=='rack'||arg!==i||!workshop.quote(s,i,j,1))return
+  tmp.work={k:i,i:j,n:1}
+  return go('materials',i)
+ }
+ if(!a||a.k!==arg)return
+ const k=a.k
+ if(view==='workGame'){
+  if(action==='workBack')return go('materials',k)
+  if(action!=='finishWork'||!a.ok||hand)return
+  if(a.hunt){
+   if(workshop.pick(s))alertMsg('采到一份青叶，趁鲜焙茶吧。')
+   a.n=1;a.hunt=false
+   return change('materials',k)
+  }
+  return storeBatch(a)
+ }
+ if(view!=='materials')return
+ if(action==='batchSize'&&workshop.quote(s,k,a.i,i)){a.n=i;return go('materials',k,true)}
+ if(action==='shopBuy'||action==='buyPart'){
+  if(workshop.buy(s,k,a.i,a.n,log,action==='shopBuy'?-1:i)){touchSound('stone');sync()}
+  else alertMsg('钱不够了。看看库里还差什么。')
+  return
+ }
+ a.hunt=action==='leafHunt'&&!k&&!a.i&&workshop.canPick(s)
+ if(a.hunt||action==='workStart'&&workshop.quote(s,k,a.i,a.n)?.cost===0)go('workGame',k)
+}
+function storeBatch(a){
+ if(view!=='workGame'||a!==tmp.work)return
+ const {k,i,n}=a,x=workshop.quote(s,k,i,n)?.x
+ if(!x||!workshop.finish(s,k,i,n))return go('materials',k)
+ workshop.reset(s,k)
+ if(lesson)lesson.stocked=true
+ tmp.work=null
+ touchSound('stone')
+ change('rack',k)
+ const card=document.querySelector(`[data-sku="b${i}"]`)
+ card?.classList.add('packed')
+ if(!lesson)card?.scrollIntoView({block:'nearest'})
+ alertMsg(x.name+'做好了，共 '+n+' 份。'+(x.on?'':'记得挂牌才卖。'))
+}
+panels.workGame=function(k){
+ const a=tmp.work
+ if(!a||k!==a.k)return go('rack',k)
+ const q=workshop.quote(s,k,a.i,a.n)
+ if(!q||q.cost&&!a.hunt)return go('materials',k)
+ a.ok=false
+ if(k===3){
+  const m=stirRound(q.x.name,true,false)
+  m.batch=a;m.ingredients=q.rows.map(v=>v.name+'×'+v.used).join('、')
+  return openTable(m,'materials:'+k)
+ }
+ const title=a.hunt?'后山 · 采青叶':workshopNames[k]+' · '+q.x.name
+ dialog(title,`<section id="handsOn"><div id="workField"></div><div id="workTip" aria-live="polite"></div></section>`+
+ acts(button('重来','workGame:'+k),goBtn(a.hunt?'带回一份青叶':'收好 '+a.n+' 份','finishWork',true)),'materials:'+k)
+ function updateWork(ok,line){
+  a.ok=ok;$('workTip').textContent=line
+  document.querySelector('[data-do="finishWork"]').disabled=!ok
+ }
+ if(a.hunt)return huntLeaves(updateWork)
+ if(k===2)return copyBoard(a,updateWork)
+ if(k===0||k===6)return meterGame(k,a,updateWork)
+ threadGame(k,updateWork)
+}
+function huntLeaves(paint){
+ const field=$('workField')
+ let got=0
+ field.innerHTML='<div class="teaBush">'+Array.from({length:8},(_,i)=>`<button class="${[0,2,5,6].includes(i)?'tender':''}" aria-label="${[0,2,5,6].includes(i)?'嫩芽':'老叶'}"><i></i></button>`).join('')+'</div>'
+ paint(false,'摘四丛浅绿的嫩芽。深色的叶子留在枝头。')
+ for(const el of field.querySelectorAll('button'))el.onclick=()=>{
+  if(el.disabled||got===4)return
+  if(!el.classList.contains('tender'))return paint(false,'这片叶子有些老了，挑嫩黄的那一对。')
+  el.disabled=true;touchSound('leaf');got++
+  paint(got===4,got===4?'够焙一壶茶了。':'采了 '+got+' 丛，还差 '+(4-got)+' 丛。')
+ }
+}
+function meterGame(k,a,paint){
+ const field=$('workField'),wine=k===6,tar=(wine?52:32)+((a.i*13+a.n*7)%37)
+ const label=wine?'酒量':'炉火'
+ field.innerHTML=`<div class="fireWork">${pixel(k)}<div class="roast"><b>${label}</b><strong id="heat"></strong></div>
+ <div class="workSlider"><span style="left:${tar-6}%;width:12%"></span><input type="range" aria-label="${label}" min="0" max="100" value="0"></div></div>`
+ const bar=field.querySelector('input')
+ bar.oninput=()=>{
+  const v=+bar.value,ok=Math.abs(v-tar)<=6
+  $('heat').textContent=v+'%'
+  field.style.setProperty('--level',v+'%')
+  if(ok&&!a.ok)touchSound(wine?'drop':'leaf')
+  paint(ok,ok?(wine?'酒齐坛肩，正好封口。':'叶边卷起来了，起锅吧！'):v>tar?(wine?'倒多了，往回收些。':'叶尖要焦了，往左收一点。'):'拖动滑块，让'+label+'落在金色这一段。')
+ }
+ bar.oninput()
+}
+function copyBoard(a,paint){
+ const field=$('workField'),pattern=a.i?[4,7,12,17,20]:[2,6,12,16,22],placed=new Set()
+ field.innerHTML='<div class="copyBoard">'+Array.from({length:25},(_,i)=>`<button aria-label="第${Math.floor(i/5)+1}行第${i%5+1}列"></button>`).join('')+'</div><button class="btn mini" id="flip">合上原谱</button>'
+ const cells=[...field.querySelectorAll('.copyBoard button')]
+ let peek=true
+ function draw(){
+  cells.forEach((el,i)=>{el.className=(peek?pattern.includes(i):placed.has(i))?'inkDot':'';el.disabled=peek})
+  $('flip').textContent=peek?'合上原谱':'再看原谱'
+  const done=placed.size===5&&pattern.every(i=>placed.has(i))
+  paint(done,done?'五颗棋子都对上了，收好这叠谱吧。':peek?'记住五颗黑子的位置。合上原谱，再照着摆。':placed.size===5?'有几颗没对上，点错处取下再试。':'凭记忆摆回去。忘了就翻开原谱。')
+ }
+ $('flip').onclick=()=>{peek=!peek;draw()}
+ cells.forEach((el,i)=>el.onclick=()=>{
+  if(placed.has(i))placed.delete(i);else if(placed.size<5)placed.add(i)
+  touchSound('stone');draw()
+ })
+ draw()
+}
+function threadGame(k,paint){
+ const field=$('workField')
+ const pts=k===1?[[10,72],[26,28],[42,72],[58,28],[74,72],[90,28]]:k===4?[[15,24],[85,24],[85,76],[15,76],[15,48]]:[[40,76],[12,22],[12,78],[87,21],[87,78],[57,48]]
+ const line=k===1?'绕线':k===4?'压出折痕':'系好花带'
+ let reached=0,pointer=null
+ field.innerHTML=`<div class="threadPath path${k}"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.join(' ')}"/><polyline id="traced"/></svg>`+
+ pts.map(([x,y],i)=>`<button style="left:${x}%;top:${y}%">${i+1}</button>`).join('')+'</div>'
+ const path=field.firstChild,knots=[...path.querySelectorAll('button')]
+ function hit(i){
+  if(reached!==i||aDone())return
+  knots[i].className='hit';touchSound(k===4?'seal':'leaf')
+  reached++
+  $('traced').setAttribute('points',pts.slice(0,reached).join(' '))
+  if(!aDone())knots[reached].className='next'
+  paint(aDone(),aDone()?'齐了，收好吧。':'按顺序划过记号'+line+'，或逐个点。下一处是 '+(reached+1)+'。')
+ }
+ function aDone(){return reached===pts.length}
+ function trace(e){
+  if(e.pointerId!==pointer||aDone())return
+  const r=knots[reached].getBoundingClientRect()
+  if(Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2)<26)hit(reached)
+ }
+ path.onpointerdown=e=>{if(!e.isPrimary||e.button)return;pointer=e.pointerId;path.setPointerCapture(pointer);trace(e)}
+ path.onpointermove=trace
+ path.onpointercancel=path.onpointerup=()=>pointer=null
+ knots.forEach((el,i)=>el.onclick=()=>hit(i))
+ knots[0].className='next'
+ paint(false,'从 1 开始，顺着记号'+line+'。可以拖动，也可以逐个点。')
+}
+;
 function music(){
  let w=$('water');w.volume=.6
  if(s.options.sound&&!document.hidden)w.play().catch(()=>{s.options.sound=false;update();alertMsg('点喇叭再打开声音')})
@@ -4791,8 +5210,9 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'prep':case 'batchSize':case 'shopBuy':case 'buyPart':case 'workStart':case 'finishWork':case 'budget':case 'leafHunt':case 'workBack':return workClick(action,i,j)
  case 'jumpStock':return document.querySelector(i?'.stockTitle':'.supplyHelp')?.scrollIntoView({block:'start'})
- case 'baseOff':case 'itemOff':case 'prep':case 'allow':case 'batch':case 'assist':return deskStock(action,i,j)
+ case 'trust':case 'baseOff':case 'itemOff':case 'allow':case 'batch':case 'assist':return deskStock(action,i,j)
  case 'keepFish':case 'letGo':case 'recipeFish':case 'cutStem':case 'keepBloom':case 'sendStock':case 'recall':return marketClick(action,i,j)
  case 'peek':return lookUp()
  case 'chat':return hearChat(i)
@@ -4917,17 +5337,21 @@ function tick(now){
  if(view==='fish')advanceRiver(dt)
  if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
  const oldSeats=s.seats
- let events=advance(s,dt)
+ let events=advance(s,dt,['materials','workGame'].includes(view)?arg:-1)
  if(events.length||events.prepared){save();update()
  if(view==='wine'&&s.brewing&&s.seats!==oldSeats&&oldSeats<s.brewing.seat+2)go('wine',0,true)
  if(view==='arts'&&events.some(e=>e.learned>=0||e.extra.money))go(view,arg,true)
  if(['tea','shop','rack','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
  const sold=events.find(e=>!e.sale.basic)
  if(sold)alertMsg(sold.sale.who+'买了'+sold.sale.name+'，收了 '+sold.amt+' 文。')
- else if(events.prepared&&view==='rack')alertMsg('补好了'+events.prepared[0].prepared+'。')
+ else if(events.prepared&&view==='rack'){
+  const own=events.prepared.find(e=>e.k===arg)
+  if(own)alertMsg(own.prepared+'。')
+ }
  const unlocked=events.find(e=>e.learned>=0)
  if(events.length&&!view&&(!sold||unlocked))alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
  }
+ if(view==='rack')showShift(arg)
  s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
  }
  if(now-lastSave>5000&&s.stores.some(p=>p.auto||p.supply?.assist)){lastSave=now;save()}

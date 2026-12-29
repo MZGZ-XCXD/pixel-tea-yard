@@ -84,7 +84,7 @@ const market=(()=>{
    if(!h||!Number.isInteger(h.net)||h.net< -1||h.net>=5||!num(h.kept)||!vec(h.fish,5)||h.fish.reduce((a,b)=>a+b,0)>h.kept||
     !vec(h.cut,3)||!vec(h.shop,3)||!vec(h.leads,4)||h.leads.some(x=>x>1)||(!s.stores[5].open&&h.shop.some(Boolean)))return false
   }
-  if(s.paintings.some(a=>a.listed!==undefined&&(typeof a.listed!=='boolean'||a.listed&&(!s.stores[4].open||a.sold||a.hung))))return false
+  if(s.paintings.some(a=>a.wrapped!==undefined&&typeof a.wrapped!=='boolean'||a.listed!==undefined&&(typeof a.listed!=='boolean'||a.listed&&(!s.stores[4].open||a.sold||a.hung))))return false
   return s.dishes.every(d=>{
    if(d.stock!==undefined&&(!num(d.stock)||d.stock&&(d.tea||!s.stores[atShop(d)].open)||!Number.isSafeInteger(d.num+d.stock)))return false
    if(d.recipe===undefined)return [4,6,10].includes(d.price)

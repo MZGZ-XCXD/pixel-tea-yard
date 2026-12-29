@@ -1,6 +1,7 @@
 
 const test=require('node:test'),eq=require('node:assert/strict')
-const {fresh,serve,valid,advance}=require('../src/world.js')
+const {serveWithStock:serve}=require('./supply.cjs')
+const {fresh,valid,advance}=require('../src/world.js')
 const {neighbors,blends,teaTip,remember,nextGuest,leafCount,tableReady,sharedTables,teaRequest}=require('../src/customers.js')
 const {checkJob,jobSpec,jobList,chessRiddle}=require('../src/crafts.js')
 function tea(s){

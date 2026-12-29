@@ -58,9 +58,9 @@ function openTable(m,back){
  const effect=$(tea?'pour':'wok')
  if(s.options.sound&&!m.cold)effect.preload='auto'
  const title=m.personal?(tea?'檐下品茶':m.name):(tea?'青溪茶摊':'灶边饭铺')+' · '+(s.stores[k].orders+1)+(tea?'席':'单')
- const line=m.fishKind!=null?'按住勺子，沿鱼身四周划，把六处'+['姜丝拌进汤里','葱油淋匀','酱汁浇匀'][m.recipe]+'。装盘才用掉一尾鱼。':m.ticket?m.line:tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
+ const line=m.batch?m.ingredients+'。按住锅铲划过六个亮圈，分成 '+m.batch.n+' 份。收好才扣料。':m.fishKind!=null?'按住勺子，沿鱼身四周划，把六处'+['姜丝拌进汤里','葱油淋匀','酱汁浇匀'][m.recipe]+'。装盘用一尾鱼和 1 文调料。':m.ticket?m.line:tea?m.line:m.personal?`做一份${m.name}。拌匀六处，留菜时付 2 文买料。`:
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
- const action=m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
+ const action=m.batch?'收好 '+m.batch.n+' 份':m.fishKind!=null?'装盘':tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
  const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
  dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}${m.ticket&&!m.ticket.plan.walk?' <button class="peekHand" data-do="peek">翻街坊簿</button>':''}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
@@ -170,6 +170,7 @@ function handAction(action){
  let m=hand
  if(!m||m.hold)return
  if(action==='redoHands'){
+  if(m.batch)return go('workGame',3)
   if(m.ticket){
    if(m.ticket.id>=0)tmp.invitee=m.ticket.id;tmp.pair=m.ticket.pairId
    go(view,arg)
@@ -196,13 +197,19 @@ function handAction(action){
   return finishOrder(0,good,report)
  }
  if(mixed(m)<(m.personal?6:4))return
+ if(m.batch)return storeBatch(m.batch)
  if(m.fishKind!=null){
+  if(!market.canCook(s,m.fishKind,m.recipe))return go('creel')
+  if(!payForGoods(3,m.name+' · 调料',1))return
   const i=market.cook(s,m.fishKind,m.recipe)
   if(i<0)return go('creel')
   if(lesson)lesson.dish=i
   change('goods');alertMsg(m.name+'装好盘了。');return
  }
- if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ if(m.personal){
+  if(!payForGoods(3,m.name+' · 灶房用料',2))return
+  return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ }
  if(m.ticket){
   const o=m.ticket;o.stirred=mixed(m)===6
   return payTicket(o,checkJob(o),[...o.choice,Number(o.stirred)])

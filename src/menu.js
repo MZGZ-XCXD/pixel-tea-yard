@@ -8,6 +8,13 @@ const menu=((M)=>{
  const size=k=>k?titles[k].length:8
  const ready=(s,k)=>{const p=s.stores[k],m=s.members[p.staff];return !!(p.open&&m?.stage>=2&&m.work[k])}
  function init(k){return {qty:Array(size(k)).fill(k?3:6),off:[],allow:[],assist:false,seconds:0,history:[]}}
+ // Only previously opened v0.10 shops with no recorded supply use the old quantities.
+ function initial(k){
+  const a=init(k)
+  a.qty.fill(0)
+  if(!k)a.qty.fill(2,0,4)
+  return a
+ }
  function data(s,k){return s.stores[k].supply??=init(k)}
  function list(s,k){
   const p=s.stores[k],a=p.supply||init(k),t=towns()
@@ -30,34 +37,16 @@ const menu=((M)=>{
   if(!s.stores[k]?.open)return false
   const x=list(s,k).find(v=>v.key===key)
   if(!x||x.pic)return false
-  if(action==='prep'){
-   if(!x.basic||x.count>=9)return false
-   data(s,k).qty[x.i]=Math.min(x.count+3,9)
-  }else{
-   if(action!=='off'&&(action!=='allow'||x.basic||!ready(s,k)))return false
-   const a=data(s,k)[action],j=a.indexOf(key)
-   if(j<0)a.push(key);else a.splice(j,1)
-  }
+  if(action!=='off'&&(action!=='allow'||!ready(s,k)))return false
+  const a=data(s,k)[action],j=a.indexOf(key)
+  if(j<0)a.push(key);else a.splice(j,1)
   return true
  }
  function shift(s,k){
   if(!ready(s,k))return false
   const a=data(s,k);a.assist=!a.assist;a.seconds=0
+  if(s.stores[k].bin)Object.assign(s.stores[k].bin,{budget:0,task:''})
   return true
- }
- function restock(s,k,dt){
-  const a=s.stores[k].supply
-  if(s.paused||!a?.assist||!ready(s,k))return
-  a.seconds+=dt
-  if(a.seconds<10)return
-  a.seconds%=10
-  // A craft may be transferred, never recreated. A reserved dish stays in the yard.
-  const x=list(s,k).filter(x=>x.on&&(x.basic?x.count<2:!x.count&&x.left&&x.allow&&!x.hold))
-   .sort((a,b)=>a.count-b.count||Number(a.basic)-Number(b.basic))[0]
-  if(!x)return
-  if(x.basic)alter(s,k,x.key,'prep')
-  else if(!M.stock(s,k,x.i,true))return
-  return x.name
  }
  // A lunch ordered at the tea stall occupies its own seat, with its own bill.
  function pickup(s){
@@ -147,11 +136,11 @@ const menu=((M)=>{
   const vec=(v,fn)=>Array.isArray(v)&&v.every(fn)&&new Set(v).size===v.length
   const rows=key=>typeof key==='string'&&/^[bfd](0|[1-9]\d*)$/.test(key)&&
     (key[0]==='b'?+key.slice(1)<size(k):key[0]==='f'?k===5&&+key.slice(1)<3:[3,6].includes(k)&&s.dishes[+key.slice(1)]&&M.atShop(s.dishes[+key.slice(1)])===k)
-  return !!a&&p.open&&typeof a.assist==='boolean'&&(!a.assist||ready(s,k))&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<10&&
+  return !!a&&p.open&&typeof a.assist==='boolean'&&(!a.assist||ready(s,k))&&Number.isFinite(a.seconds)&&a.seconds>=0&&a.seconds<12&&
    (a.next===undefined||Number.isSafeInteger(a.next)&&a.next>=0&&a.next<Number.MAX_SAFE_INTEGER-10)&&
    Array.isArray(a.qty)&&a.qty.length===size(k)&&a.qty.every(q=>Number.isInteger(q)&&q>=0&&q<=9)&&
-   vec(a.off,rows)&&vec(a.allow,key=>rows(key)&&key[0]!=='b')&&Array.isArray(a.history)&&a.history.length<=3&&a.history.every(x=>typeof x?.who==='string'&&typeof x.name==='string')
+   vec(a.off,rows)&&vec(a.allow,rows)&&Array.isArray(a.history)&&a.history.length<=3&&a.history.every(x=>typeof x?.who==='string'&&typeof x.name==='string')
  }
- return {list,available,select,sell,alter,shift,ready,restock,valid,pickup}
+ return {list,available,select,sell,alter,shift,ready,initial,data,valid,pickup}
 })(typeof module!=='undefined'?require('./market.js'):market)
 if(typeof module!=='undefined')module.exports=menu

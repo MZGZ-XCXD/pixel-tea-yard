@@ -16,8 +16,9 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'prep':case 'batchSize':case 'shopBuy':case 'buyPart':case 'workStart':case 'finishWork':case 'budget':case 'leafHunt':case 'workBack':return workClick(action,i,j)
  case 'jumpStock':return document.querySelector(i?'.stockTitle':'.supplyHelp')?.scrollIntoView({block:'start'})
- case 'baseOff':case 'itemOff':case 'prep':case 'allow':case 'batch':case 'assist':return deskStock(action,i,j)
+ case 'trust':case 'baseOff':case 'itemOff':case 'allow':case 'batch':case 'assist':return deskStock(action,i,j)
  case 'keepFish':case 'letGo':case 'recipeFish':case 'cutStem':case 'keepBloom':case 'sendStock':case 'recall':return marketClick(action,i,j)
  case 'peek':return lookUp()
  case 'chat':return hearChat(i)
@@ -142,17 +143,21 @@ function tick(now){
  if(view==='fish')advanceRiver(dt)
  if(!lesson&&!$('openBook')?.open&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor','slips'].includes(view)){
  const oldSeats=s.seats
- let events=advance(s,dt)
+ let events=advance(s,dt,['materials','workGame'].includes(view)?arg:-1)
  if(events.length||events.prepared){save();update()
  if(view==='wine'&&s.brewing&&s.seats!==oldSeats&&oldSeats<s.brewing.seat+2)go('wine',0,true)
  if(view==='arts'&&events.some(e=>e.learned>=0||e.extra.money))go(view,arg,true)
  if(['tea','shop','rack','roster','team','ledger','goods','gallery','person','shops','party','build'].includes(view))go(view,arg,true)
  const sold=events.find(e=>!e.sale.basic)
  if(sold)alertMsg(sold.sale.who+'买了'+sold.sale.name+'，收了 '+sold.amt+' 文。')
- else if(events.prepared&&view==='rack')alertMsg('补好了'+events.prepared[0].prepared+'。')
+ else if(events.prepared&&view==='rack'){
+  const own=events.prepared.find(e=>e.k===arg)
+  if(own)alertMsg(own.prepared+'。')
+ }
  const unlocked=events.find(e=>e.learned>=0)
  if(events.length&&!view&&(!sold||unlocked))alertMsg(unlocked?'新学会了'+unlocked.freshArt+'，到「闲趣」跟'+folks[mentorFor(unlocked.learned)].name+'学。':'掌柜收账 +'+events.reduce((a,r)=>a+r.amt,0)+' 文')
  }
+ if(view==='rack')showShift(arg)
  s.stores.forEach((p,k)=>{let el=$('clock'+k);if(el&&p.auto)el.style.width=(100*p.elapsed/(k?18:14))+'%'})
  }
  if(now-lastSave>5000&&s.stores.some(p=>p.auto||p.supply?.assist)){lastSave=now;save()}

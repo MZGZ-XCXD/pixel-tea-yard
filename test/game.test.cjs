@@ -2,9 +2,10 @@
 const test=require('node:test'),eq=require('node:assert/strict')
 const {voyage,tasks,moveStory,fresh,nextStory,story,assign,canAuto,toggleAuto,startPrice,serve,advance,build,shopLock,openShop,partyLock,valid}=require('../src/world.js')
 const menu=require('../src/menu')
+const {supplyFor}=require('./supply.cjs')
 const run=(s,n,k=0)=>{
  for(let i=0;i<n;i++){
-  if(!menu.select(s,k))for(const x of menu.list(s,k))if(x.basic)menu.alter(s,k,x.key,'prep')
+  if(!menu.select(s,k))supplyFor(s,k)
   eq.ok(serve(s,k));eq.ok(valid(JSON.parse(JSON.stringify(s))))
  }
 }
@@ -23,9 +24,12 @@ test('派店、带教、推迟升任、换岗及自动营业',()=>{
   eq.ok(assign(s,i,0));eq.ok(!canAuto(s,0));eq.ok(!story(s,i,0))
   run(s,2);eq.equal(nextStory(s,i),1);eq.ok(story(s,i,1))
   run(s,3);eq.ok(!story(s,i,1));eq.ok(story(s,i,0));eq.ok(toggleAuto(s,0))
+  if(!menu.select(s,0))supplyFor(s,0)
   let n=s.seats;advance(s,14);eq.equal(s.seats,n+1)
   eq.ok(assign(s,i,1));eq.ok(!canAuto(s,1));eq.ok(!s.stores[0].auto)
+  if(!menu.select(s,1))supplyFor(s,1)
   let x=s.coins;run(s,1,1);eq.equal(s.coins,x+(i===1?11:6));eq.ok(canAuto(s,1))
+  if(!menu.select(s,1))supplyFor(s,1)
   eq.ok(toggleAuto(s,1));s.paused=true;x=s.coins;advance(s,18);eq.equal(s.coins,x);s.paused=false
   advance(s,18);eq.equal(s.seats,n+1);eq.ok(s.coins>x);eq.ok(assign(s,i,-1))
  }
@@ -158,7 +162,7 @@ test('茶棚、木台、灶房和书屋的解锁会报出对应课程，自动�
  const lessons=[]
  for(const [sign,count] of [[0,1],[1,1],[2,1],[3,1],[4,8],[5,5]]){
   s.sign=sign
-  for(let i=0;i<count;i++)lessons.push(serve(s,0).learned)
+  for(let i=0;i<count;i++){if(!menu.select(s,0))supplyFor(s,0);lessons.push(serve(s,0).learned)}
  }
  eq.deepEqual(lessons,[1,2,3,4,5,-1,7,8,9,10,11,12,6,-1,13,14,15])
  eq.ok(s.lessons.slice(0,17).every(n=>n===LESSON.NEW))
