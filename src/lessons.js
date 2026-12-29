@@ -209,7 +209,7 @@ const kitchenTips={
 function panLesson(order){
  const count=mixed(hand)
  if(hand.hold||count<6)return ['stirFood',1,count===6?'齐了，松手，别把锅底也铲走喽！':`按住铲子，在亮圈里来回划。${count?'还差'+(6-count)+'处，别落下锅边。':'六处都拌匀，才有我师父那把勺的手艺。'}`,'@#table']
- return ['plate',1,order?'这一锅够匀！上菜吧，客人肯多掏两文。':'香味都跑到街上喽。点「留一份」，咱们去瞧瞧小菜牌。','deliver']
+ return ['plate',1,order?'翻匀了，趁热端上去，听听客人怎么说。':'香味都跑到街上喽。点「留一份」，咱们去瞧瞧小菜牌。','deliver']
 }
 function kitchenLesson(n){
  if(view==='cook')return ['recipe',0,kitchenTips[n],...choices[n].map((_,i)=>`dish:${n}:${i}`)]
@@ -241,10 +241,9 @@ function businessLesson(n,who){
   const line=['','竿架挪低了，孩子还得挑得动。来，咱们接头一单。','老先生的茶碗总算挪开了。您接这一单，我替他摆棋。','有人赶早船，咱们得把每口饭都炒匀。点亮处试一锅。','我替书局抄书时，头一件事是问清纸给谁用。接一单看看。','窗下那枝花有人认得。接一单，听听客人喜欢什么。','我跑船那会儿，最怕酒坛漏。接一单，瞧瞧这坛要送去哪儿。'][k]
   return ['openShop',0,line,'order:'+k]
  }
- if(view==='result')return lastLine(`这单净收${tmp.result.r.amt}文。铺子单算账，不占茶席。往后也能派伙计来学。`,'@.content>.row')
- if(k===3)return panLesson(true)
- const [request,correct]=requests[k][s.stores[k].orders%requests[k].length]
- return ['shopSale',1,request+`试试「${correct}」，合心意就多收两文。`,'finish:'+k+':1']
+ if(view==='result')return lastLine(`这单收了${tmp.result.r.amt}文。街上的生意另记，不算茶席。客人的话留在底下了。`,'@.content>.row')
+ if(hand&&k===3)return panLesson(true)
+ return ['shopSale',1,lessonsByShop[k],'@#bench']
 }
 
 // A teacher can meet the player at the lesson before the hiring conversation.

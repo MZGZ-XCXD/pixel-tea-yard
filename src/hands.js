@@ -23,7 +23,7 @@ function pour(m,dt){
  if(!m.hold||m.leaf<0||!c)return
  if(m.hold.aim!==undefined&&c!==m.cups[m.hold.aim])return
  // The narrower stream near the requested line gives time to lift one's hand.
- const rate=(.4+.12*m.lift)*(inBand(c) ? .54 : 1)
+ const rate=(.4+.12*m.lift)*(m.ticket?.q? .8:inBand(c) ? .54 : 1)
  c.level=Math.min(1,c.level+rate*Math.min(.08,dt))
 }
 function stirRound(name,personal=false,cold=false){
@@ -58,10 +58,10 @@ function openTable(m,back){
  const effect=$(tea?'pour':'wok')
  if(s.options.sound&&!m.cold)effect.preload='auto'
  const title=m.personal?(tea?'檐下品茶':m.name):(tea?'青溪茶摊':'灶边饭铺')+' · '+(s.stores[k].orders+1)+(tea?'席':'单')
- const line=tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
+ const line=m.ticket?m.line:tea?m.line:m.personal?`备一份${m.name}。把亮圈里的食材都拌匀，就能留在小菜牌上。`:
   (s.stores[3].orders%2?'“锅底那层最香，劳烦把葱花也拌进饭里。”':'“赶船带一份炒饭，鸡蛋和菜都帮我拌匀。”')
  const action=tea?m.personal?'尝一口':'上茶':m.personal?'留一份':'上菜'
- const base=s.seats?`净收 ${startPrice(s,k)} 文起，${tea?'茶叶、分量都合意':'六处全拌匀'}多 2 文。`:'开张第一桌收 16 文，重来不扣钱。'
+ const base=m.ticket?`底钱 ${startPrice(s,k)} 文，合意加 0 到 ${m.ticket.pair?7:6} 文。`:'开张第一桌收 16 文，重来不扣钱。'
  dialog(title,`<div class="request">${tea?icon(0):icon(8)}<div>${line}</div></div>
  <div class="surface"><canvas width="960" height="540" id="table" aria-label="${tea?'拖茶叶进壶，再移动茶壶给杯子倒茶':'按住，在锅里来回翻拌'}"></canvas></div>
  <div class="cue"><b id="phase"></b><span id="tip" aria-live="polite"></span></div>
@@ -140,7 +140,11 @@ function showTable(m){
   const c=underSpout(m),over=m.cups.some(a=>a.target&&a.level>a.target+.115)
   ready=teaReady(m)
   $('paper').querySelector('[data-do="drain"]').disabled=m.cups.every(a=>a.level===0)
-  if(m.leaf<0)tip=m.notice||(m.hold?'对准壶口的金圈，松手放茶。':`把${m.personal?'喜欢的':m.want?'桂花':'嫩叶'}茶从碟里拖进壶口。`)
+  if(m.ticket){
+   phase=blends[m.leaf][0]
+   tip=ready?'松手停水，分量由你定。斟多了可回壶。':'按住杯口斟茶，松手停。至少斟三分。'
+  }
+  else if(m.leaf<0)tip=m.notice||(m.hold?'对准壶口的金圈，松手放茶。':`把${m.personal?'喜欢的':m.want?'桂花':'嫩叶'}茶从碟里拖进壶口。`)
   else if(m.hold)tip=!c?'左右挪一挪，让水落进杯口。':m.personal?'松手就停，水量会改变茶味。':inBand(c)?'到线了，松手！':c.level>c.target?'多了些，可以回壶重斟。':'低一点倒得快，抬高些就慢，松手停。'
   else if(m.personal&&ready)tip=`这杯${teaName(m)}可以喝了。想再添水，按住杯口就行。`
   else if(teaGood(m))tip='刚刚好，趁热送到桌上吧。'
@@ -150,7 +154,7 @@ function showTable(m){
   const n=mixed(m)
   phase=(m.cold?'拌匀':'翻拌')+' '+n+'/6'
   ready=n>=(m.personal?6:4)
-  tip=n===6?(m.cold?'味道拌匀了。':'锅里的香气飘到门外了。'):(ready?'能上菜了。再拌匀剩下的，客人会多付 2 文。':'按住拖动铲子，沿亮圈来回划，把六处都拌匀。')
+  tip=n===6?(m.cold?'味道拌匀了。':'锅里的香气飘到门外了。'):(ready?'能上菜了。把锅边几处也拌匀，口感会更好。':'按住拖动铲子，沿亮圈来回划，把六处都拌匀。')
  }
  if($('phase').textContent!==phase)$('phase').textContent=phase
  if($('tip').textContent!==tip)$('tip').textContent=tip
@@ -166,6 +170,12 @@ function handAction(action){
  let m=hand
  if(!m||m.hold)return
  if(action==='redoHands'){
+  if(m.ticket){
+   tmp.invitee=m.ticket.id;tmp.pair=m.ticket.pairId
+   go(view,arg)
+   delete tmp.invitee;delete tmp.pair
+   return
+  }
   if(view==='cookGame')return startDish(m.i,m.j)
   return go(view,arg)
  }
@@ -176,6 +186,10 @@ function handAction(action){
  if(m.kind==='tea'){
   if(!teaReady(m))return
   if(m.personal){s.tea=teaName(m);return change('sip')}
+  if(m.ticket){
+   const o=m.ticket
+   return payTicket(o,teaTip(o.q,m.leaf,o.brew,...m.cups.map(c=>c.level)),blends[m.leaf][0]+' · '+strengthNames[o.brew]+' · '+m.cups.map(c=>Math.round(c.level*10)+'分').join('、')+'满')
+  }
   let report=(m.leaf?'桂花':'嫩叶')+'茶，'+m.cups.map(c=>(inBand(c)?c.target*10:Math.round(c.level*10))+'分').join('、')+'满。'
   const good=teaGood(m)
   if(good)report+=['“不烫手，走，喝完赶集去。”','“这香气，跟我家窗外那棵一样。”','“好嘞，这下有劲撑船喽。”','“你还记得谁喝哪盏呀！”','“小的那盏给我，我自己端。”','“借你这张凳子，伞我这就修。”'][s.stores[0].orders%teaOrders.length]
@@ -183,6 +197,10 @@ function handAction(action){
  }
  if(mixed(m)<(m.personal?6:4))return
  if(m.personal)return makeDish(m.name,m.i===9?0:m.i===10?1:m.i===11?3:4)
+ if(m.ticket){
+  const o=m.ticket;o.stirred=mixed(m)===6
+  return payTicket(o,checkJob(o),m.name+' · '+seasonings[o.choice[1]])
+ }
  return finishOrder(3,mixed(m)===6,mixed(m)===6?'葱花、蛋和饭拌得正匀。':'还有几口白饭没拌开。')
 }
 function startDish(i,j){

@@ -16,6 +16,11 @@ function click(action,i,j,b){
  if(guiding&&!lesson&&action==='brew')return endGuide(false,true)
  if(action==='study')return rehearseLesson(i)
  switch(action){
+ case 'visit':return invite(i,j)
+ case 'shareTable':if(view==='town'&&tableReady(s,i)&&!s.paused){
+  tmp.pair=i;click('order',0);delete tmp.pair
+ }return
+ case 'tin':case 'pick':case 'add':case 'take':case 'mark':case 'query':case 'plate':case 'wipe':case 'unpick':return deskAction(action,i,j)
  case 'resolve':return resolveChapter(i,j)
  case 'visitStreet':s.street=true;return change()
  case 'rainTea':if(voyage(s).length===8){
@@ -55,7 +60,7 @@ function click(action,i,j,b){
  return change('result')
  }
  case 'deliver':case 'drain':case 'redoHands':return handAction(action)
- case 'finish':return finishOrder(i,j===1)
+ case 'finish':return finishOrder(i,false)
  case 'order':if(!s.stores[i]?.open)return go('shops')
  if(s.paused)return go('tea')
  if(s.stores[i].auto){s.stores[i].auto=false;save();alertMsg('已改为亲自接单。')}
@@ -149,6 +154,7 @@ function tick(now){
  let dt=Math.min(.2,(now-prev)/1000);prev=lastFrame=now
  environment(now/1000)
  if(hand)handTick(dt)
+ else if(ticket?.pressing)steepTick(dt)
  if(guiding)guideSync()
  if(view==='tai'){if(!tmp.still)tmp.phase+=dt;tai()}
  if(view==='fish'&&tmp.cast){
@@ -157,7 +163,7 @@ function tick(now){
  let p=$('pond');p.classList.toggle('bite',tmp.bite)
  p.querySelector('span').textContent=tmp.bite?'漂沉了，提竿':phase>3000&&phase<4500?'漂尖动了一下':'水波轻轻晃'
  }
- if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing'].includes(view)){
+ if(!lesson&&!['clear','load','ask','settings','classes','chapter','aftermath','memories','petition','crossing','town','neighbor'].includes(view)){
  let events=advance(s,dt)
  if(events.length){save();update()
  if(view==='arts'&&events.some(e=>e.learned>=0))go(view,arg,true)

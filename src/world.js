@@ -1,5 +1,5 @@
 
-const VERSION="0.5.0", KEY="pixel-tea-yard:save:1"
+const VERSION="0.6.0", KEY="pixel-tea-yard:save:1"
 const folks=[
  {name:'阿禾',color:'#287365',trait:'心细，记得住客人的口味',talent:'认熟客',shops:[0,3,5],where:'茶摊前',why:'开张，接完第一席',title:['靠窗的位子','该不该记进账本','一页旧账'],
  lines:[
@@ -91,15 +91,6 @@ function moveStory(s,n,c){
  s.ferry=[...voyage(s),c]
  return true
 }
-const requests=[
- null, // Tea orders are handled at the tea tray.
- [['船夫家的小儿子把长竿往回递。“我举不动。就在岸边钓，有轻点儿的吗？”','短竹竿','长海竿'],['船夫要够到远处那团水草。','长竹竿','短竹竿']],
- [['老先生把茶碗搁到新钉的板上。“这回棋桌够宽了。劳驾，棋子挑我看得清的。”','黑白大子','青绿小子'],['有人想边喝茶边复盘，怕打湿棋谱。','挪开茶壶','铺开纸谱']],
- null, // Rice orders use the wok.
- [['书塾的姑娘又趴到柜台上。“先生说先取练字那一叠，写信的下次再来。”','方格笺','满花笺'],['有人想写信给远方的故人，捎去一枝春色。','桃花笺','素白笺']],
- [['吴嫂捎来一张花样。“给我扎一束白花试试，要闻得见香味的。”','栀子花','海棠花'],['新人来订一束喜庆的桌花。','红芍药','白玉兰']],
- [['谢婶敲敲坛口。“酒家要的头一坛，可别叫我一路晃回去只剩半坛。”','系牢坛口','倒进浅盏'],['来客放下湿斗笠，想要一盏暖酒。','隔水温酒','冰镇新酒']]]
-
 function fresh(){
  return {format:1,coins:0,seats:0,base:0,built:[],visited:[0,0,0,0,0,0],sign:-1,scatter:false,party:false,partyName:'闲来小院',paused:false,datetime:0,sky:0,
   members:folks.map(()=>({stage:0,xp:0,history:[],work:Array(7).fill(0)})),
@@ -189,11 +180,11 @@ function markLesson(s,n,value=LESSON.NEW){
 function learn(s,n){if(!skill(s,n)){s.known.push(n);markLesson(s,n);return artNames[n]}return ''}
 function checkPartyLesson(s){if(!s.lessons?.[16]&&!partyLock(s))markLesson(s,16)}
 function collect(s,k){return s.dishes.find(x=>x.sign===k&&x.on&&x.num>0)}
-function serve(s,k,good=false){
+function serve(s,k,good=false,bonus=0){
  const p=s.stores[k]
  if(!p?.open||s.paused)return null
  good=good&&s.seats>0
- let amt=startPrice(s,k)+(good?2:0), note='',freshArt='',vis=-1
+ let amt=startPrice(s,k)+(good?2:bonus), note='',freshArt='',vis=-1
  const before=s.members.map((m,i)=>nextStory(s,i))
  if(k===0){
   s.seats++
@@ -217,7 +208,7 @@ function serve(s,k,good=false){
  p.orders++;p.net+=amt;p.elapsed=0
  if(p.staff>=0){let m=s.members[p.staff];m.work[k]++;if(m.stage<3)m.xp++}
  const news=s.members.findIndex((m,i)=>nextStory(s,i)>=0&&before[i]<0)
- log(s,(k===0?(vis>=0?builds[vis][4]:s.scatter?'散座':'歇脚茶'):places[k][0])+(good?' · 合心意':'')+note,amt)
+ log(s,(k===0?(vis>=0?builds[vis][4]:s.scatter?'散座':'歇脚茶'):places[k][0])+(bonus?' · 赏钱 '+bonus+' 文':good?' · 合心意':'')+note,amt)
  if(k===0)checkPartyLesson(s)
  return {amt,note,freshArt,news,learned:freshArt?s.known.at(-1):-1}
 }
@@ -237,6 +228,8 @@ function valid(s){
  const num=x=>Number.isSafeInteger(x)&&x>=0
  if(!s||s.format!==1||s.privateWine!==undefined&&!num(s.privateWine)||typeof s.tea!=="string"||!["","桂花茶","浓茶","嫩叶清茶"].includes(s.tea)||![s.coins,s.seats,s.moneyIn,s.fish,s.wins,s.shopSales].every(num))return false
  if(s.ferry!==undefined&&(!Array.isArray(s.ferry)||s.ferry.length>8||s.ferry.some((c,n)=>c!==0&&!(c===1&&(n===1||n===3)))))return false
+ if(s.town!==undefined&&(!Array.isArray(s.town)||s.town.length!==8||!s.town.every(r=>r&&num(r.visits)&&r.visits<=s.seats&&num(r.job)&&r.job<=2&&num(r.last)&&r.last<=6&&(r.visits?num(r.tea)&&r.tea<8:r.tea===-1&&!r.job&&!r.last))))return false
+ if(s.pairs!==undefined&&(!num(s.pairs)||s.pairs>15))return false
  if(s.feastTea!==undefined&&s.feastTea!==0&&s.feastTea!==1)return false
  if(s.lessons!==undefined&&(!Array.isArray(s.lessons)||s.lessons.length!==24||!s.lessons.every(v=>num(v)&&v<=5)))return false
  if(!Array.isArray(s.built)||!Array.isArray(s.known)||!s.built.every(i=>num(i)&&i<6)||new Set(s.built).size!==s.built.length||!s.known.every(i=>num(i)&&i<arts.length)||!Array.isArray(s.visited)||s.visited.length!==6||!s.visited.every(num)||s.sign!==-1&&!has(s,s.sign))return false

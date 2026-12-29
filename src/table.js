@@ -151,13 +151,13 @@ function drawTable(m){
    box(x-ww+2,89+i,2*ww-3,1,'#77a79b')
    box(x-ww+4,89+i,2*ww-9,1,'#fff9d9')
    if(i>=48)continue
-   box(x-ww+7,89+i,2*ww-14,1,89+i<water?'#dfefcf':m.leaf?'#e99128':'#94b341')
+   box(x-ww+7,89+i,2*ww-14,1,89+i<water?'#dfefcf':m.ticket?blends[m.leaf][3]:m.leaf?'#e99128':'#94b341')
    box(x-ww+10,89+i,3,1,'#fffde67a')
   }
   oval(x,90,38,7,edge);oval(x,90,36,5,white);oval(x,90,32,4,'#96b7a9')
   if(deep>0){
    const a=30-Math.round((water-89)**2/165)
-   oval(x,water,a,3,m.leaf?'#ffca48':'#c9db69')
+   oval(x,water,a,3,m.ticket?blends[m.leaf][2]:m.leaf?'#ffca48':'#c9db69')
    box(x-a+5,water-1,9,1,white)
    leaf(x+6+Math.cos(t*2)*3,water,m.leaf,0)
    steam(x,84)
@@ -171,8 +171,8 @@ function drawTable(m){
    }
    for(let i=-30;i<31;i+=8){box(x+i,y-1,6,3,'#59391e');box(x+i,y,6,1,color)}
   }
-  const text=!c.target?(deep<.26?'添 茶':teaName(m)):ok?'正 好':deep>c.target?'偏 多':(c.target*10)+' 分'
-  label(x,159,text,ok||(!c.target&&deep>=.26),!c.target?64:44)
+  const text=m.ticket?Math.round(deep*10)+' 分':!c.target?(deep<.26?'添 茶':teaName(m)):ok?'正 好':deep>c.target?'偏 多':(c.target*10)+' 分'
+  label(x,159,text,!m.ticket&&(ok||(!c.target&&deep>=.26)),!c.target?64:44)
  }
  function serveTea(){
   const c=underSpout(m),x=m.spout

@@ -241,11 +241,11 @@ function bindGuide(){
  // Some touch browsers suppress the first tap just after a circular drag.
  // Only recover a tap released over the same, still pending serving button.
  document.addEventListener('pointerup',e=>{
-  if(!lesson||e.pointerType!=='touch'||!hand)return
-  const button=e.target.closest('button.litTarget[data-do="deliver"]')
+  if(e.pointerType!=='touch'||!hand||!e.isPrimary)return
+  const button=e.target.closest('button[data-do="deliver"]')
   if(!button||button.disabled||document.elementFromPoint(e.clientX,e.clientY)!==button)return
   const round=hand
-  setTimeout(()=>{if(hand===round&&lesson&&guideTargets.includes(button)&&!button.disabled)button.click()},300)
+  setTimeout(()=>{if(hand===round&&(!guiding||guideTargets.includes(button))&&!button.disabled)button.click()},280)
  })
 for(const type of ['pointerdown','click','contextmenu'])document.addEventListener(type,guideGuard,true)
 document.addEventListener('keydown',e=>{

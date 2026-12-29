@@ -31,7 +31,7 @@ function dialog(title,body,back='',wide=false){
 function go(v='',a=0,keep=false){
  if(!v&&view==='chapter'&&!arg&&!voyage(s).length)return resolveChapter(0,0)
  hand?.sound?.pause()
- hand=null
+ hand=null;ticket=null
  if(view==='draw'&&v!=='draw'){paintPen=null}
  if(view==='qin'&&v!=='qin')$('qin').pause()
  let pos=keep?document.querySelector('.content')?.scrollTop:0
@@ -87,32 +87,26 @@ function update(){
 }
 const panels={
  help(){
- dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
+ dialog('青溪渡 · 闲来小院',`<div class="banner">${icon(0)}</div><h4>赶集船何时回来</h4><p>点左上角「主线」，看看谢婶还缺什么，或翻看走过的故事。读主线时掌柜会等你，关掉对话再接单。</p>${acts(goBtn("去青溪渡","crossing"))}<h4>先请人喝杯茶</h4><p>把嫩叶从左边碟里拖进壶口，再按住壶身左右挪。看杯里的茶升到金线，松手停下。两杯都斟好，点「上茶」收钱，和阿禾聊聊，请她留下来帮忙。茶棚能请来棋友，木台能等到船夫。钱花在哪边，故事就从哪边开始。</p><h4>听听客人的话</h4><p>开张后自己挑茶，按住浸茶，松手停。轻点也能多泡一会儿。杯下刻度只报分量，客人喝过才评。没听明白可以多问一句。亲手招待的街坊会留个托付，等相应的铺子做完头一单就能接。</p>${acts(button('街坊簿','town'))}<h4>带一位掌柜</h4><p>在「伙计」里请人入伙，安排去茶摊或街铺。带着做两单，听听心事。五单后，亲手交钥匙。换店保留经历，新店跟做一单就能接班。</p><h4>留些时间给自己</h4><p>营造新地方，再给相应的熟客留桌。玩累了点眼睛收起界面。点天气换晴雨，点喇叭听流水、斟茶和翻锅的声音。离开页面自动暂停。</p>${acts(goBtn('回小院','home'),button('存档与设置','settings'))}`)
  },
  tea(){
  let p=s.stores[0]
  dialog('青溪茶摊',`<div class="row">${icon(0)}<div class="grow"><h3>${s.sign<0?'歇脚茶':builds[s.sign][4]} · ${s.scatter?'摆散座':'留桌'}</h3><span class="muted">已接 ${s.seats} 席 · 每席净收 ${startPrice(s,0)} 文起</span></div>${tag(p.auto?'掌柜照看':'自己招呼',p.auto)}</div>
- ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'),button('渡口主线','crossing'))}
+ ${acts(s.paused?goBtn('重新开张','pause'):goBtn('亲自接一席','order:0'),button(p.staff<0?'安排伙计':folks[p.staff].name+' · 看店','staff:0'),button('开院小聚','party'),button('渡口主线','crossing'),button('街坊簿','town'))}
  <h4>挂哪块招牌</h4>${s.built.length?`<div class="acts">${s.built.map(n=>button(builds[n][4]+' '+s.visited[n]+'席','sign:'+n,n===s.sign?'go':'')).join('')}</div><p>留桌能等来${['棋友','船夫','晨练师傅','花贩','米铺掌柜','写字先生'][s.sign]||'熟客'}，散座每席多 4 文，熟客下次再来。</p>`:`<p>攒 16 文就能搭茶棚或修木台，添一块新招牌。</p>`}
  ${acts(button('修整小院','build'),s.built.length?button(s.scatter?'切回留桌':'摆散座 +4 文','scatter'):'',button('小菜牌','goods'))}
  <h4>院里的生意</h4>${autoBox(0)}${acts(button(s.paused?'全院开张':'今日留给自己','pause'),button('我想静静坐会儿','hide'))}`)
  },
  order(k){
  if(!s.stores[k]?.open||s.paused){go('tea');return}
- if(k===0)return openTable(teaRound(s.stores[0].orders),'tea')
- if(k===3)return openTable(stirRound('葱花蛋炒饭'),'shop:3')
- let p=s.stores[k],who=p.staff
- const [line,right,other]=requests[k][p.orders%requests[k].length]
- const b=button(right,'finish:'+k+':1'),c=button(other,'finish:'+k+':0')
- dialog(places[k][0]+' · 第'+(p.orders+1)+(k?'单':'席'),`<div class="banner ${k?'streetArt':''}">${icon(places[k][1])}</div><h4>${k?places[k][2]:s.sign<0?'歇脚茶':builds[s.sign][4]}</h4><p>${line}</p>
- ${acts(...(p.orders%2?[c,b]:[b,c]))}<p class="muted">${s.seats?'照客人的心意，多收 2 文。':'开张头一席，两人共付 16 文。'}基础净收 ${startPrice(s,k)} 文${expBonus(s,k)?'，已含拿手活的额外收入':''}。</p>
- ${who<0?'':`<div class="row">${avatar(who)}<div><b>${folks[who].name} · ${role(s.members[who])}</b><p>${folks[who].idle}</p></div></div>`}
- ${acts(button(k?'照常做一单':'照常泡一壶','finish:'+k+':0'),button('换位伙计','staff:'+k))}`,k?'shop:'+k:'tea')
+ if(k===0&&!s.seats)return openTable(teaRound(0),'tea')
+ return openTicket(k)
  },
  result(){
  let {k,r,name,worker}=tmp.result
  const id=pending()
  dialog('这一单收好啦',`<div class="row">${icon(6)}<div><h3>净收 ${r.amt} 文</h3><p>${name}${esc(r.note)}</p></div></div>
+ ${ticketResult(tmp.result.ticket)}
   ${k&&s.stores[k].orders===1?note(errands[k].first):''}
  ${worker>=0?`<div class="card row">${avatar(worker)}<div><b>${folks[worker].name}</b> · 跟做了 ${s.members[worker].work[k]} 单<p>${progress(worker)}</p></div></div>`:''}
  ${r.freshArt?`<h4>新学会了 · ${r.freshArt}</h4>${r.learned>0?goBtn('跟'+folks[mentorFor(r.learned)].name+'学'+r.freshArt,hobbyPath[r.learned]):''}`:''}
@@ -133,7 +127,7 @@ const panels={
  },
  shop(k){
  const [name,ic,desc]=places[k],p=s.stores[k]
- dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4>`+shopOffer(k)+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${autoBox(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'))}${nextChapterLink()}`:''),'shops')
+ dialog(name,`<div class="banner streetArt">${icon(ic)}</div><h4>${desc}</h4>`+shopOffer(k)+(p.open?`<p>${staffName(k)} · 做过 ${p.orders} 单 · 已收 ${p.net} 文</p>${autoBox(k)}${invitationFor(k)}${acts(s.paused?goBtn('全院开张','pause'):goBtn(lessonDue(16+k)?'跟师傅学接单':'亲自接单','order:'+k),button('安排伙计','staff:'+k),button('店里的账','ledger'),button('街坊簿','town'))}${nextChapterLink()}`:''),'shops')
  },
  party(){
  let lock=partyLock(s)
@@ -213,6 +207,6 @@ Object.assign(panels,{
  dialog('覆盖当前存档？',`<p>将导入接待过 ${deferred.seats} 席、还有 ${deferred.coins} 文的存档。当前小院的进度和设置会被替换，未导出的内容无法恢复。</p>${acts(goBtn('取消','settings'),button('先导出备份','export'),button('覆盖当前存档','replace','red'))}`,'settings')
  },
  changes(){
- dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
+ dialog('更新日志',`<h3>v${VERSION} · 2026 年 12 月 29 日</h3><p>街坊来喝茶。第一桌跟阿禾学，往后自己选茶、浸茶、斟茶。茶罐先摆四种，满五席和七席各添两种。听不准可以多问一句，口味不合也有底钱。</p><p>亲手招待八位街坊，翻开茶摊的「街坊簿」，去街上帮他们办事，再约回来听下文。两个人的事都办妥了，试试请他们拼桌，一壶分两盏。照常接单和掌柜代办会把故事留给你。</p><p>六间街铺能配竿调漂、解残局、配菜掌勺、给花笺落印、扎花束、调酒。改进 PTY-007，修复触屏翻拌后点上菜偶尔没反应的问题 PTY-005。旧档可以接着玩。</p><h3>v0.5.0 · 2026 年 12 月 29 日</h3><p>主线「赶集船回来了」。回乡替外婆搬张凳子，开起老茶摊。和四位伙计修石阶、开六间铺子，想法子把镇上的赶集船请回来。</p><p>点左上角「主线」找下一件事，或翻看往事。新开的铺子要先听街坊的托付，读到相应的章节并请伙计入院。已开的店照常营业，结局后还能接着玩。</p><p>改进 PTY-006。沿用格式 1，兼容 v0.1.0 至 v0.4.0。旧档的茶席、街铺订单和掌柜都算数。</p><h3>v0.4.0 · 2026 年 12 月 24 日</h3><p>小满在渡口教您看漂，兰芷陪您落笔，老陆守着锅，阿禾给您留杯茶。16 项闲趣、6 间街铺、开院小聚和掌柜接班都有引导。您在故事里说过的话，师傅还记得。</p><p>亲自接客时可以稍后再学。掌柜解锁的闲趣会等您点开。想重练，去「闲趣」或设置找「师友传习」。练习不改原档。</p><p>改进 PTY-004、PTY-005。小屏对话让开操作区，翻锅后点「留一份」更稳。沿用格式 1，兼容 v0.1.0 至 v0.3.0，旧档已会的玩法不补弹。</p><h3>v0.3.0 · 2026 年 12 月 24 日</h3><p>阿禾来帮忙开张了。她会指给您看该点哪里、把茶叶拖到哪里，还会在茶水到金线时提醒您松手。收了十六文，留她帮忙，选茶棚或木台，再去「闲趣」给自己泡一盏。</p><p>改进 PTY-003。新档自动引导，随时能跳过，已经做完的事照算。老档从设置进「新手教程」练习，练习不改原档。沿用存档格式 1，兼容 v0.1.0 和 v0.2.0。</p><h3>v0.2.0 · 2026 年 12 月 24 日</h3><p>把茶叶拖进壶口，挪动茶壶给客人斟茶。六种茶单轮流来。第一桌照收 16 文，往后分量合适，客人多付 2 文。自己喝茶时，水添得少，嫩叶茶就浓。</p><p>到灶边饭铺拖动铲子翻炒。六处都拌匀，多收 2 文。自家灶房选好做法后也能亲手翻拌。打开喇叭，可以听见倒茶和热锅的声音。</p><p>改进 PTY-002。茶摊和饭铺仍能照常做一单，也可以交给掌柜。沿用存档格式 1，旧进度可接着玩。退出操作台不保留手上没做完的茶和菜。</p><h3>v0.1.0 · 2026 年 12 月 24 日</h3><p>青溪渡开张。接待茶客、修整小院，在四段相遇里结识阿禾、小满、兰芷和老陆。带他们学做生意，交钥匙、换店，亲自接单或让掌柜自动看店。</p><p>六间街铺随故事陆续开放。闲时可钓鱼、打太极、品茶、下棋、种花、写画和做饭酿酒。熟客会为喜欢的菜和字画付钱。</p><p>修复 PTY-001，其他标签页已更新进度时，旧页面不会在退出时把新存档覆盖。</p><p>首版存档格式 1。网页版、离线版可用导出的 JSON 文件互相接续。</p>`,'settings')
  }
 })

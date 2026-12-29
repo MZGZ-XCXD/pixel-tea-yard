@@ -1,0 +1,91 @@
+
+.neighbor{display:inline-block;flex:none;width:74px;aspect-ratio:1;background:#fff5cf url(assets/neighbors.webp) 0 0/400% 200%;border:2px solid #77432a;border-radius:12px;box-shadow:0 2px #a66432;image-rendering:pixelated}
+.btn .neighbor{width:36px;border-radius:6px}
+.townList{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.townList button.card{margin:0;display:flex;text-align:left;padding:10px;font-size:14px}
+.townList button:disabled .neighbor{filter:sepia(.8)}
+.townList .neighbor{width:57px}
+.walkIn,.receipt{display:flex;gap:13px;align-items:flex-start;padding:10px;background:#fff5dc;border-radius:9px;border:2px solid #c79258}
+.receipt{margin:12px 0}.receipt p{margin:4px 0}
+.walkIn>div,.receipt>div{flex:1}
+.client,.craftLabel,.brewHold,.castDepth{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px;font-weight:bold;color:#754123}
+.client button{color:#096152;font-size:14px;border-bottom:1px solid #4f8d74;padding:2px}
+.words{margin-top:4px;font-size:16px;line-height:1.6}
+.pairLine{display:flex;align-items:center;gap:8px}.pairLine .neighbor{width:48px}
+#asked{padding:10px 12px;background:#e3e9be;border-left:4px solid #45805d;font-size:15px;margin-top:7px}
+#asked small{display:block;color:#36604c;margin-top:6px}
+#craft .acts{justify-content:center}
+#craft .acts .go{min-width:45%}
+.craftLabel{margin:10px 0;font-size:17px}
+.craftLabel small{color:#785538;font-weight:500}
+.caddy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;border:3px solid #66361b;background:#985022;border-radius:9px;padding:8px;box-shadow:inset 0 0 0 2px #dd9947}
+.caddy button{position:relative;touch-action:none;display:flex;align-items:center;flex-direction:column;justify-content:center;gap:3px;color:#58321b;background:#ffeebc;border-radius:6px;box-shadow:inset 0 -4px #db9c55,0 3px #55220e;padding:11px 2px 8px;font-size:15px}
+.caddy button:hover{background:#fff6d6}
+.caddy small{color:#875125;white-space:nowrap;font-size:12px;font-weight:500}
+.caddy i{display:block;width:32px;height:34px;background:linear-gradient(90deg,#45291950 8%,transparent 8% 16%,#fffbaf66 16% 23%,transparent 23% 86%,#38150855 86%),var(--tin);border:2px solid #492914;border-radius:4px;position:relative;box-shadow:0 2px #c08548;margin-bottom:2px}
+.caddy i:before{content:'';position:absolute;top:-6px;left:0;width:24px;height:5px;border:2px solid #532f1d;background:var(--leaf);box-shadow:inset 0 -2px #a85b31}
+.caddy i:after{content:'';position:absolute;top:8px;left:7px;width:10px;height:12px;background:var(--leaf);border:2px solid #ebbf61;box-shadow:inset 0 0 0 2px var(--tin)}
+.dropTea{margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:#2a6657;color:#fff1bd;padding:6px;font-size:14px}
+.dropTea.over{outline:3px dashed #f7982c}
+.brewTime{background:#f9dea3;border:2px solid #c08644;border-radius:10px;padding:20px 12px 12px}
+#teaBowl{margin:12px auto 20px;width:134px;height:62px;position:relative;background:linear-gradient(#ffefc4 10%,#327263 10% 18%,#8bbaa0 18% 48%,#669782 48% 59%,#377461 59% 86%,#2c5148 86%);border:4px solid #283f34;border-radius:9px 9px 53px 53px;box-shadow:0 14px 0 -8px #b6743b}
+#teaBowl:before,#teaBowl i{content:'';position:absolute;inset:-17px -4px auto;height:24px;border-radius:50%;background:#ffe393;border:4px solid #ffeac4;outline:3px solid #29463e}
+#teaBowl i{background:var(--tint);opacity:var(--steep,.14);border-color:transparent}
+.steepBar{position:relative;display:flex;border:2px solid #78432a;border-radius:6px;background:#fff4c4;overflow:hidden}
+.steepBar i{position:absolute;inset:0 auto 0 0;background:#e99c43;pointer-events:none}
+.steepBar b{flex:1;text-align:center;position:relative;padding:6px 0;text-shadow:0 1px #ffe6a4}
+.steepBar b+b{border-left:2px solid #854321}
+.brewHold{margin-top:14px;justify-content:flex-start;gap:13px;font-size:14px}
+#soak{touch-action:none;user-select:none;background:#276b55;color:#fff5cd;box-shadow:inset 0 -4px #144e41}
+.pickRow{display:flex;gap:6px;margin:9px 0}
+.pickRow button{flex:1;min-height:44px;padding:6px 2px}
+.pickRow .sel{background:#285e52;box-shadow:inset 0 0 0 2px #7baf86,0 2px #834621;color:#fff4bc}
+.fishDepth{height:180px;border:3px solid #613a27;position:relative;border-radius:8px;background:linear-gradient(#f1c781 12%,#b3e9d1 12% 14%,#74c1b0 14%,#206473 83%,#325f50 83% 91%,#4f472b 91%);overflow:hidden}
+.fishDepth small{position:absolute;right:9px;left:7px;color:white;text-align:right;border-bottom:1px dashed #effff392;line-height:1;transform:translateY(-50%);text-shadow:0 1px 2px #122f32}
+.fishDepth span{font-size:12px;color:#442913;font-weight:bold;position:absolute;left:8px}
+.fishDepth .riverbed{color:#ffe7a7;bottom:1px}
+.fishDepth .fLine{left:var(--reach);top:12%;width:2px;height:var(--depth);background:#fff5d3;transition:height .12s;z-index:1}
+.fLine:before,.fLine:after{content:'';position:absolute}
+.fLine:before{top:-13px;left:-4px;width:7px;height:17px;border:2px solid #44311b;background:linear-gradient(#d94c25 50%,#fff6ca 50%);border-radius:6px}
+.fLine:after{bottom:0;right:0;width:10px;height:9px;border:3px solid #ffcd58;border-top:none;border-radius:0 0 8px 8px}
+.castDepth{font-size:14px;padding:9px 2px}.castDepth input{flex:1;height:28px;accent-color:#235b50;touch-action:none}
+.puzzle,.printGrid{display:grid;margin:0 auto;padding:5px;background:#dc9f53;border:3px solid #572916;border-radius:6px;width:min(285px,100%);grid-template-columns:repeat(7,1fr)}
+.puzzle button{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(#693e22,#693e22) center/1px 100% no-repeat,linear-gradient(#693e22,#693e22) center/100% 1px no-repeat}
+.puzzle button:disabled{filter:none;opacity:1}
+.puzzle i{width:79%;aspect-ratio:1;border-radius:50%;box-shadow:1px 3px 1px #43231088;border:1px solid #40271d;background:radial-gradient(at 30% 23%,#67616d,#191725 58%)}
+.puzzle .stone2{background:radial-gradient(at 30% 23%,#fff,#fff4dc 54%,#afa084)}
+.puzzle .marked{outline:3px solid #db4123;outline-offset:1px}
+.printGrid{grid-template-columns:repeat(3,1fr);width:min(248px,90%);background:#fff3d3;padding:8px;box-shadow:inset 0 0 0 4px #dbbd7b}
+.printGrid button{height:53px;color:#d0ad71;border:1px dotted #cfad73}
+.printGrid b{display:inline-block;font:900 28px/36px var(--serif);width:40px;border:2px solid #b12e22;color:#fff9de;background:#ba372e;box-shadow:inset 0 0 0 2px #fff1d8;transform:rotate(-5deg)}
+.bouquet{display:flex;justify-content:center;gap:5%;background:#365f50;border:3px solid #603115;border-radius:10px;padding:14px 4px 6px}
+.bouquet button{width:27%;display:flex;align-items:center;justify-content:center;flex-direction:column;height:127px;gap:16px;color:#fff7cd}
+.bouquet b{font-size:14px}
+.bouquet i{width:26px;height:26px;background:#f9bd47;box-shadow:0 15px var(--petal),0 -15px var(--petal),15px 0 var(--petal),-15px 0 var(--petal),11px 11px var(--petal),-11px -11px var(--petal),-11px 11px var(--petal),11px -11px var(--petal),0 28px 0 -8px #8dba58;transform:rotate(14deg);border-radius:50%;margin-bottom:13px;border:3px solid #c57937}
+.flask i{width:50px;height:43px;transform:none;margin:0;background:var(--petal);box-shadow:inset 0 6px #fff3d866,0 3px #1a3938;border:4px solid #ebebc8;border-radius:5px 5px 21px 21px}
+#paper.counter .content{overflow:auto}
+@media(max-width:600px){
+ .townList{grid-template-columns:1fr}
+ .caddy{gap:5px;padding:6px}.caddy button{font-size:13px}.caddy small{font-size:11px}
+ .walkIn,.receipt{padding:8px;gap:8px}.words{font-size:15px}.neighbor{width:58px}
+ .craftLabel{font-size:15px}.craftLabel small{font-size:13px}
+ .dropTea{font-size:13px}.client{font-size:14px}
+ .brewHold{gap:6px}.brewHold span{font-size:13px}
+}
+@media(max-width:359px){.caddy{grid-template-columns:repeat(3,minmax(0,1fr))}.pickRow .btn{font-size:13px}.castDepth input{min-width:75px;width:96px}}
+.studying .counter .ordinary{display:none}
+.studying .counter .puzzle{max-width:min(255px,42dvh)}
+.studying .counter .walkIn .icon{display:none}
+.studying .counter .craftLabel{font-size:14px;margin:6px 0}
+.studying .counter .words{font-size:14px;line-height:1.4}
+.studying .counter .printGrid button{height:clamp(37px,6dvh,46px)}
+.studying .counter .fishDepth{height:clamp(116px,17dvh,156px)}
+.studying .counter .acts{margin-top:7px}
+@media(max-height:560px){
+ .studying .counter .craftLabel{display:none}
+ .studying .counter .walkIn{padding:5px}
+ .studying .counter .pickRow .btn,.studying .counter .acts .btn{min-height:32px;padding:5px}
+ .studying .counter .fishDepth{height:94px}
+ .studying .counter .castDepth{padding:2px}
+ .studying .counter .bouquet button{height:92px}
+}
